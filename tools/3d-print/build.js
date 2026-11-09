@@ -22,9 +22,9 @@ const stand = require(path.join(OUT, 'megalodon-tooth-stand.jscad.js'))
 const box = require(path.join(OUT, 'shark-tooth-box.jscad.js'))
 
 const parts = [
-  { file: 'megalodon-tooth-stand-small', note: 'teeth 2 to 3 in', make: () => stand.main({ slant: 76 }) },
-  { file: 'megalodon-tooth-stand-medium', note: 'teeth 3 to 4 in', make: () => stand.main({ slant: 102 }) },
-  { file: 'megalodon-tooth-stand-large', note: 'teeth 4 to 5 in', make: () => stand.main({ slant: 127 }) },
+  { file: 'megalodon-tooth-stand-small', note: 'teeth 2 to 3 in', tooth: { slant: 76 }, make: () => stand.main({ slant: 76 }) },
+  { file: 'megalodon-tooth-stand-medium', note: 'teeth 3 to 4 in', tooth: { slant: 102 }, make: () => stand.main({ slant: 102 }) },
+  { file: 'megalodon-tooth-stand-large', note: 'teeth 4 to 5 in', tooth: { slant: 127 }, make: () => stand.main({ slant: 127 }) },
   { file: 'shark-tooth-box-3x3-box', note: '9 cells 28 mm, teeth under 1 in', make: () => box.main({ part: 'box', cols: 3, rows: 3, cell: 28, depth: 14 }) },
   { file: 'shark-tooth-box-3x3-lid', note: 'lid for 3x3', flip: true, make: () => box.main({ part: 'lid', cols: 3, rows: 3, cell: 28, depth: 14 }) },
   { file: 'shark-tooth-box-5x4-box', note: '20 cells 20 mm, teeth under 3/4 in', make: () => box.main({ part: 'box', cols: 5, rows: 4, cell: 20, depth: 10 }) },
@@ -148,6 +148,12 @@ for (const part of parts) {
   // Lids print upside down; show them right side up in the preview.
   const shown = part.flip ? tris.map((t) => t.map(([x, y, z]) => [-x, y, -z])) : tris
   renderPNG(path.join(OUT, part.file + '.png'), shown)
+  if (part.tooth) {
+    // Second preview with a rough tooth in place, to show how it sits.
+    const p = Object.assign({}, stand.DEFAULTS, part.tooth)
+    const toothTris = triangles(stand.previewTooth(p, stand.dims(p)))
+    renderPNG(path.join(OUT, part.file + '-with-tooth.png'), tris, { extra: toothTris, extraColor: [96, 88, 78] })
+  }
   const line = `${part.file}: ${size.map((n) => n.toFixed(1)).join(' x ')} mm, ${vol.toFixed(1)} cm3, ${tris.length} triangles, ` +
     `${open ? open + ' OPEN EDGES' : 'closed'}, ${fits ? 'fits 220 bed' : 'TOO BIG'}, min z ${z0.toFixed(2)} (${part.note})`
   console.log(line)

@@ -25,6 +25,9 @@ const chunk = (type, data) => {
 }
 
 function renderPNG (file, tris, opts = {}) {
+  // opts.extra: more triangles drawn in opts.extraColor (for example a tooth for scale).
+  const colors = tris.map(() => BASE)
+  if (opts.extra) { tris = tris.concat(opts.extra); opts.extra.forEach(() => colors.push(opts.extraColor || [120, 110, 100])) }
   const yaw = opts.yaw ?? (-35 * Math.PI) / 180
   const pitch = opts.pitch ?? (32 * Math.PI) / 180
   const cy = Math.cos(yaw), sy = Math.sin(yaw), cp = Math.cos(pitch), sp = Math.sin(pitch)
@@ -51,7 +54,7 @@ function renderPNG (file, tris, opts = {}) {
       (b[0] - a[0]) * (c[1] - a[1]) - (b[1] - a[1]) * (c[0] - a[0])
     ])
     const lit = 0.38 + 0.62 * Math.max(0, n[0] * LIGHT[0] + n[1] * LIGHT[1] + n[2] * LIGHT[2])
-    const rgb = BASE.map((ch) => Math.min(255, Math.round(ch * lit)))
+    const rgb = colors[i].map((ch) => Math.min(255, Math.round(ch * lit)))
     const p = vt[i].map(([x, y, z]) => [ox + x * scale, oy - y * scale, z])
     const x0 = Math.max(0, Math.floor(Math.min(p[0][0], p[1][0], p[2][0])))
     const x1 = Math.min(w - 1, Math.ceil(Math.max(p[0][0], p[1][0], p[2][0])))

@@ -3,11 +3,13 @@ Free print files from SharkToothIsland.org, the independent guide to the little 
 
 WHAT IS HERE
 
-Megalodon tooth stand. The tooth stands root down in a slot and leans back on a rest.
-  megalodon-tooth-stand-small.stl    teeth 2 to 3 in slant height    56 x 56 x 43 mm
-  megalodon-tooth-stand-medium.stl   teeth 3 to 4 in                 65 x 64 x 55 mm
-  megalodon-tooth-stand-large.stl    teeth 4 to 5 in                 81 x 71 x 67 mm
+Megalodon tooth stand. The tooth stands tip down: the tip sits in a small dish in
+the base and the tooth leans back against a Y-shaped cradle on a short post.
+  megalodon-tooth-stand-small.stl    teeth 2 to 3 in slant height    68 x 46 x 55 mm
+  megalodon-tooth-stand-medium.stl   teeth 3 to 4 in                 69 x 56 x 70 mm
+  megalodon-tooth-stand-large.stl    teeth 4 to 5 in                 86 x 67 x 86 mm
   Pick the size for your biggest tooth. Smaller teeth in the same range fit too.
+  The "-with-tooth" pictures show a rough tooth in place. It is not in the STL.
 
 Shark tooth box with compartments and a press-fit lid. The dividers reach the lid,
 so small teeth stay in their own cell.
@@ -30,7 +32,8 @@ PRINT SETTINGS
   Brim       none needed
 
 Orientation is already set in the files:
-  Stand: flat on its base.
+  Stand: flat on its base, post and cradle standing up. The cradle arms rise at
+  50 degrees, so they print without support.
   Box: open side up.
   Lid: top face down on the bed. The lettering is cut 0.6 mm into that face,
   so the first few layers have small gaps. A clean, level first layer matters here.
@@ -43,7 +46,7 @@ source file and raise "Lid clearance" to 0.25. If it is loose, lower it to 0.10.
 
 SIZES AND FILAMENT (solid volume, so real use is lower with infill)
 
-  Stand small 26 cm3, medium 38 cm3, large 56 cm3
+  Stand small 35 cm3, medium 49 cm3, large 81 cm3
   Box 3x3 32 cm3 + lid 20 cm3
   Box 5x4 33 cm3 + lid 23 cm3
   Every part fits a 220 x 220 mm bed.
