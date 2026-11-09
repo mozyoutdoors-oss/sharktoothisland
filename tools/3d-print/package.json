@@ -1,0 +1,9 @@
+{
+  "name": "sti-3d-print",
+  "private": true,
+  "description": "Builds the 3D-print STLs and previews in downloads/3d-print/",
+  "scripts": { "build": "node build.js" },
+  "dependencies": {
+    "@jscad/modeling": "2.12.5"
+  }
+}
