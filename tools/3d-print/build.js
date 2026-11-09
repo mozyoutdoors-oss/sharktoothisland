@@ -160,3 +160,16 @@ for (const part of parts) {
   summary.push(line)
 }
 fs.writeFileSync(path.join(__dirname, 'last-build.txt'), summary.join('\n') + '\n')
+
+// One zip per item for the download buttons: STLs, source, and print notes.
+const { writeZip } = require('./zip')
+const inOut = (names) => names.map((n) => path.join(OUT, n))
+writeZip(path.join(OUT, 'sti-megalodon-tooth-stand.zip'), inOut([
+  'megalodon-tooth-stand-small.stl', 'megalodon-tooth-stand-medium.stl', 'megalodon-tooth-stand-large.stl',
+  'megalodon-tooth-stand.jscad.js', 'PRINT-NOTES.txt'
+]))
+writeZip(path.join(OUT, 'sti-shark-tooth-box.zip'), inOut([
+  'shark-tooth-box-3x3-box.stl', 'shark-tooth-box-3x3-lid.stl', 'shark-tooth-box-5x4-box.stl', 'shark-tooth-box-5x4-lid.stl',
+  'shark-tooth-box.jscad.js', 'PRINT-NOTES.txt'
+]))
+console.log('zips written')

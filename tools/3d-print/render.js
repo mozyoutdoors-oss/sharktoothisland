@@ -4,7 +4,7 @@ const fs = require('fs')
 const zlib = require('zlib')
 
 const W = 1000, H = 750, SS = 2 // output size, supersampling
-const BG = [244, 241, 234] // warm paper
+const BG = [245, 240, 232] // field-cream, so previews sit flush on the site
 const BASE = [214, 196, 160] // sand colored filament
 const LIGHT = norm([-0.45, -0.6, 0.66])
 
