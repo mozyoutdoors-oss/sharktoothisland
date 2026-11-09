@@ -1,25 +1,46 @@
 SHARK TOOTH ISLAND 3D PRINTS
 Free print files from SharkToothIsland.org, the independent guide to the little fossil island.
 
-WHAT IS HERE
+MEGALODON TOOTH STAND
 
-Megalodon tooth stand. The tooth stands tip down: the tip sits in a small dish in
-the base and the tooth leans back against a Y-shaped cradle on a short post.
-  megalodon-tooth-stand-small.stl    teeth 2 to 3 in slant height    68 x 46 x 55 mm
-  megalodon-tooth-stand-medium.stl   teeth 3 to 4 in                 69 x 56 x 70 mm
-  megalodon-tooth-stand-large.stl    teeth 4 to 5 in                 86 x 67 x 86 mm
-  Pick the size for your biggest tooth. Smaller teeth in the same range fit too.
-  The "-with-tooth" pictures show a rough tooth in place. It is not in the STL.
+The tooth drops tip first into a C-shaped cradle. The tip rests in a small dish in
+the base and the C holds the edges of the blade, open at the front so the face of
+the tooth shows. Megalodon crowns are roughly similar triangles, so the blade is
+about the same width at a given height on a small tooth and a big one. That is why
+one cradle fits a range of sizes.
 
-Shark tooth box with compartments and a press-fit lid. The dividers reach the lid,
-so small teeth stay in their own cell.
-  shark-tooth-box-3x3-box.stl + -lid.stl   9 cells, 28 mm, teeth under 1 in     92 x 92 mm
-  shark-tooth-box-5x4-box.stl + -lid.stl   20 cells, 20 mm, teeth under 3/4 in  111 x 90 mm
+Two parts per size: the base (with the post) and the cradle. Press the cradle down
+onto the square peg on top of the post. A drop of glue makes it permanent.
 
-Source files (change the size and make your own STL):
+  Size     Tooth slant height   Files                                         Assembled (W x D x H)
+  Small    2 to 3 in            megalodon-tooth-stand-small-base / -cradle    68 x 55 x 53 mm
+  Medium   3 to 4 in            megalodon-tooth-stand-medium-base / -cradle   80 x 58 x 67 mm
+  Large    4 to 5 in            megalodon-tooth-stand-large-base / -cradle    96 x 62 x 82 mm
+
+Pick the size for your biggest tooth. Slant height is the longest edge, from the tip
+to the root. If a wide tooth does not reach the dish, open the source file and raise
+"Cradle width factor" a little (1.25 is the default).
+
+SHARK TOOTH BOX
+
+A cell for each tooth and a lid that presses on. The dividers reach the lid, so
+small teeth stay in their own cell. Cells are numbered on the floor, so you can
+match them to a find log (the free field guide has one).
+
+Rulers: the lid has inches along the front edge and centimeters along the back edge.
+The front wall of the box has a centimeter scale below the lid. Lay a tooth along
+one to measure it. Prints can shrink a little, so treat it as a close estimate.
+
+  Box   Cells                               Files                                     Size
+  3x3   9 cells, 28 mm, teeth under 1 in     shark-tooth-box-3x3-box / -lid            92 x 92 x 16 mm
+  5x4   20 cells, 20 mm, teeth under 3/4 in  shark-tooth-box-5x4-box / -lid            111 x 90 x 14 mm
+
+SOURCE FILES
+
   megalodon-tooth-stand.jscad.js
   shark-tooth-box.jscad.js
-  Drag a file onto https://openjscad.xyz, change the numbers in the panel, then export STL.
+  Open one at https://openjscad.xyz, change the numbers in the panel (tooth size,
+  number of cells, labels), then export STL.
 
 PRINT SETTINGS
 
@@ -27,28 +48,29 @@ PRINT SETTINGS
   Nozzle     0.4 mm
   Layer      0.2 mm
   Walls      3 perimeters
-  Infill     15 to 20 percent (the box is almost all walls anyway)
+  Infill     15 to 20 percent
   Supports   none
   Brim       none needed
 
-Orientation is already set in the files:
-  Stand: flat on its base, post and cradle standing up. The cradle arms rise at
-  50 degrees, so they print without support.
+Every part is already turned the right way:
+  Stand base: flat on the bed, post standing up.
+  Cradle: flat on the bed.
   Box: open side up.
-  Lid: top face down on the bed. The lettering is cut 0.6 mm into that face,
-  so the first few layers have small gaps. A clean, level first layer matters here.
+  Lid: top face down on the bed. The lettering and rulers are cut 0.6 mm into that
+  face, so a clean, level first layer matters. A smooth plate gives the sharpest marks.
 
-LID FIT
+FIT
 
-The lid skirt has 0.15 mm of clearance per side. That is a snug press fit on most
-printers. If the lid is too tight, sand the inside of the skirt lightly, or open the
-source file and raise "Lid clearance" to 0.25. If it is loose, lower it to 0.10.
+The cradle socket has 0.15 mm of clearance around the peg, and the lid skirt has
+0.15 mm per side. Both are snug press fits on most printers. If one is too tight,
+sand it lightly. To change it, open the source file: "Lid clearance" for the box,
+or the fit value in dims() for the stand.
 
-SIZES AND FILAMENT (solid volume, so real use is lower with infill)
+FILAMENT (solid volume, so real use is lower with infill)
 
-  Stand small 35 cm3, medium 49 cm3, large 81 cm3
-  Box 3x3 32 cm3 + lid 20 cm3
-  Box 5x4 33 cm3 + lid 23 cm3
+  Stand small 49 cm3, medium 67 cm3, large 90 cm3 (base and cradle together)
+  Box 3x3 31 cm3 + lid 20 cm3
+  Box 5x4 37 cm3 + lid 23 cm3
   Every part fits a 220 x 220 mm bed.
 
 LICENSE

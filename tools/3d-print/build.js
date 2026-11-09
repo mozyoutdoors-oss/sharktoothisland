@@ -21,25 +21,55 @@ const OUT = path.join(__dirname, '..', '..', 'downloads', '3d-print')
 const stand = require(path.join(OUT, 'megalodon-tooth-stand.jscad.js'))
 const box = require(path.join(OUT, 'shark-tooth-box.jscad.js'))
 
-const parts = [
-  { file: 'megalodon-tooth-stand-small', note: 'teeth 2 to 3 in', tooth: { slant: 76 }, make: () => stand.main({ slant: 76 }) },
-  { file: 'megalodon-tooth-stand-medium', note: 'teeth 3 to 4 in', tooth: { slant: 102 }, make: () => stand.main({ slant: 102 }) },
-  { file: 'megalodon-tooth-stand-large', note: 'teeth 4 to 5 in', tooth: { slant: 127 }, make: () => stand.main({ slant: 127 }) },
-  { file: 'shark-tooth-box-3x3-box', note: '9 cells 28 mm, teeth under 1 in', make: () => box.main({ part: 'box', cols: 3, rows: 3, cell: 28, depth: 14 }) },
-  { file: 'shark-tooth-box-3x3-lid', note: 'lid for 3x3', flip: true, make: () => box.main({ part: 'lid', cols: 3, rows: 3, cell: 28, depth: 14 }) },
-  { file: 'shark-tooth-box-5x4-box', note: '20 cells 20 mm, teeth under 3/4 in', make: () => box.main({ part: 'box', cols: 5, rows: 4, cell: 20, depth: 10 }) },
-  { file: 'shark-tooth-box-5x4-lid', note: 'lid for 5x4', flip: true, make: () => box.main({ part: 'lid', cols: 5, rows: 4, cell: 20, depth: 10 }) }
+const STAND_SIZES = [
+  { name: 'small', slant: 76, note: 'teeth 2 to 3 in' },
+  { name: 'medium', slant: 102, note: 'teeth 3 to 4 in' },
+  { name: 'large', slant: 127, note: 'teeth 4 to 5 in' }
+]
+const BOXES = [
+  { name: '3x3', cols: 3, rows: 3, cell: 28, depth: 14, note: '9 cells 28 mm, teeth under 1 in' },
+  { name: '5x4', cols: 5, rows: 4, cell: 20, depth: 12, note: '20 cells 20 mm, teeth under 3/4 in' }
 ]
 
-const key = (v) => v.map((n) => n.toFixed(3)).join(',')
+const parts = []
+STAND_SIZES.forEach((s) => {
+  const p = Object.assign({}, stand.DEFAULTS, { slant: s.slant })
+  parts.push({ file: 'megalodon-tooth-stand-' + s.name + '-base', note: s.note, make: () => stand.main({ slant: s.slant, part: 'base' }) })
+  parts.push({ file: 'megalodon-tooth-stand-' + s.name + '-cradle', note: s.note, make: () => stand.main({ slant: s.slant, part: 'cradle' }) })
+  // Previews only, no STL: the stand put together, with and without a tooth (sized to the top of the range).
+  parts.push({ file: 'megalodon-tooth-stand-' + s.name, previewOnly: true, make: () => stand.main({ slant: s.slant, part: 'assembled' }),
+    tooth: () => stand.previewTooth(p, stand.dims(p)) })
+})
+BOXES.forEach((b) => {
+  const p = { cols: b.cols, rows: b.rows, cell: b.cell, depth: b.depth }
+  parts.push({ file: 'shark-tooth-box-' + b.name + '-box', note: b.note, make: () => box.main(Object.assign({ part: 'box' }, p)) })
+  parts.push({ file: 'shark-tooth-box-' + b.name + '-lid', note: 'lid for ' + b.name, flip: true, make: () => box.main(Object.assign({ part: 'lid' }, p)) })
+})
+
+const key = (v) => v.join(',') // vertices are welded, so exact match is right
 
 // Triangles from a geom3. JSCAD polygons are convex, so a fan is enough.
 // Vertices are welded to a 0.001 mm grid.
 const triangles = (g) => {
-  const q = (n) => Math.round(n * 1000) / 1000
+  // Weld: points closer than 0.002 mm become one point (plain rounding can split a pair across a rounding boundary).
+  const grid = new Map()
+  const cell = (n) => Math.floor(n / 0.01)
+  const weld = (v) => {
+    const [cx, cy, cz] = v.map(cell)
+    for (let i = -1; i <= 1; i++) for (let j = -1; j <= 1; j++) for (let k = -1; k <= 1; k++) {
+      for (const w of grid.get((cx + i) + ',' + (cy + j) + ',' + (cz + k)) || []) {
+        if (Math.abs(w[0] - v[0]) < 0.002 && Math.abs(w[1] - v[1]) < 0.002 && Math.abs(w[2] - v[2]) < 0.002) return w
+      }
+    }
+    const w = v.map((n) => Math.round(n * 10000) / 10000)
+    const kk = cx + ',' + cy + ',' + cz
+    if (!grid.has(kk)) grid.set(kk, [])
+    grid.get(kk).push(w)
+    return w
+  }
   const tris = []
-  geometries.geom3.toPolygons(g).forEach((poly) => {
-    const v = poly.vertices.map((p) => p.map(q))
+  ;[].concat(g).flatMap((one) => geometries.geom3.toPolygons(one)).forEach((poly) => {
+    const v = poly.vertices.map(weld)
     for (let i = 1; i + 1 < v.length; i++) {
       const t = [v[0], v[i], v[i + 1]]
       if (key(t[0]) !== key(t[1]) && key(t[1]) !== key(t[2]) && key(t[0]) !== key(t[2])) tris.push(t)
@@ -48,7 +78,7 @@ const triangles = (g) => {
   return dropFins(fixTjunctions(tris))
 }
 
-// Remove zero-thickness fins: pairs of triangles on the same three points facing opposite ways.
+// Clean up doubled triangles left by CSG.
 const dropFins = (tris) => {
   const seen = new Map()
   tris.forEach((t, i) => {
@@ -57,8 +87,12 @@ const dropFins = (tris) => {
     seen.get(k).push(i)
   })
   const drop = new Set()
+  // Same three points twice: facing opposite ways is a fin (drop both), same way is a duplicate (drop one).
+  const sameWay = (t, u) => { const k = t.map(key), m = u.map(key); const i = m.indexOf(k[0]); return m[(i + 1) % 3] === k[1] }
   seen.forEach((ids) => {
-    if (ids.length === 2) { drop.add(ids[0]); drop.add(ids[1]) }
+    if (ids.length !== 2) return
+    if (sameWay(tris[ids[0]], tris[ids[1]])) drop.add(ids[1])
+    else { drop.add(ids[0]); drop.add(ids[1]) }
   })
   return tris.filter((t, i) => !drop.has(i))
 }
@@ -139,6 +173,11 @@ const summary = []
 for (const part of parts) {
   const g = part.make()
   const tris = triangles(g)
+  if (part.previewOnly) {
+    renderPNG(path.join(OUT, part.file + '.png'), tris)
+    renderPNG(path.join(OUT, part.file + '-with-tooth.png'), tris, { extra: triangles(part.tooth()), extraColor: [96, 88, 78] })
+    continue
+  }
   const [[x0, y0, z0], [x1, y1, z1]] = measurements.measureBoundingBox(g)
   const size = [x1 - x0, y1 - y0, z1 - z0]
   const vol = measurements.measureVolume(g) / 1000
@@ -148,12 +187,6 @@ for (const part of parts) {
   // Lids print upside down; show them right side up in the preview.
   const shown = part.flip ? tris.map((t) => t.map(([x, y, z]) => [-x, y, -z])) : tris
   renderPNG(path.join(OUT, part.file + '.png'), shown)
-  if (part.tooth) {
-    // Second preview with a rough tooth in place, to show how it sits.
-    const p = Object.assign({}, stand.DEFAULTS, part.tooth)
-    const toothTris = triangles(stand.previewTooth(p, stand.dims(p)))
-    renderPNG(path.join(OUT, part.file + '-with-tooth.png'), tris, { extra: toothTris, extraColor: [96, 88, 78] })
-  }
   const line = `${part.file}: ${size.map((n) => n.toFixed(1)).join(' x ')} mm, ${vol.toFixed(1)} cm3, ${tris.length} triangles, ` +
     `${open ? open + ' OPEN EDGES' : 'closed'}, ${fits ? 'fits 220 bed' : 'TOO BIG'}, min z ${z0.toFixed(2)} (${part.note})`
   console.log(line)
@@ -165,7 +198,7 @@ fs.writeFileSync(path.join(__dirname, 'last-build.txt'), summary.join('\n') + '\
 const { writeZip } = require('./zip')
 const inOut = (names) => names.map((n) => path.join(OUT, n))
 writeZip(path.join(OUT, 'sti-megalodon-tooth-stand.zip'), inOut([
-  'megalodon-tooth-stand-small.stl', 'megalodon-tooth-stand-medium.stl', 'megalodon-tooth-stand-large.stl',
+  ...STAND_SIZES.flatMap((s) => ['megalodon-tooth-stand-' + s.name + '-base.stl', 'megalodon-tooth-stand-' + s.name + '-cradle.stl']),
   'megalodon-tooth-stand.jscad.js', 'PRINT-NOTES.txt'
 ]))
 writeZip(path.join(OUT, 'sti-shark-tooth-box.zip'), inOut([

@@ -1,59 +1,62 @@
 // Megalodon tooth stand, parametric. SharkToothIsland.org
 // License: CC BY-NC 4.0 (see PRINT-NOTES.txt in this folder).
 //
-// Open this file at https://openjscad.xyz (drag it onto the page) to change the
-// size with sliders and export your own STL. Or run tools/3d-print/build.js.
+// Open this file at https://openjscad.xyz to change the size and export your own STL,
+// or run tools/3d-print/build.js.
 //
-// The tooth stands tip down. The tip sits in a shallow dish in the base and the
-// tooth leans back against a Y-shaped cradle on a short post. The website is cut
-// into the sloped front of the base. One piece, prints standing up, no supports.
+// Two parts, both print without supports:
+//   base   - base with a dish for the tooth tip, a post, and a square peg on top
+//   cradle - a C-shaped ring that prints flat and presses onto the peg
+// The tooth drops into the C tip first. The tip rests in the dish and the ring
+// holds the edges, with the open front of the C showing the face of the tooth.
+//
+// Why one cradle fits many teeth: megalodon crowns are roughly similar triangles,
+// so the width of the blade at a given height above the tip is about the same for
+// a 3 inch tooth and a 5 inch tooth. The ring is sized for that width.
 
 const { primitives, booleans, extrusions, transforms, expansions, text, geometries, hulls } = require('@jscad/modeling')
-const { roundedRectangle, rectangle, cuboid, sphere, polygon } = primitives
+const { roundedRectangle, rectangle, cuboid, sphere, polygon, ellipsoid } = primitives
 const { union, subtract } = booleans
 const { extrudeLinear } = extrusions
 const { translate, rotateX, transform } = transforms
-const { expand } = expansions
+const { expand, offset } = expansions
+const { hull } = hulls
 
 const getParameterDefinitions = () => [
+  { name: 'part', type: 'choice', values: ['both', 'base', 'cradle', 'assembled'], initial: 'both', caption: 'Part' },
   { name: 'slant', type: 'float', initial: 102, min: 40, max: 180, step: 1, caption: 'Largest tooth slant height (mm). 1 in = 25.4 mm' },
-  { name: 'lean', type: 'float', initial: 10, min: 4, max: 20, step: 1, caption: 'Lean back angle (degrees)' },
-  { name: 'cradle', type: 'float', initial: 0.55, min: 0.35, max: 0.8, step: 0.05, caption: 'Cradle height, as a share of slant height' },
+  { name: 'width', type: 'float', initial: 1.25, min: 1.0, max: 1.8, step: 0.05, caption: 'Cradle width factor. Raise it if a wide tooth does not reach the dish' },
   { name: 'label', type: 'text', initial: 'SHARKTOOTHISLAND.ORG', caption: 'Label on the front (blank for none)' }
 ]
 
-const DEFAULTS = { slant: 102, lean: 10, cradle: 0.55, label: 'SHARKTOOTHISLAND.ORG' }
+const DEFAULTS = { part: 'both', slant: 102, width: 1.25, label: 'SHARKTOOTHISLAND.ORG' }
 
-// Proportions from typical megalodon teeth: width about 0.8 x slant height,
-// thickness about 0.15 x slant height where the cradle touches.
 const dims = (p) => {
-  const slant = p.slant
-  const toothW = 0.8 * slant
-  const toothT = 0.15 * slant
-  const lean = (p.lean * Math.PI) / 180
-  const baseH = 8 + 0.04 * slant // base height
-  const bevel = baseH - 3 // sloped front face, 45 degrees
-  const dishR = Math.max(4, 0.05 * slant) // dish for the tip
+  const S = p.slant
+  const h = 0.5 * S // height of the ring's middle above the base top, below the root even for the smallest tooth in range
+  const ringW = p.width * h // inside width of the C
+  const ringD = 0.28 * h + 4 // inside front to back
+  const wall = 3.2
+  const ringH = Math.max(8, 0.09 * S)
+  const opening = 0.55 * ringW // open front of the C, narrower than the tooth so it cannot fall forward
+  const peg = 7
+  const fit = 0.15 // clearance per side between peg and socket
+  const post = 12
+  const baseH = 8 + 0.04 * S
+  const bevel = baseH - 3
+  const dishR = Math.max(4, 0.045 * S)
   const dishD = 2.5
-  const h = p.cradle * slant // cradle tips above the base top
-  const span = 0.3 * toothW // half the distance between cradle tips
-  const armRise = span * Math.tan((50 * Math.PI) / 180) // arms rise at 50 degrees, printable
-  const hj = Math.max(8, h - armRise) // where the arms leave the post
-  const postW = Math.max(8, 0.08 * slant)
-  const armW = Math.max(6, 0.06 * slant)
-  const forkT = Math.max(6, 0.07 * slant) // front to back thickness of post and arms
-  // Tip sits in front of the cradle so the tooth leans back onto it.
-  const tipOff = h * Math.tan(lean) + toothT / 2
-  const tipY = bevel + dishR + 4
-  const forkY = tipY + tipOff // front face of the post
-  const braceL = 0.35 * hj
-  const D = forkY + forkT + braceL + 4
-  const W = Math.max(68, 0.85 * toothW) // 68 mm leaves room for the website label
-  return { slant, toothW, toothT, lean, baseH, bevel, dishR, dishD, h, span, hj, postW, armW, forkT, tipY, forkY, braceL, D, W }
+  const dishY = bevel + dishR + 5
+  const ringY = dishY + 2 // ring center a little behind the tip, so the tooth leans back onto the C
+  const tab = peg + 9
+  const postY = ringY + ringD / 2 + wall + tab / 2 - 1
+  const D = postY + post / 2 + 12
+  const W = Math.max(68, ringW + 2 * wall + 10)
+  const ringZ = baseH + h - ringH / 2 // bottom of the ring when assembled
+  return { S, h, ringW, ringD, wall, ringH, opening, peg, fit, post, baseH, bevel, dishR, dishD, dishY, ringY, tab, postY, D, W, ringZ }
 }
 
 // Map a 2D shape drawn in (y, z) and extruded along x, centered on x = 0.
-// A cyclic swap of axes, so faces keep their outward direction.
 const YZ = [0, 1, 0, 0, 0, 0, 1, 0, 1, 0, 0, 0, 0, 0, 0, 1]
 const sideProfile = (shape2D, width) => translate([-width / 2, 0, 0], transform(YZ, extrudeLinear({ height: width }, shape2D)))
 
@@ -61,16 +64,18 @@ const sideProfile = (shape2D, width) => translate([-width / 2, 0, 0], transform(
 const tidy = (g) => {
   const sides = []
   const far = (a, b) => Math.hypot(a[0] - b[0], a[1] - b[1]) > 0.02
-  geometries.geom2.toOutlines(g).forEach((outline) => {
+  let outlines
+  try { outlines = geometries.geom2.toOutlines(g) } catch (e) { return g } // leave odd shapes as they are
+  outlines.forEach((outline) => {
     const pts = []
     outline.forEach(([x, y]) => {
-      const p = [Math.round(x * 100) / 100, Math.round(y * 100) / 100]
-      if (!pts.length || far(p, pts[pts.length - 1])) pts.push(p)
+      const q = [Math.round(x * 100) / 100, Math.round(y * 100) / 100]
+      if (!pts.length || far(q, pts[pts.length - 1])) pts.push(q)
     })
     while (pts.length > 2 && !far(pts[0], pts[pts.length - 1])) pts.pop()
     let area = 0
-    pts.forEach((p, i) => { const q = pts[(i + 1) % pts.length]; area += p[0] * q[1] - q[0] * p[1] })
-    if (pts.length < 3 || Math.abs(area / 2) < 0.4) return // slivers too small to print
+    pts.forEach((a, i) => { const b = pts[(i + 1) % pts.length]; area += a[0] * b[1] - b[0] * a[1] })
+    if (pts.length < 3 || Math.abs(area / 2) < 0.4) return
     for (let i = 0; i < pts.length; i++) sides.push([pts[i], pts[(i + 1) % pts.length]])
   })
   return geometries.geom2.create(sides)
@@ -81,74 +86,87 @@ const label2D = (str, maxW, maxH) => {
   if (!str) return null
   let a = Infinity, b = -Infinity
   text.vectorText({ height: 10, input: str }).forEach((seg) => seg.forEach(([x]) => { a = Math.min(a, x); b = Math.max(b, x) }))
-  // vectorText capitals stand 1.5 x the height option; work in real letter height.
-  const cap = Math.min(maxH, (15 * maxW) / (b - a))
-  if (cap < 3) return null // too small to print cleanly
+  const cap = Math.min(maxH, (15 * maxW) / (b - a)) // capitals stand 1.5 x the height option
+  if (cap < 3) return null
   const segs = text.vectorText({ height: cap / 1.5, input: str })
   let x0 = Infinity, x1 = -Infinity, y0 = Infinity, y1 = -Infinity
   segs.forEach((seg) => seg.forEach(([x, y]) => { x0 = Math.min(x0, x); x1 = Math.max(x1, x); y0 = Math.min(y0, y); y1 = Math.max(y1, y) }))
   const stroke = Math.max(0.7, cap * 0.12)
-  const shapes = segs.map((seg) => translate([-(x0 + x1) / 2, -(y0 + y1) / 2, 0],
-    expand({ delta: stroke / 2, corners: 'chamfer' }, geometries.path2.fromPoints({}, seg))))
-  return tidy(union(shapes))
+  return tidy(union(segs.map((seg) => translate([-(x0 + x1) / 2, -(y0 + y1) / 2, 0],
+    expand({ delta: stroke / 2, corners: 'chamfer' }, geometries.path2.fromPoints({}, seg))))))
 }
 
 const makeBase = (p, d) => {
   // Front edge at y = 0, back toward +y, centered on x = 0.
-  let base = translate([0, d.D / 2, 0], extrudeLinear({ height: d.baseH }, roundedRectangle({ size: [d.W, d.D], roundRadius: 5, segments: 32 })))
-  // 45 degree slope across the front top edge.
-  const cut = polygon({ points: [[-1, d.baseH - d.bevel - 1], [d.bevel, d.baseH], [d.bevel, d.baseH + 5], [-1, d.baseH + 5]] })
-  base = subtract(base, sideProfile(cut, d.W + 2))
-  // Dish for the tooth tip.
-  const r = (d.dishR * d.dishR + d.dishD * d.dishD) / (2 * d.dishD) // sphere radius giving that dish
-  base = subtract(base, translate([0, d.tipY, d.baseH + r - d.dishD], sphere({ radius: r, segments: 48 })))
-  // Website cut into the slope.
-  const face = d.bevel * Math.SQRT2
-  const lbl = label2D(p.label, d.W - 14, face - 3.5)
+  let base = translate([0, d.D / 2, 0], extrudeLinear({ height: d.baseH }, roundedRectangle({ size: [d.W, d.D], roundRadius: 6, segments: 32 })))
+  base = subtract(base, sideProfile(polygon({ points: [[-1, d.baseH - d.bevel - 1], [d.bevel, d.baseH], [d.bevel, d.baseH + 5], [-1, d.baseH + 5]] }), d.W + 2))
+  const r = (d.dishR * d.dishR + d.dishD * d.dishD) / (2 * d.dishD)
+  base = subtract(base, translate([0, d.dishY, d.baseH + r - d.dishD], sphere({ radius: r, segments: 48 })))
+  const lbl = label2D(p.label, d.W - 14, d.bevel * Math.SQRT2 - 3.5)
   if (lbl) {
-    const depth = 0.6
-    let cutter = translate([0, 0, -depth], extrudeLinear({ height: depth + 2 }, lbl))
-    cutter = rotateX(Math.PI / 4, cutter) // lay it on the slope, letters reading upward
-    base = subtract(base, translate([0, d.bevel / 2, d.baseH - d.bevel / 2], cutter))
+    // Cut it in a frame where the slope is flat, so the cut walls line up with the axes.
+    const toFlat = (g) => rotateX(-Math.PI / 4, translate([0, -d.bevel / 2, -(d.baseH - d.bevel / 2)], g))
+    const fromFlat = (g) => translate([0, d.bevel / 2, d.baseH - d.bevel / 2], rotateX(Math.PI / 4, g))
+    base = fromFlat(subtract(toFlat(base), translate([0, 0, -0.6], extrudeLinear({ height: 2.6 }, lbl))))
   }
-  return base
+  // Post with a sloped foot (27 degrees from vertical, prints clean) and a keyed square peg.
+  const foot = hull(
+    translate([0, d.postY, d.baseH - 1.5], cuboid({ size: [d.post + 12, d.post + 12, 1] })), // starts inside the base, never flush with its top
+    translate([0, d.postY, d.baseH + 10], cuboid({ size: [d.post, d.post, 0.01] }))
+  )
+  const post = translate([0, d.postY, (d.baseH - 1 + d.ringZ) / 2], cuboid({ size: [d.post, d.post, d.ringZ - d.baseH + 1] }))
+  const pegTop = d.ringZ + d.ringH - 0.4
+  const peg = hull(
+    translate([0, d.postY, (d.ringZ - 0.5 + pegTop - 1) / 2], cuboid({ size: [d.peg, d.peg, pegTop - 1 - d.ringZ + 0.5] })),
+    translate([0, d.postY, pegTop - 0.005], cuboid({ size: [d.peg - 1.6, d.peg - 1.6, 0.01] }))
+  )
+  return union(base, foot, post, peg)
 }
 
+// The C, drawn flat (z = 0 up), centered on the ring.
 const makeCradle = (p, d) => {
-  // Drawn flat in (x, height), then stood up and given its front to back thickness.
-  const arms = expand({ delta: d.armW / 2, corners: 'round', segments: 32 },
-    geometries.path2.fromPoints({}, [[-d.span, d.h], [0, d.hj], [d.span, d.h]]))
-  const post = translate([0, (d.hj - 1) / 2, 0], rectangle({ size: [d.postW, d.hj + 1] }))
-  let fork = extrudeLinear({ height: d.forkT }, union(arms, post))
-  fork = rotateX(Math.PI / 2, fork) // height now along +z, thickness along -y
-  fork = translate([0, d.forkY + d.forkT, d.baseH - 1], fork)
-  // Brace behind the post, 45 degrees, so it prints without support and stays stiff.
-  const braceH = d.braceL
-  const brace = sideProfile(polygon({ points: [
-    [d.forkY + d.forkT - 1, d.baseH - 1], [d.forkY + d.forkT + d.braceL, d.baseH - 1], [d.forkY + d.forkT - 1, d.baseH + braceH]
-  ] }), d.postW)
-  return union(fork, brace)
+  const round = (g, r) => offset({ delta: r, corners: 'round', segments: 24 }, offset({ delta: -r, corners: 'round', segments: 24 }, g))
+  const inner = roundedRectangle({ size: [d.ringW, d.ringD], roundRadius: Math.min(d.ringD / 2 - 0.1, 12), segments: 48 })
+  const outer = roundedRectangle({ size: [d.ringW + 2 * d.wall, d.ringD + 2 * d.wall], roundRadius: Math.min(d.ringD / 2 - 0.1, 12) + d.wall, segments: 48 })
+  let c = subtract(outer, inner, translate([0, -d.ringD / 2, 0], rectangle({ size: [d.opening, d.ringD] })))
+  c = round(c, 1.2) // soften the lip ends
+  const tabBack = d.postY - d.ringY + d.tab / 2
+  const tabFront = d.ringD / 2
+  const tab = translate([0, (tabFront + tabBack) / 2, 0], roundedRectangle({ size: [d.tab, tabBack - tabFront], roundRadius: 3, segments: 24 }))
+  const socket = translate([0, d.postY - d.ringY, 0], rectangle({ size: [d.peg + 2 * d.fit, d.peg + 2 * d.fit] }))
+  return extrudeLinear({ height: d.ringH }, subtract(union(c, tab), socket))
 }
 
-// A rough tooth shape for preview images only (not part of the print).
-const previewTooth = (p, d) => {
-  const s = d.slant
-  const w = d.toothW
-  const outline = polygon({ points: [
-    [0, 0], [w * 0.36, s * 0.62], [w * 0.5, s * 0.78], [w * 0.42, s * 0.95], [w * 0.15, s * 0.9], [0, s * 0.83],
-    [-w * 0.15, s * 0.9], [-w * 0.42, s * 0.95], [-w * 0.5, s * 0.78], [-w * 0.36, s * 0.62]
+// A rough tooth for preview images only: thin lens-shaped blade, root with a notch.
+const previewTooth = (p, d, slant) => {
+  const S = slant || d.S
+  const tipZ = d.baseH - d.dishD + 0.6
+  const crownZ = tipZ + 0.72 * S
+  const y = d.dishY
+  const blade = hull(
+    translate([0, y, tipZ + 1], sphere({ radius: 1, segments: 12 })),
+    translate([0, y, crownZ], ellipsoid({ radius: [0.4 * S, 0.07 * S, 0.5], segments: 48 }))
+  )
+  const rootOutline = polygon({ points: [
+    [-0.4 * S, 0], [0.4 * S, 0], [0.38 * S, 0.12 * S], [0.3 * S, 0.2 * S], [0.13 * S, 0.18 * S],
+    [0, 0.1 * S], [-0.13 * S, 0.18 * S], [-0.3 * S, 0.2 * S], [-0.38 * S, 0.12 * S]
   ] })
-  let tooth = extrudeLinear({ height: d.toothT }, outline)
-  tooth = rotateX(Math.PI / 2, tooth) // stands up, thickness along -y
-  tooth = translate([0, d.toothT / 2, 0], tooth) // centered on y = 0
-  tooth = rotateX(-d.lean, tooth) // lean back
-  return translate([0, d.tipY, d.baseH - d.dishD + 0.5], tooth)
+  let root = extrudeLinear({ height: 0.12 * S }, rootOutline)
+  root = rotateX(Math.PI / 2, root) // stand it up; thickness along -y
+  root = translate([0, y + 0.06 * S, crownZ - 0.5], root)
+  return union(blade, root)
 }
+
+const cradleInPlace = (p, d) => translate([0, d.ringY, d.ringZ], makeCradle(p, d))
 
 const main = (params) => {
   const p = Object.assign({}, DEFAULTS, params)
   const d = dims(p)
-  return union(makeBase(p, d), makeCradle(p, d))
+  if (p.part === 'base') return makeBase(p, d)
+  if (p.part === 'cradle') return makeCradle(p, d)
+  if (p.part === 'assembled') return [makeBase(p, d), cradleInPlace(p, d)]
+  // Both parts side by side, ready to print.
+  return [makeBase(p, d), translate([d.W / 2 + d.ringW / 2 + d.wall + 10, d.D / 2, 0], makeCradle(p, d))]
 }
 
-module.exports = { main, getParameterDefinitions, dims, previewTooth, DEFAULTS }
+module.exports = { main, getParameterDefinitions, dims, previewTooth, cradleInPlace, DEFAULTS }

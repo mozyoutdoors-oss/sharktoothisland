@@ -1,15 +1,18 @@
 // Shark tooth box with compartments and a press-fit lid, parametric. SharkToothIsland.org
 // License: CC BY-NC 4.0 (see PRINT-NOTES.txt in this folder).
 //
-// Open this file at https://openjscad.xyz (drag it onto the page) to change the
-// grid with sliders and export your own STL. Or run tools/3d-print/build.js.
+// Open this file at https://openjscad.xyz to change the grid and export your own STL,
+// or run tools/3d-print/build.js.
 //
 // The dividers run all the way up to the lid, so small teeth stay in their own cell.
+// Cells are numbered on the floor, to match a find log (the free field guide has one).
+// The lid has a ruler on two edges, inches in front and centimeters at the back, and
+// the front wall of the box has a centimeter scale. Lay a tooth on it to measure.
 // The lid's skirt slides over a thin step at the top of the box wall.
 // Box prints open side up, lid prints top face down. No supports.
 
-const { primitives, booleans, extrusions, transforms, expansions, text, geometries } = require('@jscad/modeling')
-const { roundedRectangle, cylinder } = primitives
+const { primitives, booleans, extrusions, transforms, expansions, text, geometries, measurements } = require('@jscad/modeling')
+const { roundedRectangle, cylinder, rectangle } = primitives
 const { union, subtract } = booleans
 const { extrudeLinear } = extrusions
 const { translate, rotateX, rotateY } = transforms
@@ -21,12 +24,14 @@ const getParameterDefinitions = () => [
   { name: 'rows', type: 'int', initial: 3, min: 1, max: 10, step: 1, caption: 'Rows' },
   { name: 'cell', type: 'float', initial: 28, min: 10, max: 120, step: 1, caption: 'Cell size, inside (mm). Teeth under 1 in: 28' },
   { name: 'depth', type: 'float', initial: 14, min: 6, max: 60, step: 1, caption: 'Cell depth (mm)' },
+  { name: 'ruler', type: 'checkbox', checked: true, caption: 'Rulers on the lid and box' },
+  { name: 'numbers', type: 'checkbox', checked: true, caption: 'Number the cells' },
   { name: 'fit', type: 'float', initial: 0.15, min: 0, max: 0.6, step: 0.05, caption: 'Lid clearance per side (mm). Raise if too tight' },
   { name: 'title', type: 'text', initial: 'SHARK TEETH', caption: 'Lid title (blank for none)' },
   { name: 'subtitle', type: 'text', initial: 'SHARKTOOTHISLAND.ORG', caption: 'Lid second line (blank for none)' }
 ]
 
-const DEFAULTS = { part: 'both', cols: 3, rows: 3, cell: 28, depth: 14, fit: 0.15, title: 'SHARK TEETH', subtitle: 'SHARKTOOTHISLAND.ORG' }
+const DEFAULTS = { part: 'both', cols: 3, rows: 3, cell: 28, depth: 14, ruler: true, numbers: true, fit: 0.15, title: 'SHARK TEETH', subtitle: 'SHARKTOOTHISLAND.ORG' }
 
 const dims = (p) => {
   const wall = 3.0 // full wall
@@ -48,7 +53,9 @@ const outline = (d, grow = 0) => roundedRectangle({ size: [d.W + 2 * grow, d.D +
 const tidy = (g) => {
   const sides = []
   const far = (a, b) => Math.hypot(a[0] - b[0], a[1] - b[1]) > 0.02
-  geometries.geom2.toOutlines(g).forEach((outline) => {
+  let outlines
+  try { outlines = geometries.geom2.toOutlines(g) } catch (e) { return g } // leave odd shapes as they are
+  outlines.forEach((outline) => {
     const pts = []
     outline.forEach(([x, y]) => {
       const p = [Math.round(x * 100) / 100, Math.round(y * 100) / 100]
@@ -61,6 +68,68 @@ const tidy = (g) => {
     for (let i = 0; i < pts.length; i++) sides.push([pts[i], pts[(i + 1) % pts.length]])
   })
   return geometries.geom2.create(sides)
+}
+
+// Block digits made only of straight bars, like a seven segment display. Square
+// shapes cut cleanly, which matters for the many small numbers on the rulers.
+const SEGS = { 0: 'abcdef', 1: 'bc', 2: 'abged', 3: 'abgcd', 4: 'fgbc', 5: 'afgcd', 6: 'afgedc', 7: 'abc', 8: 'abcdefg', 9: 'abcdfg' }
+const digits2D = (str, cx, cy, cap) => {
+  const w = Math.round(cap * 0.55 * 20) / 20
+  const t = Math.max(0.6, Math.round(cap * 0.16 * 20) / 20)
+  const gap = Math.max(0.8, cap * 0.25)
+  const bars = []
+  const total = str.length * w + (str.length - 1) * gap
+  str.split('').forEach((ch, i) => {
+    const x0 = i * (w + gap)
+    const bar = (x, y, bw, bh) => bars.push(translate([x0 + x + bw / 2, y + bh / 2, 0], rectangle({ size: [bw, bh] })))
+    const h2 = cap / 2
+    for (const s of SEGS[ch] || '') {
+      if (s === 'a') bar(0, cap - t, w, t)
+      if (s === 'g') bar(0, h2 - t / 2, w, t)
+      if (s === 'd') bar(0, 0, w, t)
+      if (s === 'f') bar(0, h2 - t / 2, t, h2 + t / 2)
+      if (s === 'b') bar(w - t, h2 - t / 2, t, h2 + t / 2)
+      if (s === 'e') bar(0, 0, t, h2 + t / 2)
+      if (s === 'c') bar(w - t, 0, t, h2 + t / 2)
+    }
+  })
+  return { shape: translate([cx - total / 2, cy - cap / 2, 0], union(bars)), width: total }
+}
+
+// Ruler marks as 2D shapes along the x axis, starting at x = 0 on the line y = 0.
+// marks: list of [spacing in mm, tick length]. Ticks grow toward +y, or toward -y
+// with down. Numbers go past the long ticks, or beside them (left aligned) with beside.
+// Numbers always read upright.
+const ENGRAVE_W = 0.6 // narrowest groove a 0.4 mm nozzle leaves clean
+const ruler2D = (length, marks, numberEvery, opts = {}) => {
+  const sign = opts.down ? -1 : 1
+  const shapes = []
+  const done = new Set()
+  marks.slice().sort((a, b) => b[0] - a[0]).forEach(([step, len]) => {
+    for (let i = 0; i * step <= length + 1e-6; i++) {
+      const x = Math.round(i * step * 1000) / 1000
+      if (done.has(x)) continue
+      done.add(x)
+      shapes.push(translate([x, sign * len / 2, 0], rectangle({ size: [ENGRAVE_W, len] })))
+    }
+  })
+  const longest = Math.max(...marks.map((m) => m[1]))
+  const numY = sign * (opts.beside ? longest - 1.5 : longest + 1.2 + 1.5)
+  for (let n = 0; n * numberEvery <= length + 1e-6; n++) {
+    const x = n * numberEvery
+    if (n === 0 && opts.unit) {
+      // Unit name in place of the zero, starting just left of the zero tick.
+      const u = textLine(opts.unit, 0, numY, 12, 3)
+      if (u) {
+        const [[ux0]] = measurements.measureBoundingBox(u.shape)
+        shapes.push(translate([-1.5 - ux0, 0, 0], u.shape))
+      }
+      continue
+    }
+    const t = digits2D(String(n), 0, numY, 3)
+    shapes.push(opts.beside ? translate([x + ENGRAVE_W / 2 + 0.9 + t.width / 2, 0, 0], t.shape) : translate([x, 0, 0], t.shape))
+  }
+  return union(shapes)
 }
 
 const textLine = (str, cx, cy, maxW, maxH) => {
@@ -96,7 +165,33 @@ const makeBox = (p, d) => {
       cells.push(translate([x, y, d.floor], extrudeLinear({ height: d.H }, roundedRectangle({ size: [p.cell, p.cell], roundRadius: Math.min(3, p.cell / 5), segments: 24 }))))
     }
   }
-  return subtract(box, union(cells))
+  box = subtract(box, union(cells))
+  // Cell numbers on the floors, in reading order (back row first, left to right).
+  if (p.numbers) {
+    const nums = []
+    const cap = Math.min(5, p.cell * 0.2)
+    for (let c = 0; c < p.cols; c++) {
+      for (let r = 0; r < p.rows; r++) {
+        const n = (p.rows - 1 - r) * p.cols + c + 1
+        const x = -d.W / 2 + d.wall + c * (p.cell + d.div) + 2.5
+        const y = -d.D / 2 + d.wall + r * (p.cell + d.div) + 2.5
+        const t = digits2D(String(n), 0, 0, cap)
+        nums.push(translate([x + t.width / 2, y + cap / 2, 0], t.shape))
+      }
+    }
+    if (nums.length) box = subtract(box, translate([0, 0, d.floor - 0.6], extrudeLinear({ height: 1.2 }, union(nums))))
+  }
+  // Centimeter scale on the outside of the front wall, below where the lid skirt ends.
+  if (p.ruler) {
+    const x0 = -d.W / 2 + d.r + 1
+    const length = Math.floor(d.W - 2 * (d.r + 1) - 5)
+    // Numbers sit beside the long ticks rather than above, so the scale fits a short wall.
+    const marks = ruler2D(length, [[10, 4.2], [5, 2.8], [2, 1.8]], 10, { beside: true })
+    let cutter = extrudeLinear({ height: 1.2 }, translate([x0, 1.2, 0], marks))
+    cutter = rotateX(Math.PI / 2, cutter) // drawn upright on the wall, cut into it
+    box = subtract(box, translate([0, -d.D / 2 + 0.6, 0], cutter))
+  }
+  return box
 }
 
 // Lid modeled the way it sits on the box (top up), then flipped to print.
@@ -111,8 +206,19 @@ const makeLid = (p, d) => {
   const top = d.skirtH + d.lidT
   const depth = 0.6
   const lines = []
-  const t1 = textLine(p.title, 0, 0, d.W - 16, Math.min(12, d.D * 0.18))
-  const t2 = textLine(p.subtitle, 0, 0, d.W - 16, Math.min(6, d.D * 0.08))
+  // Rulers along the front edge (inches) and back edge (centimeters), both reading from the front.
+  const edge = 2.5
+  const x0 = -d.W / 2 + d.r + 2
+  const usable = d.W - 2 * (d.r + 2)
+  if (p.ruler) {
+    const inches = Math.floor(usable / 25.4) * 25.4
+    lines.push(translate([x0, -d.D / 2 + edge, 0], ruler2D(inches, [[25.4, 5], [12.7, 3.8], [6.35, 2.8], [3.175, 1.8]], 25.4, { unit: 'IN' })))
+    const cm = Math.floor(usable / 10) * 10
+    lines.push(translate([x0, d.D / 2 - edge, 0], ruler2D(cm, [[10, 5], [5, 2.8], [2, 1.8]], 10, { down: true, unit: 'CM' })))
+  }
+  const band = p.ruler ? d.D - 2 * (edge + 5 + 1.2 + 3 + 3) : d.D - 16
+  const t1 = textLine(p.title, 0, 0, d.W - 16, Math.min(12, band * 0.4))
+  const t2 = textLine(p.subtitle, 0, 0, d.W - 16, Math.min(6, band * 0.2))
   if (t1 && t2) {
     const gap = t1.h * 0.6
     lines.push(translate([0, (t2.h + gap) / 2, 0], t1.shape), translate([0, -(t1.h + gap) / 2, 0], t2.shape))

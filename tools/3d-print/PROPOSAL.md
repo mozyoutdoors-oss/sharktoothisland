@@ -11,7 +11,7 @@ Status: files built on branch `feature/3d-print-files`. Nothing is linked from a
 | Shark tooth box, 5x4 | box + lid STL | teeth under 3/4 in (20 mm cells) |
 
 - Parametric sources in `downloads/3d-print/*.jscad.js` (JSCAD, runs in the browser at openjscad.xyz or in Node). `tools/3d-print/build.js` rebuilds every STL and preview PNG and checks each mesh is closed and fits a 220 x 220 mm bed. All seven parts pass.
-- No supports on any part. Stand (redesigned Nov 9 from Rob's photo of a store-bought stand): tooth tip down in a small dish in the base, leaning back 10 degrees on a Y-shaped cradle on a short post, with SHARKTOOTHISLAND.ORG cut into the sloped front of the base. Box lid has "SHARK TEETH" and "SHARKTOOTHISLAND.ORG" engraved on top. Both labels are parameters and can be blank.
+- No supports on any part. Stand (third version, Nov 9): two parts. The base has a dish for the tooth tip and a post with a square peg; a flat-printed C-shaped cradle presses onto the peg and holds the blade edges. Box: numbered cells, inch and cm rulers on the lid, cm scale on the front wall.
 - `PRINT-NOTES.txt` has print settings, fit tuning, and the license.
 
 Not yet verified:
