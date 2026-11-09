@@ -78,6 +78,21 @@ CC BY-NC 4.0 (already written into the files as the proposed license).
 
 Other options: CC BY 4.0 (more sharing, allows selling prints), CC BY-NC-SA 4.0 (remixes must carry the same license). Change the two source headers and PRINT-NOTES.txt if Rob picks another.
 
+## Update Nov 9: Rob plans to sell printed stands on Amazon
+
+This changes the plan for the stand. Nothing on Amazon was looked up; no prices, fees, or Amazon search numbers here are measured.
+
+Recommended split:
+- **Stand: product, not a free download.** Keep the stand STLs and source out of `downloads/` and off the site. Free files would undercut the listing, and CC BY-NC is hard to enforce against other Amazon sellers. Move them to a private folder before this branch is merged, since this repo is public.
+- **Box: stays free** on the site behind the email signup, as planned. It still grows the list and does not compete with the stand.
+- The website cut into every stand sold sends buyers to the site and the email list.
+
+Open points for Rob:
+- CLAUDE.md says island content never plugs Mozy. If Mozy is the seller, a link from the site to the Amazon listing would break that rule. Decide whether the site links to the listing at all.
+- Label: SHARKTOOTHISLAND.ORG (current) or MEGALODON like the store-bought stand. It is one setting.
+- Per-unit cost: slice the medium stand in Bambu Studio for real print time and grams. The solid volume is 49 cm3, so it uses at most about 61 g of PLA, less with infill.
+- Listing photos must be real photos of printed stands with real teeth.
+
 ## Decisions for Rob
 
 1. Approve the designs after a test print (or ask for changes: sizes, labels, lean angle).
