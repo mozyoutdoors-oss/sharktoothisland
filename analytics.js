@@ -20,6 +20,11 @@
     s.async = true;
     s.src = 'https://www.googletagmanager.com/gtag/js?id=' + GA4_ID;
     document.head.appendChild(s);
+    // Metricool website tracker (brand "Shark Tooth Island", added Nov 27, 2026).
+    var m = document.createElement('script');
+    m.src = 'https://tracker.metricool.com/resources/be.js';
+    m.onload = function () { if (window.beTracker) window.beTracker.t({ hash: '580fae51e3607ee9131a1240d6e29cd7' }); };
+    document.head.appendChild(m);
   }
   function idle() { if ('requestIdleCallback' in window) requestIdleCallback(load, { timeout: 4000 }); else setTimeout(load, 2000); }
   if (document.readyState === 'complete') idle(); else window.addEventListener('load', idle, { once: true });
