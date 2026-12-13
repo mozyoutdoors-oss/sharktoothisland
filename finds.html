@@ -25,13 +25,33 @@
 </style>
 <script src="/analytics.js" defer></script>
 <link rel="stylesheet" href="/css/tw/finds.css?v=20261102b">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://sharktoothisland.org/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Reader Finds",
+      "item": "https://sharktoothisland.org/finds.html"
+    }
+  ]
+}
+</script>
 </head>
 <body class="bg-surface text-on-surface font-body selection:bg-primary-fixed selection:text-on-primary">
 
 <!-- NAV -->
 <header class="sticky top-0 z-50 bg-white/80 backdrop-blur-xl shadow-sm shadow-blue-900/5">
   <nav class="flex justify-between items-center max-w-7xl mx-auto px-6 md:px-8 h-20">
-    <a href="index.html" class="text-[17px] sm:text-xl font-bold tracking-tight text-blue-900 font-headline whitespace-nowrap mr-4">SharkToothIsland.org</a>
+    <a href="/" class="text-[17px] sm:text-xl font-bold tracking-tight text-blue-900 font-headline whitespace-nowrap mr-4">SharkToothIsland.org</a>
     <div class="hidden md:flex items-center gap-8">
       <a href="field-guide.html" class="text-slate-600 hover:text-blue-600 font-label text-sm uppercase tracking-widest transition-colors">Field Guide</a>
       <a href="field-notes/" class="text-slate-600 hover:text-blue-600 font-label text-sm uppercase tracking-widest transition-colors">Field Notes</a>
@@ -71,7 +91,7 @@
 
   <section class="max-w-6xl mx-auto px-5 md:px-8 pt-12 md:pt-16 pb-20">
     <nav class="mono text-[10px] uppercase tracking-[0.25em] mb-8" style="color:var(--faint)" aria-label="Breadcrumb">
-      <a href="index.html" class="hover:underline" style="color:var(--faint)">Home</a><span class="mx-2">&middot;</span><span style="color:var(--sky)">Reader Finds</span>
+      <a href="/" class="hover:underline" style="color:var(--faint)">Home</a><span class="mx-2">&middot;</span><span style="color:var(--sky)">Reader Finds</span>
     </nav>
 
     <div class="flex flex-col md:flex-row md:items-end md:justify-between gap-6 mb-10">
