@@ -588,6 +588,7 @@ function renderBriefing(dateStr, tides, curve, weather) {
         <span class="cell-label">Best low tide</span>
         <div class="cell-value good">${s.lowTime}</div>
         <div class="cell-note">${s.lowHeight} ft \u00B7 ${lowQuality[1]}</div>
+        <div class="cell-note">Orton Point time. About 20 min later at the island.</div>
       </div>
       <div class="data-cell">
         <span class="cell-label">Tidal range</span>
@@ -631,6 +632,7 @@ function renderBriefing(dateStr, tides, curve, weather) {
         <thead><tr><th>Type</th><th>Time</th><th>Height</th><th>Notes</th></tr></thead>
         <tbody>${tideRows}</tbody>
       </table>
+      <p class="cell-note" style="margin-top:10px;">Times are for NOAA's Orton Point station, about 4 miles downriver. The tide reaches the island later, so low tide there comes roughly 20 minutes after these times (our estimate).</p>
     </div>
 
     <!-- FIELD BRIEFING -->
