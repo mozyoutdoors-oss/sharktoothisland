@@ -1,0 +1,560 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Shark Tooth Island Field Guide</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Public+Sans:ital,wght@0,400;0,600;0,700;0,800;1,400&family=Space+Grotesk:wght@500;700&display=swap">
+<style>
+  /* Print field guide: letter pages, the site's blue + paper look, a logbook feel */
+  :root {
+    --blue: #085f9e; --blue-dark: #0b2a42; --ink: #1a1c1c; --ink-mid: #414750; --ink-soft: #717781;
+    --paper: #fbf9f4; --sand: #efe8d8; --rule: #d6d0c3; --amber: #d97b2b; --amber-soft: #fbeedd;
+    --body: "Public Sans", Arial, sans-serif; --label: "Space Grotesk", Arial, sans-serif;
+  }
+  @page { size: letter; margin: 0; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; background: #999; }
+  body { font-family: var(--body); color: var(--ink); font-size: 10.5pt; line-height: 1.5; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .page { width: 8.5in; height: 11in; padding: .65in .7in .8in; background: var(--paper); position: relative; overflow: hidden; page-break-after: always; break-after: page; margin: 0 auto .25in; }
+  .page:last-child { page-break-after: auto; break-after: auto; }
+  @media print { html, body { background: none; } .page { margin: 0; } }
+
+  .label { font-family: var(--label); font-size: 7.5pt; font-weight: 700; letter-spacing: .22em; text-transform: uppercase; color: var(--blue); }
+  h1, h2, h3 { margin: 0; letter-spacing: -.02em; line-height: 1.1; }
+  h2 { font-size: 24pt; font-weight: 800; margin: .08in 0 .14in; }
+  h3 { font-size: 12pt; font-weight: 800; margin: 0 0 .05in; }
+  p { margin: 0 0 .1in; }
+  .lede { font-size: 12pt; color: var(--ink-mid); max-width: 6in; }
+  .muted { color: var(--ink-mid); }
+  ul { margin: 0 0 .1in; padding-left: .18in; }
+  li { margin: 0 0 .05in; }
+  .cols { display: grid; grid-template-columns: 1fr 1fr; gap: .3in; }
+  .box { border: 1px solid var(--rule); background: #fff; padding: .16in .18in; border-radius: 3px; }
+  .box-blue { border-left: 4px solid var(--blue); }
+  .box-amber { background: var(--amber-soft); border: 1px solid #efc9a0; border-left: 4px solid var(--amber); }
+  .runner { position: absolute; left: .7in; right: .7in; bottom: .38in; display: flex; justify-content: space-between; font-family: var(--label); font-size: 7pt; letter-spacing: .16em; text-transform: uppercase; color: var(--ink-soft); border-top: 1px solid var(--rule); padding-top: .08in; }
+  figure { margin: 0; }
+  figcaption { font-size: 8pt; color: var(--ink-soft); margin-top: .05in; }
+  img { display: block; max-width: 100%; }
+
+  /* Cover */
+  .cover { padding: 0; background: var(--blue-dark); color: #fff; }
+  .cover-photo { height: 5.4in; background: url("img/hero-island.jpg") center 60% / cover; position: relative; }
+  .cover-photo::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to bottom, rgba(11,42,66,0) 55%, rgba(11,42,66,1) 100%); }
+  .cover-body { padding: .1in .7in 0; }
+  .cover .label { color: #f2b84b; }
+  .cover h1 { font-size: 46pt; font-weight: 800; letter-spacing: -.035em; line-height: .98; margin: .12in 0 .12in; }
+  .cover .sub { font-size: 15pt; color: #cfe0ee; margin-bottom: .3in; }
+  .stamp { display: grid; grid-template-columns: 1.3fr 1fr; border: 1.5px solid rgba(255,255,255,.55); font-family: var(--label); font-size: 8.5pt; letter-spacing: .08em; text-transform: uppercase; }
+  .stamp div { padding: .09in .14in; border-bottom: 1px solid rgba(255,255,255,.3); }
+  .stamp div:nth-child(odd) { border-right: 1px solid rgba(255,255,255,.3); }
+  .stamp div:nth-last-child(-n+2) { border-bottom: 0; }
+  .stamp b { color: #f2b84b; font-weight: 700; margin-right: .06in; }
+  .cover-foot { position: absolute; left: .7in; right: .7in; bottom: .4in; display: flex; justify-content: space-between; font-family: var(--label); font-size: 7.5pt; letter-spacing: .16em; text-transform: uppercase; color: #9fb7cb; }
+
+  /* Contents */
+  .toc { list-style: none; padding: 0; margin: 0; columns: 2; column-gap: .35in; }
+  .toc li { display: flex; justify-content: space-between; border-bottom: 1px dotted var(--rule); padding: .05in 0; break-inside: avoid; }
+  .toc span:last-child { font-family: var(--label); color: var(--blue); font-weight: 700; }
+  .principle { background: var(--blue-dark); color: #fff; padding: .25in .3in; border-radius: 3px; margin: .1in 0 .3in; }
+  .principle .label { color: #f2b84b; }
+  .principle p { font-size: 17pt; font-weight: 800; line-height: 1.2; margin: .06in 0 .08in; letter-spacing: -.01em; }
+  .principle small { font-size: 10pt; color: #cfe0ee; }
+
+  /* Safety */
+  .safety { background: var(--blue-dark); color: #e6eef5; padding: .22in .26in; border-radius: 3px; }
+  .safety .label { color: #f2b84b; }
+  .safety h3 { color: #fff; font-size: 14pt; margin: .05in 0 .1in; }
+  .checks { list-style: none; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: .05in .25in; }
+  .checks li { padding-left: .2in; position: relative; }
+  .checks li::before { content: ""; position: absolute; left: 0; top: .05in; width: .1in; height: .1in; border: 1.5px solid #f2b84b; border-radius: 2px; }
+  .checks b { color: #fff; }
+  .checks-light li { color: var(--ink-mid); }
+  .checks-light b { color: var(--ink); }
+  .checks-light li::before { border-color: var(--blue); }
+  .emerg { display: grid; grid-template-columns: repeat(3, 1fr); gap: .12in; margin-top: .16in; }
+  .emerg div { border: 1px solid rgba(255,255,255,.25); padding: .1in .12in; border-radius: 3px; }
+  .emerg .n { display: block; font-size: 15pt; font-weight: 800; color: #fff; }
+  .emerg small { color: #bcd0e0; font-size: 8pt; line-height: 1.35; display: block; }
+
+  /* Steps */
+  .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: .18in; margin: .1in 0 .2in; }
+  .step { border-top: 3px solid var(--blue); padding-top: .08in; }
+  .step .label { color: var(--amber); }
+  .step h3 { font-size: 13pt; margin-top: .03in; }
+
+  /* Tables */
+  table { width: 100%; border-collapse: collapse; font-size: 9.5pt; }
+  th { font-family: var(--label); font-size: 7.5pt; letter-spacing: .14em; text-transform: uppercase; color: var(--ink-soft); text-align: left; padding: .06in .08in; border-bottom: 1.5px solid var(--ink); }
+  td { padding: .07in .08in; border-bottom: 1px solid var(--rule); vertical-align: top; }
+  td:first-child { font-weight: 700; white-space: nowrap; }
+
+  /* Species */
+  .species { display: grid; grid-template-columns: repeat(3, 1fr); gap: .18in .2in; }
+  .sp { background: #fff; border: 1px solid var(--rule); border-radius: 3px; overflow: hidden; display: flex; flex-direction: column; }
+  .sp img { height: 1.75in; width: 100%; object-fit: cover; object-position: center 30%; border-bottom: 1px solid var(--rule); }
+  .sp-body { padding: .09in .11in .1in; }
+  .sp-tag { font-family: var(--label); font-size: 6.5pt; letter-spacing: .16em; text-transform: uppercase; color: var(--amber); font-weight: 700; }
+  .sp h3 { font-size: 11.5pt; margin: .02in 0 0; }
+  .sp i { font-size: 8.5pt; color: var(--blue); }
+  .sp-meta { font-family: var(--label); font-size: 7.5pt; color: var(--ink-soft); margin: .04in 0 .05in; letter-spacing: .04em; }
+  .sp p { font-size: 8.8pt; line-height: 1.4; margin: 0; color: var(--ink-mid); }
+
+  /* Anatomy */
+  .anatomy { display: grid; grid-template-columns: 2.6in 1fr; gap: .3in; align-items: start; }
+  .anatomy-fig { position: relative; }
+  .parts { list-style: none; padding: 0; margin: 0; }
+  .parts li { padding: .08in 0 .08in .42in; border-bottom: 1px solid var(--rule); position: relative; }
+  .parts li .num { position: absolute; left: 0; top: .08in; width: .28in; height: .28in; border-radius: 50%; background: var(--blue); color: #fff; font-family: var(--label); font-weight: 700; font-size: 9pt; display: grid; place-items: center; }
+  .pin { position: absolute; width: .26in; height: .26in; border-radius: 50%; background: var(--blue); color: #fff; font-family: var(--label); font-weight: 700; font-size: 8.5pt; display: grid; place-items: center; box-shadow: 0 0 0 2px #fff; }
+
+  /* Logbook */
+  .log { width: 100%; border-collapse: collapse; }
+  .log th { border-bottom: 1.5px solid var(--ink); }
+  .log td { height: .42in; border-bottom: 1px solid var(--rule); border-right: 1px dotted var(--rule); }
+  .log td:last-child { border-right: 0; }
+  .fill { display: grid; grid-template-columns: repeat(4, 1fr); gap: .12in .2in; margin: .1in 0 .2in; }
+  .fill div { border-bottom: 1px solid var(--ink-soft); padding-bottom: .04in; font-family: var(--label); font-size: 7.5pt; letter-spacing: .14em; text-transform: uppercase; color: var(--ink-soft); height: .42in; display: flex; align-items: flex-end; }
+
+  .packout { margin-top: .22in; border: 1px solid var(--rule); border-left: 4px solid var(--amber); background: #fff; border-radius: 3px; padding: .12in .16in .06in; }
+  .packout-head { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: .04in; }
+  .packout-head h3 { font-size: 11pt; margin: 0; }
+  .packout-head span { font-size: 8pt; color: var(--ink-soft); }
+  .packout-row { display: grid; grid-template-columns: .22in 1fr 1.7in; gap: .1in; align-items: end; border-bottom: 1px solid var(--rule); height: .36in; padding-bottom: .04in; font-size: 9.5pt; }
+  .packout-row:last-child { border-bottom: 0; }
+  .packout-row .cb { width: .15in; height: .15in; border: 1.5px solid var(--amber); border-radius: 2px; display: grid; place-items: center; color: var(--amber); font-weight: 800; font-size: 9pt; line-height: 1; margin-bottom: .02in; }
+  .packout-row .where { font-family: var(--label); font-size: 7pt; letter-spacing: .14em; text-transform: uppercase; color: var(--ink-soft); }
+  .packout-row b { color: var(--ink); }
+  .photo-band { height: 2.9in; border-radius: 3px; background-size: cover; background-position: center; margin: .15in 0 .08in; }
+</style>
+</head>
+<body>
+
+<!-- 1 · COVER -->
+<section class="page cover">
+  <div class="cover-photo"></div>
+  <div class="cover-body">
+    <div class="label">Independent Field Guide · Cape Fear River</div>
+    <h1>Shark Tooth Island<br>Field Guide</h1>
+    <div class="sub">An expedition logbook for the Cape Fear River</div>
+    <div class="stamp">
+      <div><b>Location</b>34.1175° N, 77.9306° W</div>
+      <div><b>Date</b>________________</div>
+      <div><b>County</b>New Hanover, NC</div>
+      <div><b>Low tide</b>__________</div>
+      <div><b>Subject</b>Fossil shark teeth</div>
+      <div><b>Observer</b>____________</div>
+    </div>
+  </div>
+  <div class="cover-foot"><span>SharkToothIsland.org</span><span>Free field guide · Edition 3 · 2026</span></div>
+</section>
+
+<!-- 2 · WELCOME + CONTENTS -->
+<section class="page">
+  <div class="label">Welcome to the island</div>
+  <h2>A small island with a deep past.</h2>
+  <p class="lede">Shark Tooth Island is a small island in the Cape Fear River near Wilmington, North Carolina, just upriver of Keg Island. At low tide its shoreline gives up fossil shark teeth from oceans that disappeared millions of years ago.</p>
+  <div class="principle">
+    <div class="label">The first principle</div>
+    <p>Leave the island better than you found it.</p>
+    <small>Pack out everything you bring, take loose teeth and not the shoreline, and stay out of posted nesting areas.</small>
+  </div>
+  <div class="cols">
+    <div>
+      <h3>The fossils are ancient. The island is newer.</h3>
+      <p class="muted">Congress first paid to improve the river below Wilmington in 1829, and a 12-foot channel reached Wilmington by 1876. Later dredging piled sediment beside the channel and built the spoil islands. Shark Tooth Island is one of the newer ones: a map from 1942 aerial photos shows open water here, and April 1969 photos show the island.</p>
+      <p class="muted">Near the island the channel is cut into Castle Hayne limestone, roughly 38 to 50 million years old. Most of the teeth come from sharks that lived in the Miocene and Pliocene. You're standing on a landscape shaped by modern dredging, searching for an ancient sea.</p>
+    </div>
+    <div>
+      <h3>In this guide</h3>
+      <ul class="toc">
+        <li><span>Getting there</span><span>3</span></li>
+        <li><span>Before you go</span><span>3</span></li>
+        <li><span>Time the tide</span><span>4</span></li>
+        <li><span>What to bring</span><span>4</span></li>
+        <li><span>How to hunt</span><span>5</span></li>
+        <li><span>What you'll find</span><span>6</span></li>
+        <li><span>Fossil or shell?</span><span>7</span></li>
+        <li><span>Tooth anatomy</span><span>8</span></li>
+        <li><span>Six species</span><span>9</span></li>
+        <li><span>Can you keep it?</span><span>11</span></li>
+        <li><span>Leave it better</span><span>12</span></li>
+        <li><span>Field log</span><span>13</span></li>
+      </ul>
+      <div class="box" style="margin-top:.18in">
+        <div class="label">Official record</div>
+        <p class="muted" style="margin:.04in 0 0">Owned by the State of North Carolina. New Hanover County lists it as parcel R07800-001-001-000, "Shark Tooth Island, Cape Fear River" (about 7.9 acres).</p>
+      </div>
+    </div>
+  </div>
+  <div class="runner"><span>Shark Tooth Island Field Guide</span><span>2</span></div>
+</section>
+
+<!-- 3 · GETTING THERE + SAFETY -->
+<section class="page">
+  <div class="label">Getting there</div>
+  <h2>Launch at River Road Park. Land in the east-side cove.</h2>
+  <div class="cols" style="margin-bottom:.22in">
+    <div>
+      <p><b>The launch.</b> River Road Park, 6500 River Rd, Wilmington. Open 8 a.m. to sunset, no overnight parking. Parking is free and there are restrooms. The lot isn't huge, but you can usually get a spot.</p>
+      <p><b>The paddle.</b> About 0.4 miles northwest across the Cape Fear River, roughly 15 to 20 minutes at an easy pace in calm water.</p>
+    </div>
+    <div>
+      <p><b>Where to land.</b> Aim for the small cove on the east side of the island. It keeps the island between you and the shipping channel.</p>
+      <p><b>Boat, kayak or paddleboard only.</b> There's no bridge, no ferry and no way to walk there, at any tide.</p>
+    </div>
+  </div>
+  <div class="safety">
+    <div class="label">Safety first · Before you go</div>
+    <h3>The river is working water, not a swim beach.</h3>
+    <p style="color:#cfe0ee">The lower Cape Fear is a federally maintained shipping channel with strong tidal currents, commercial traffic and water you can't see through. Plan the trip, not just the hunt.</p>
+    <ul class="checks">
+      <li><b>Wear a PFD.</b> NC law requires one per person; kids under 13 must wear one underway.</li>
+      <li><b>Paddle with a buddy.</b> Weather turns fast, and ships come up quicker than you'd think.</li>
+      <li><b>Leave a float plan.</b> Tell someone your launch, route and time back.</li>
+      <li><b>Check tides and wind.</b> Wind against the tide stacks up waves fast.</li>
+      <li><b>Watch for ship wake.</b> Give the channel distance and brace for wakes.</li>
+      <li><b>Never swim the channel.</b> Current and traffic are unforgiving.</li>
+      <li><b>Cold months (Nov to Apr):</b> dress for the water, not the air.</li>
+      <li><b>If it looks rough from the ramp,</b> it's worse in the channel.</li>
+    </ul>
+    <div class="emerg">
+      <div><span class="n">911</span><small>Someone in the water, capsized, hurt or missing.</small></div>
+      <div><span class="n">910-343-3882</span><small>Coast Guard Sector North Carolina, 24 hours.</small></div>
+      <div><span class="n">VHF 16</span><small>Marine radio distress and hailing channel.</small></div>
+    </div>
+  </div>
+  <div class="runner"><span>Getting there · Before you go</span><span>3</span></div>
+</section>
+
+<!-- 4 · TIDE + GEAR -->
+<section class="page">
+  <div class="label">Time the tide</div>
+  <h2>Schedule around low tide, not convenience.</h2>
+  <p class="lede">The best hunting is right at the waterline, and that line moves. Arrive about an hour before low tide, while the water is still dropping and the shell and gravel beds are coming out of the river.</p>
+  <figure class="box" style="margin:.18in 0 .2in">
+    <svg viewBox="0 0 700 250" width="100%" role="img" aria-label="Tide curve showing the hunt window from about an hour before low tide until the rising tide covers the beds">
+      <rect x="262" y="20" width="176" height="150" fill="#fbeedd"/>
+      <line x1="40" y1="170" x2="680" y2="170" stroke="#d6d0c3"/>
+      <path d="M40,40 C140,40 200,160 350,160 C500,160 560,40 660,40" fill="none" stroke="#085f9e" stroke-width="3" stroke-linecap="round"/>
+      <circle cx="262" cy="148" r="6" fill="#d97b2b"/>
+      <circle cx="350" cy="160" r="6" fill="#085f9e"/>
+      <circle cx="438" cy="148" r="6" fill="#717781"/>
+      <text x="40" y="30" font-family="Space Grotesk" font-size="12" fill="#717781">HIGH</text>
+      <text x="660" y="30" text-anchor="end" font-family="Space Grotesk" font-size="12" fill="#717781">HIGH</text>
+      <text x="350" y="42" text-anchor="middle" font-family="Space Grotesk" font-size="12" fill="#d97b2b" font-weight="700">THE HUNT WINDOW</text>
+      <text x="350" y="60" text-anchor="middle" font-family="Public Sans" font-size="11" fill="#414750">Shoreline and fossil beds exposed</text>
+      <text x="350" y="192" text-anchor="middle" font-family="Space Grotesk" font-size="12" fill="#085f9e" font-weight="700">LOW TIDE</text>
+      <line x1="262" y1="154" x2="200" y2="205" stroke="#d97b2b" stroke-width="1"/>
+      <text x="196" y="218" text-anchor="end" font-family="Public Sans" font-size="13" fill="#1a1c1c" font-weight="700">Arrive</text>
+      <text x="196" y="234" text-anchor="end" font-family="Public Sans" font-size="11" fill="#414750">about 1 hr before low</text>
+      <line x1="438" y1="154" x2="500" y2="205" stroke="#717781" stroke-width="1"/>
+      <text x="504" y="218" font-family="Public Sans" font-size="13" fill="#1a1c1c" font-weight="700">Head back</text>
+      <text x="504" y="234" font-family="Public Sans" font-size="11" fill="#414750">as the rising tide covers the beds</text>
+    </svg>
+  </figure>
+  <div class="cols" style="margin-bottom:.2in">
+    <div class="box box-blue">
+      <h3>Use river tides, not beach tides</h3>
+      <p class="muted" style="margin:0">Cape Fear River tide times can run hours apart from the ocean beaches. Allow 3 to 4 hours for a real hunt. Rising water buries what you haven't found yet, so start early in the window, not at the bottom of it.</p>
+    </div>
+    <div class="box box-blue">
+      <h3>Check before you load the boat</h3>
+      <p class="muted" style="margin:0">The Hunt Planner at <b>SharkToothIsland.org</b> scores the next seven days on NOAA river tides and the forecast, and shows each day's best window.</p>
+    </div>
+  </div>
+  <div class="label">What to bring</div>
+  <h2 style="font-size:18pt">Pack light, but pack these.</h2>
+  <ul class="checks checks-light" style="grid-template-columns:1fr 1fr; gap:.06in .3in">
+    <li style="list-style:none"><b>Water shoes or old sneakers.</b> Jagged rock and shell line the shore.</li>
+    <li style="list-style:none"><b>A mesh sifter.</b> An old colander works.</li>
+    <li style="list-style:none"><b>A life jacket for everyone.</b></li>
+    <li style="list-style:none"><b>A small dry bag</b> for your phone and finds.</li>
+    <li style="list-style:none"><b>Bug spray.</b> The shady interior can be the buggiest part.</li>
+    <li style="list-style:none"><b>More water than you think you need.</b></li>
+    <li style="list-style:none"><b>A trash bag.</b> For yours, and one thing that isn't.</li>
+    <li style="list-style:none"><b>This guide</b> and a pencil for the field log.</li>
+  </ul>
+  <div class="runner"><span>Time the tide · What to bring</span><span>4</span></div>
+</section>
+
+<!-- 5 · HOW TO HUNT -->
+<section class="page">
+  <div class="label">How to hunt</div>
+  <h2>Scoop. Sift. Scan.</h2>
+  <p class="lede">Finding fossil teeth is more of a filtering skill than a search skill. The teeth are there. The trick is sorting them out from the shell, the pebbles and the noise.</p>
+  <div class="steps">
+    <div class="step"><div class="label">Step 1</div><h3>Scoop</h3><p class="muted">Take from the darker waterline material, shell beds and low pockets, where heavier material settles.</p></div>
+    <div class="step"><div class="label">Step 2</div><h3>Sift</h3><p class="muted">Dip the sifter in the river. Sand, silt and light shell wash through. What's left is the heavy pile, where teeth end up.</p></div>
+    <div class="step"><div class="label">Step 3</div><h3>Scan</h3><p class="muted">Most teeth are black, gray or dark brown; shell is usually lighter. Look for dense triangles with a smooth surface. Pick things up; weight is a tell.</p></div>
+  </div>
+  <div class="photo-band" style="background-image:url('img/break-hunting.jpg'); background-position:center 70%"></div>
+  <figcaption style="margin-bottom:.18in">The shell and gravel beds at low tide. Photo: Rob Silliman</figcaption>
+  <div class="cols">
+    <div>
+      <h3>Where on the shoreline</h3>
+      <ul class="muted">
+        <li><b>The waterline at low tide.</b> The single most productive strip. Work back and forth along the edge.</li>
+        <li><b>Dark shell beds.</b> Banded, black-heavy material means stop and sift. Plain tan sand means keep moving.</li>
+        <li><b>Pockets and low spots</b> where water pools and drains.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>What beginners miss</h3>
+      <ul class="muted">
+        <li><b>Slow down.</b> Search one small patch until you're sure it's empty, then move.</li>
+        <li><b>The small stuff.</b> Most teeth are small, and finding them trains your eye for bigger ones.</li>
+        <li><b>Pick it up.</b> Most identification happens in your hand, not from three feet above.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="runner"><span>How to hunt</span><span>5</span></div>
+</section>
+
+<!-- 6 · WHAT YOU'LL FIND -->
+<section class="page">
+  <div class="label">What you'll find</div>
+  <h2>Mostly small teeth. And that's normal.</h2>
+  <p class="lede">Most teeth on Shark Tooth Island are small, often smaller than a fingernail, and a handful makes a good day. Count anything over an inch as a great one.</p>
+  <div class="cols" style="margin:.15in 0 .25in">
+    <div class="box">
+      <h3>Why most teeth are small</h3>
+      <p class="muted" style="margin:0">Small sharks always far outnumbered big ones, and every shark sheds thousands of teeth in its life, so small teeth were always the common find. A popular, easy-to-reach island also gets its big, obvious teeth picked up first.</p>
+    </div>
+    <div class="box">
+      <h3>The big ones are rare</h3>
+      <p class="muted" style="margin:0">Megalodon and large great white teeth do turn up, usually as broken pieces or small juvenile teeth. The hunters who find them come back often, go at the lowest tides and sift.</p>
+    </div>
+  </div>
+  <h3 style="font-size:15pt; margin-bottom:.1in">What a real tooth looks like</h3>
+  <table>
+    <tr><th style="width:1.3in">Clue</th><th>What to look for</th></tr>
+    <tr><td>Color</td><td>Black, gray-black or dark brown, all the way through. Shell is usually lighter on a broken edge.</td></tr>
+    <tr><td>Shape</td><td>A triangle with a crown and a distinct root. Some, like tiger shark, are hooked or notched.</td></tr>
+    <tr><td>Surface</td><td>The crown is smooth and slightly glossy enamel. The root is more porous and matte.</td></tr>
+    <tr><td>Weight</td><td>Dense, heavy for its size. If it feels like it should weigh more than it does, it probably does.</td></tr>
+    <tr><td>Serrations</td><td>Some species (great white, megalodon, tiger) have saw-like edges. Others, like mako, don't. Serrations on a dark triangle are a strong sign.</td></tr>
+  </table>
+  <div class="box box-amber" style="margin-top:.25in">
+    <h3>Not sure what you found?</h3>
+    <p style="margin:0">Send two photos (front and back) with a coin for scale to <b>Tooth ID at SharkToothIsland.org</b>. We look at every find ourselves and email you our best guess at what it is and how big the shark was.</p>
+  </div>
+  <div class="runner"><span>What you'll find</span><span>6</span></div>
+</section>
+
+<!-- 7 · FOSSIL VS SHELL -->
+<section class="page">
+  <div class="label">Field test</div>
+  <h2>Fossil or shell?</h2>
+  <p class="lede">The most common identification moment on the island. If something matches the fossil column on four or five of these, it's almost certainly a tooth.</p>
+  <table style="margin:.15in 0 .28in">
+    <tr><th style="width:1in"></th><th>Fossil shark tooth</th><th>Shell fragment</th></tr>
+    <tr><td>Color</td><td>Black, gray-black or dark brown, the same through a broken edge.</td><td>Tan, white, beige or mottled, often brighter on the broken edge.</td></tr>
+    <tr><td>Surface</td><td>Smooth, slightly glossy crown; matte, porous root.</td><td>Shiny like mother-of-pearl or chalky, often with growth ridges.</td></tr>
+    <tr><td>Weight</td><td>Dense. Feels like a small stone.</td><td>Light. Feels about how it looks.</td></tr>
+    <tr><td>Shape</td><td>Triangular or tongue-shaped, with a crown and a root.</td><td>Irregular. No root, no symmetric profile.</td></tr>
+    <tr><td>Edges</td><td>Smooth or serrated, but solid. No layers.</td><td>Layered, like pages of a book. A dead giveaway.</td></tr>
+  </table>
+  <div class="cols">
+    <div>
+      <h3>The five-second test</h3>
+      <ol class="muted" style="padding-left:.2in; margin:0">
+        <li><b>Weight.</b> Heavy for its size? If not, it's probably shell.</li>
+        <li><b>Edge.</b> Layers stacked like pages? That's shell.</li>
+        <li><b>Structure.</b> A smooth crown and a porous root? Teeth have both.</li>
+        <li><b>Color through.</b> Dark outside but white inside is shell.</li>
+        <li><b>Serrations.</b> Fine, regular saw edges mean shark tooth.</li>
+      </ol>
+    </div>
+    <div>
+      <h3>Common false alarms</h3>
+      <ul class="muted" style="margin:0">
+        <li><b>Dark, weathered clam or oyster pieces.</b> The edge test catches them.</li>
+        <li><b>Sharp dark rock chips.</b> No root, ever.</li>
+        <li><b>Fossil bone.</b> A real find, just not a tooth. Spongier, with no crown.</li>
+      </ul>
+      <p class="muted" style="margin-top:.1in"><b>Still unsure?</b> Keep it, photograph it next to a coin, and ask later.</p>
+    </div>
+  </div>
+  <div class="runner"><span>Fossil or shell?</span><span>7</span></div>
+</section>
+
+<!-- 8 · ANATOMY -->
+<section class="page">
+  <div class="label">Tooth anatomy</div>
+  <h2>Name the parts, narrow the species.</h2>
+  <p class="lede">Most shark teeth share the same basic build. What separates one species from another usually comes down to whether a few features are there, and what shape they take.</p>
+  <div class="anatomy" style="margin-top:.2in">
+    <div class="anatomy-fig">
+      <img src="img/tooth-megalodon.jpg" alt="Illustration of a megalodon tooth, root at top and crown pointing down" style="border:1px solid var(--rule); border-radius:3px">
+      <span class="pin" style="left:1.25in; top:.72in">4</span>
+      <span class="pin" style="left:1.62in; top:1.17in">2</span>
+      <span class="pin" style="left:1.15in; top:2.1in">1</span>
+      <span class="pin" style="left:.62in; top:1.5in">3</span>
+    </div>
+    <ul class="parts">
+      <li><span class="num">1</span><h3>Crown, the blade</h3><p class="muted" style="margin:0">The smooth, enameled cutting surface. Its shape (triangular, curved, hooked) is one of the fastest clues.</p></li>
+      <li><span class="num">2</span><h3>Bourlette, the dark band</h3><p class="muted" style="margin:0">A chevron-shaped band between crown and root. Megalodon has one; great white doesn't.</p></li>
+      <li><span class="num">3</span><h3>Serrations, the saw edge</h3><p class="muted" style="margin:0">Fine and regular on megalodon, coarser on great white, large and coarse on snaggletooth, absent on mako.</p></li>
+      <li><span class="num">4</span><h3>Root, the base</h3><p class="muted" style="margin:0">Porous and matte, often V-shaped, usually lighter than the crown. Deeply forked roots suggest big predators.</p></li>
+      <li><span class="num">5</span><h3>Cusplets, the side teeth</h3><p class="muted" style="margin:0">Small mini-teeth at the base of the blade on some species, like sand tiger. Juvenile megalodon can have them.</p></li>
+    </ul>
+  </div>
+  <div class="box box-blue" style="margin-top:.25in">
+    <h3>Five questions, most finds in under a minute</h3>
+    <p class="muted" style="margin:0">Serrated or smooth? A bourlette or not? What crown shape? Cusplets or none? Forked root or flat? A broken tooth is still worth keeping: check the serrations first, then the bourlette, then the crown shape.</p>
+  </div>
+  <div class="runner"><span>Tooth anatomy</span><span>8</span></div>
+</section>
+
+<!-- 9 · SPECIES -->
+<section class="page">
+  <div class="label">Six species</div>
+  <h2>What turns up on the island.</h2>
+  <p class="lede">From the common to the rare. Sizes are typical tooth heights; most of what you'll find sits at the small end.</p>
+  <div class="species" style="margin-top:.2in">
+    <div class="sp"><img src="img/tooth-bull.jpg" alt="Bull shark tooth"><div class="sp-body"><div class="sp-tag">Common</div><h3>Bull Shark</h3><i>Carcharhinus leucas</i><div class="sp-meta">Pliocene to recent · 15-25 mm</div><p>Broadly triangular with heavy serrations. Easy to confuse with dusky and sandbar shark teeth.</p></div></div>
+    <div class="sp"><img src="img/tooth-tiger.jpg" alt="Tiger shark tooth"><div class="sp-body"><div class="sp-tag">Common</div><h3>Tiger Shark</h3><i>Galeocerdo cuvier</i><div class="sp-meta">Miocene to recent · 20-40 mm</div><p>An unmistakable hooked, notched profile with secondary serrations. Built for turtles and big prey.</p></div></div>
+    <div class="sp"><img src="img/tooth-great-white.jpg" alt="Great white shark tooth"><div class="sp-body"><div class="sp-tag">Common</div><h3>Great White</h3><i>Carcharodon carcharias</i><div class="sp-meta">Pliocene to recent · 30-65 mm</div><p>Coarse serrations and no bourlette. Often mistaken for a small megalodon at first glance.</p></div></div>
+    <div class="sp"><img src="img/tooth-mako.jpg" alt="Broad-tooth mako tooth"><div class="sp-body"><div class="sp-tag">Uncommon</div><h3>Broad-Tooth Mako</h3><i>Cosmopolitodus hastalis</i><div class="sp-meta">Miocene to Pliocene · 40-75 mm</div><p>A broad, smooth-edged blade with no serrations. Widely seen as the ancestor of the great white.</p></div></div>
+    <div class="sp"><img src="img/tooth-snaggletooth.jpg" alt="Snaggletooth shark tooth"><div class="sp-body"><div class="sp-tag">Rare</div><h3>Snaggletooth</h3><i>Hemipristis serra</i><div class="sp-meta">Miocene to Pliocene · 20-40 mm</div><p>A curved blade with large, coarse serrations. The most wanted trophy after megalodon.</p></div></div>
+    <div class="sp"><img src="img/tooth-megalodon.jpg" alt="Megalodon tooth"><div class="sp-body"><div class="sp-tag">Rare</div><h3>Megalodon</h3><i>Otodus megalodon</i><div class="sp-meta">Miocene to Pliocene · 25-175 mm</div><p>A massive triangle with a bourlette and fine serrations. Most turn up as broken pieces or juveniles under 60 mm.</p></div></div>
+  </div>
+  <div class="runner"><span>Six species · Illustrations: SharkToothIsland.org</span><span>9</span></div>
+</section>
+
+<!-- 10 · SIZE + MEGALODON MATH -->
+<section class="page">
+  <div class="label">How big was the shark?</div>
+  <h2>A tooth tells you the size of its owner.</h2>
+  <p class="lede">A common collector's rule of thumb for megalodon is about 8.5 feet of shark for every inch of tooth height. Treat it as a rough guess. Measure straight down from the tip to the bottom of the root.</p>
+  <table style="margin:.18in 0 .28in">
+    <tr><th>Tooth height</th><th>Estimated shark length</th><th>What that means</th></tr>
+    <tr><td>1 in (25 mm)</td><td>About 8.5 ft</td><td>A juvenile. The most common megalodon find.</td></tr>
+    <tr><td>2 in (51 mm)</td><td>About 17 ft</td><td>Still young, already longer than most great whites today.</td></tr>
+    <tr><td>3 in (76 mm)</td><td>About 25 ft</td><td>A big find for the island.</td></tr>
+    <tr><td>4 in (102 mm)</td><td>About 34 ft</td><td>An adult. Very rare here.</td></tr>
+    <tr><td>5 in+ (127 mm+)</td><td>About 42 ft+</td><td>A museum-class tooth.</td></tr>
+  </table>
+  <div class="cols">
+    <div class="box box-blue">
+      <h3>Run your own numbers</h3>
+      <p class="muted" style="margin:0">The Size Calculator at <b>SharkToothIsland.org</b> estimates body length, weight and bite force from your measurement. It works for a tooth from any beach.</p>
+    </div>
+    <div class="box">
+      <h3>Measure it right</h3>
+      <p class="muted" style="margin:0">Use a ruler or calipers, straight down from the tip to the bottom of the root. Photograph it next to the ruler for your field log.</p>
+    </div>
+  </div>
+  <div class="runner"><span>How big was the shark?</span><span>10</span></div>
+</section>
+
+<!-- 11 · CAN YOU KEEP IT -->
+<section class="page">
+  <div class="label">Field ethics &amp; the law</div>
+  <h2>Can you keep what you find?</h2>
+  <p class="lede">For loose teeth and shell picked up off the shoreline, the answer is usually yes. But "usually" isn't "always," and a few distinctions matter.</p>
+  <table style="margin:.15in 0 .25in">
+    <tr><th style="width:2.2in">Situation</th><th>The general rule</th></tr>
+    <tr><td>Loose teeth and shell</td><td>Casual, personal collecting of common surface finds on public spoil-island shoreline is generally permitted. The NC Museum of Natural Sciences says no permit is currently needed on state or municipal public land.</td></tr>
+    <tr><td>Something significant</td><td>Articulated bone, a jaw, or a very large or unusual specimen: photograph it, note the location and contact a museum or university.</td></tr>
+    <tr><td>Federal land</td><td>Vertebrate fossils, including shark teeth, are protected on federal land under the Paleontological Resources Preservation Act.</td></tr>
+    <tr><td>Selling or commercial collecting</td><td>Commercial-scale collecting, mechanized digging and collecting for resale are governed by separate rules and usually need permits.</td></tr>
+    <tr><td>Digging</td><td>Take the loose teeth the tide has sorted. Don't dig pits or undercut the banks.</td></tr>
+    <tr><td>Old man-made objects</td><td>Pottery, glass, metal or points 50+ years old on state land are protected archaeological resources. Leave them and report them to the NC Office of State Archaeology.</td></tr>
+  </table>
+  <div class="cols">
+    <div class="box box-amber">
+      <h3>When in doubt</h3>
+      <p style="margin:0">Photograph it, note the location and leave it in place. You've broken no rule, there's a record if someone wants to study it, and you can ask later.</p>
+    </div>
+    <div class="box">
+      <h3>Who to ask</h3>
+      <p class="muted" style="margin:0">NC Division of Coastal Management for state coastal rules. US Army Corps of Engineers, Wilmington District, for the channel and spoil islands.</p>
+    </div>
+  </div>
+  <p style="font-size:8pt; color:var(--ink-soft); margin-top:.18in">A practical orientation, not legal advice. Rules and jurisdictions change, so confirm before collecting anything beyond casual surface finds.</p>
+  <div class="runner"><span>Can you keep it?</span><span>11</span></div>
+</section>
+
+<!-- 12 · LEAVE IT BETTER -->
+<section class="page">
+  <div class="label">The ethical explorer</div>
+  <h2>Leave it better than you found it.</h2>
+  <p class="lede">Legality is the floor, not the ceiling. A few habits make the difference between visitors the island welcomes back and visitors who wear it down for everyone after them.</p>
+  <div class="cols" style="margin:.18in 0 .2in">
+    <div>
+      <h3>Pack it all out</h3><p class="muted">Food scraps, bottles, bag tags, wrappers. The tide takes some of it. Most of it just stays. Grab one piece of trash that isn't yours on the way back to the boat.</p>
+      <h3>Hunt by hand</h3><p class="muted">Keep the loose teeth you find. That's what the trip is for. Shovels and mechanized digging tear up the shoreline.</p>
+      <h3>Don't dig into the banks</h3><p class="muted">The tide does the digging and sorts the loose material for you.</p>
+    </div>
+    <div>
+      <h3>Give wildlife room</h3><p class="muted">Waterbirds nest on the Cape Fear islands in spring and summer. Stay out of posted areas. Fiddler crabs, shorebirds and the occasional alligator live here too. Keep dogs leashed or at home.</p>
+      <h3>Leave the rare in place</h3><p class="muted">Bones that clearly belong together, a near-complete jaw or skeleton, or old artifacts: don't pull them out. Photograph it, note where, and report it.</p>
+      <h3>Share what you find</h3><p class="muted">Museums, university geologists and state paleontologists genuinely want to hear about unusual finds.</p>
+    </div>
+  </div>
+  <div class="photo-band" style="height:2.4in; background-image:url('img/break-approach.jpg')"></div>
+  <figcaption>Paddling to the island. Photo: Rob Silliman</figcaption>
+  <div class="runner"><span>Leave it better</span><span>12</span></div>
+</section>
+
+<!-- 13 · FIELD LOG: THE 3 Ws -->
+<section class="page">
+  <div class="label">Field log</div>
+  <h2>A fossil without a location is a paperweight.</h2>
+  <p class="lede">Record the three Ws for anything worth keeping. It turns a souvenir into a specimen, and it's the first thing Tooth ID will ask.</p>
+  <div class="steps" style="margin-bottom:.25in">
+    <div class="step"><div class="label">W1</div><h3>Where</h3><p class="muted">Which stretch of shoreline, or GPS from your phone.</p></div>
+    <div class="step"><div class="label">W2</div><h3>When</h3><p class="muted">Date, time and how far into the low-tide window.</p></div>
+    <div class="step"><div class="label">W3</div><h3>What context</h3><p class="muted">Loose sand, shell bed, sticky mud or a bank. Photo it before you move it.</p></div>
+  </div>
+  <div class="fill"><div>Date</div><div>Low tide</div><div>Weather</div><div>Observer</div></div>
+  <table class="log">
+    <tr><th style="width:.35in">#</th><th>What I think it is</th><th style="width:.9in">Size (mm)</th><th style="width:1.6in">Where &amp; context</th><th style="width:.8in">Photo?</th></tr>
+    <tr><td>1</td><td></td><td></td><td></td><td></td></tr><tr><td>2</td><td></td><td></td><td></td><td></td></tr>
+    <tr><td>3</td><td></td><td></td><td></td><td></td></tr><tr><td>4</td><td></td><td></td><td></td><td></td></tr>
+    <tr><td>5</td><td></td><td></td><td></td><td></td></tr><tr><td>6</td><td></td><td></td><td></td><td></td></tr>
+    <tr><td>7</td><td></td><td></td><td></td><td></td></tr><tr><td>8</td><td></td><td></td><td></td><td></td></tr>
+  </table>
+    <div class="packout">
+    <div class="packout-head"><h3>Pack-out log</h3><span>Trash and other interesting debris you carried off</span></div>
+    <div class="packout-row"><span class="cb">&#10003;</span><span><b>My own trash, all of it.</b></span><span class="where">Always</span></div>
+    <div class="packout-row"><span class="cb"></span><span></span><span class="where">Where</span></div>
+    <div class="packout-row"><span class="cb"></span><span></span><span class="where">Where</span></div>
+    <div class="packout-row"><span class="cb"></span><span></span><span class="where">Where</span></div>
+  </div>  <div class="runner"><span>Field log · Trip one</span><span>13</span></div>
+</section>
+
+<!-- 14 · FIELD LOG 2 + BACK -->
+<section class="page">
+  <div class="label">Field log</div>
+  <h2 style="font-size:18pt">Trip two.</h2>
+  <div class="fill"><div>Date</div><div>Low tide</div><div>Weather</div><div>Observer</div></div>
+  <table class="log">
+    <tr><th style="width:.35in">#</th><th>What I think it is</th><th style="width:.9in">Size (mm)</th><th style="width:1.6in">Where &amp; context</th><th style="width:.8in">Photo?</th></tr>
+    <tr><td>1</td><td></td><td></td><td></td><td></td></tr><tr><td>2</td><td></td><td></td><td></td><td></td></tr>
+    <tr><td>3</td><td></td><td></td><td></td><td></td></tr><tr><td>4</td><td></td><td></td><td></td><td></td></tr>
+    <tr><td>5</td><td></td><td></td><td></td><td></td></tr><tr><td>6</td><td></td><td></td><td></td><td></td></tr>
+  </table>
+  <div class="packout">
+    <div class="packout-head"><h3>Pack-out log</h3><span>Trash and other interesting debris you carried off</span></div>
+    <div class="packout-row"><span class="cb">&#10003;</span><span><b>My own trash, all of it.</b></span><span class="where">Always</span></div>
+    <div class="packout-row"><span class="cb"></span><span></span><span class="where">Where</span></div>
+    <div class="packout-row"><span class="cb"></span><span></span><span class="where">Where</span></div>
+    <div class="packout-row"><span class="cb"></span><span></span><span class="where">Where</span></div>
+  </div>  <div class="principle" style="margin:.22in 0 .18in">
+    <div class="label">SharkToothIsland.org</div>
+    <p style="font-size:14pt">Free tools for your next trip.</p>
+    <small><b style="color:#fff">Hunt Planner:</b> the week's best low-tide windows. <b style="color:#fff">Tooth ID:</b> send us your find. <b style="color:#fff">Reader Finds:</b> see what others have found. <b style="color:#fff">Size Calculator:</b> how big was the shark.</small>
+  </div>
+  <p style="font-size:8.5pt; color:var(--ink-mid)">Questions, corrections or a great find: <b>guide@sharktoothisland.org</b></p>
+  <p style="font-size:7.5pt; color:var(--ink-soft); line-height:1.45">An independent, educational field guide. Not affiliated with the State of North Carolina, New Hanover County or the U.S. Army Corps of Engineers. It is not a guide service and does not guarantee conditions; you are responsible for your own safety. Photos by Rob Silliman; cover drone photo by Jed Whitley. Edition 3, November 2026.</p>
+  <div class="runner"><span>Leave it better than you found it</span><span>14</span></div>
+</section>
+
+<script>/* preview helper: ?p=N shows only one page */ (function(){var m=location.search.match(/p=([0-9]+)/); if(!m) return; var ps=document.querySelectorAll(".page"); ps.forEach(function(p,i){ if(i!==m[1]-1) p.style.display="none"; else p.style.margin="0"; }); document.body.style.background="none";})();</script>
+</body>
+</html>
