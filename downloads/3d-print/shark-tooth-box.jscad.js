@@ -8,7 +8,8 @@
 // Cells are numbered on the floor, to match a find log (the free field guide has one).
 // The lid has a ruler on two edges, inches in front and centimeters at the back, and
 // the front wall of the box has a centimeter scale. Lay a tooth on it to measure.
-// The lid's skirt slides over a thin step at the top of the box wall.
+// The lid's skirt slides over a thin step at the top of the box wall. A pull tab on the
+// front edge of the lid gives your thumb something to push up on.
 // Box prints open side up, lid prints top face down. No supports.
 
 const { primitives, booleans, extrusions, transforms, expansions, text, geometries, measurements } = require('@jscad/modeling')
@@ -26,12 +27,13 @@ const getParameterDefinitions = () => [
   { name: 'depth', type: 'float', initial: 14, min: 6, max: 60, step: 1, caption: 'Cell depth (mm)' },
   { name: 'ruler', type: 'checkbox', checked: true, caption: 'Rulers on the lid and box' },
   { name: 'numbers', type: 'checkbox', checked: true, caption: 'Number the cells' },
+  { name: 'tab', type: 'checkbox', checked: true, caption: 'Pull tab on the lid' },
   { name: 'fit', type: 'float', initial: 0.15, min: 0, max: 0.6, step: 0.05, caption: 'Lid clearance per side (mm). Raise if too tight' },
   { name: 'title', type: 'text', initial: 'SHARK TEETH', caption: 'Lid title (blank for none)' },
   { name: 'subtitle', type: 'text', initial: 'SHARKTOOTHISLAND.ORG', caption: 'Lid second line (blank for none)' }
 ]
 
-const DEFAULTS = { part: 'both', cols: 3, rows: 3, cell: 28, depth: 14, ruler: true, numbers: true, fit: 0.15, title: 'SHARK TEETH', subtitle: 'SHARKTOOTHISLAND.ORG' }
+const DEFAULTS = { part: 'both', cols: 3, rows: 3, cell: 28, depth: 14, ruler: true, numbers: true, tab: true, fit: 0.15, title: 'SHARK TEETH', subtitle: 'SHARKTOOTHISLAND.ORG' }
 
 const dims = (p) => {
   const wall = 3.0 // full wall
@@ -202,6 +204,13 @@ const makeLid = (p, d) => {
   // Thumb notch on the front edge of the skirt.
   const notch = translate([0, -d.D / 2, 0], rotateX(Math.PI / 2, cylinder({ radius: 5, height: 20, segments: 32 })))
   lid = subtract(lid, notch)
+  // Pull tab: a flat lip that sticks out past the front edge, flush with the top plate.
+  // It prints flat on the bed with the rest of the lid, so it needs no support.
+  if (p.tab) {
+    const tabOut = 9
+    const tabW = 26
+    lid = union(lid, translate([0, -d.D / 2, d.skirtH], extrudeLinear({ height: d.lidT }, roundedRectangle({ size: [tabW, 2 * tabOut], roundRadius: 4, segments: 24 }))))
+  }
   // Engraved text on top.
   const top = d.skirtH + d.lidT
   const depth = 0.6

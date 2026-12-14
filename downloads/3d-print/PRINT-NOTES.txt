@@ -23,7 +23,8 @@ to the root. If a wide tooth does not reach the dish, open the source file and r
 
 SHARK TOOTH BOX
 
-A cell for each tooth and a lid that presses on. The dividers reach the lid, so
+A cell for each tooth and a lid that presses on. A pull tab on the front edge of
+the lid sticks out 9 mm past the box, so it lifts off easily (Dec 2026). The dividers reach the lid, so
 small teeth stay in their own cell. Cells are numbered on the floor, so you can
 match them to a find log (the free field guide has one).
 
