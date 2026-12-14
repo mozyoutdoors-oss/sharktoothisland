@@ -6,8 +6,9 @@
 //
 // The dividers run all the way up to the lid, so small teeth stay in their own cell.
 // Cells are numbered on the floor, to match a find log (the free field guide has one).
-// The lid has a ruler on two edges, inches in front and centimeters at the back, and
-// the front wall of the box has a centimeter scale. Lay a tooth on it to measure.
+// The box walls carry the rulers: centimeters on the front wall, inches on the back
+// wall. Lay a tooth along one to measure. Rulers on the lid are optional: the fine
+// engraving sits on the first layer and can keep it from sticking to the plate.
 // The lid's skirt slides over a thin step at the top of the box wall. A pull tab on the
 // front edge of the lid gives your thumb something to push up on.
 // Box prints open side up, lid prints top face down. No supports.
@@ -16,7 +17,7 @@ const { primitives, booleans, extrusions, transforms, expansions, text, geometri
 const { roundedRectangle, cylinder, rectangle } = primitives
 const { union, subtract } = booleans
 const { extrudeLinear } = extrusions
-const { translate, rotateX, rotateY } = transforms
+const { translate, rotateX, rotateY, rotateZ } = transforms
 const { expand } = expansions
 
 const getParameterDefinitions = () => [
@@ -25,7 +26,8 @@ const getParameterDefinitions = () => [
   { name: 'rows', type: 'int', initial: 3, min: 1, max: 10, step: 1, caption: 'Rows' },
   { name: 'cell', type: 'float', initial: 28, min: 10, max: 120, step: 1, caption: 'Cell size, inside (mm). Teeth under 1 in: 28' },
   { name: 'depth', type: 'float', initial: 14, min: 6, max: 60, step: 1, caption: 'Cell depth (mm)' },
-  { name: 'ruler', type: 'checkbox', checked: true, caption: 'Rulers on the lid and box' },
+  { name: 'ruler', type: 'checkbox', checked: true, caption: 'Rulers on the box walls' },
+  { name: 'lidRuler', type: 'checkbox', checked: false, caption: 'Rulers on the lid too (fine engraving on the first layer)' },
   { name: 'numbers', type: 'checkbox', checked: true, caption: 'Number the cells' },
   { name: 'tab', type: 'checkbox', checked: true, caption: 'Pull tab on the lid' },
   { name: 'fit', type: 'float', initial: 0.15, min: 0, max: 0.6, step: 0.05, caption: 'Lid clearance per side (mm). Raise if too tight' },
@@ -33,7 +35,7 @@ const getParameterDefinitions = () => [
   { name: 'subtitle', type: 'text', initial: 'SHARKTOOTHISLAND.ORG', caption: 'Lid second line (blank for none)' }
 ]
 
-const DEFAULTS = { part: 'both', cols: 3, rows: 3, cell: 28, depth: 14, ruler: true, numbers: true, tab: true, fit: 0.15, title: 'SHARK TEETH', subtitle: 'SHARKTOOTHISLAND.ORG' }
+const DEFAULTS = { part: 'both', cols: 3, rows: 3, cell: 28, depth: 14, ruler: true, lidRuler: false, numbers: true, tab: true, fit: 0.15, title: 'SHARK TEETH', subtitle: 'SHARKTOOTHISLAND.ORG' }
 
 const dims = (p) => {
   const wall = 3.0 // full wall
@@ -192,6 +194,14 @@ const makeBox = (p, d) => {
     let cutter = extrudeLinear({ height: 1.2 }, translate([x0, 1.2, 0], marks))
     cutter = rotateX(Math.PI / 2, cutter) // drawn upright on the wall, cut into it
     box = subtract(box, translate([0, -d.D / 2 + 0.6, 0], cutter))
+    // Inch scale on the back wall, drawn to read from behind the box.
+    const inLen = Math.floor(length / 25.4) * 25.4
+    if (inLen > 0) {
+      const inMarks = ruler2D(inLen, [[25.4, 4.2], [12.7, 3.0], [6.35, 1.8]], 25.4, { beside: true })
+      let back = extrudeLinear({ height: 1.2 }, translate([x0, 1.2, 0], inMarks))
+      back = rotateZ(Math.PI, rotateX(Math.PI / 2, back))
+      box = subtract(box, translate([0, d.D / 2 - 0.6, 0], back))
+    }
   }
   return box
 }
@@ -219,13 +229,13 @@ const makeLid = (p, d) => {
   const edge = 2.5
   const x0 = -d.W / 2 + d.r + 2
   const usable = d.W - 2 * (d.r + 2)
-  if (p.ruler) {
+  if (p.lidRuler) {
     const inches = Math.floor(usable / 25.4) * 25.4
     lines.push(translate([x0, -d.D / 2 + edge, 0], ruler2D(inches, [[25.4, 5], [12.7, 3.8], [6.35, 2.8], [3.175, 1.8]], 25.4, { unit: 'IN' })))
     const cm = Math.floor(usable / 10) * 10
     lines.push(translate([x0, d.D / 2 - edge, 0], ruler2D(cm, [[10, 5], [5, 2.8], [2, 1.8]], 10, { down: true, unit: 'CM' })))
   }
-  const band = p.ruler ? d.D - 2 * (edge + 5 + 1.2 + 3 + 3) : d.D - 16
+  const band = p.lidRuler ? d.D - 2 * (edge + 5 + 1.2 + 3 + 3) : d.D - 16
   const t1 = textLine(p.title, 0, 0, d.W - 16, Math.min(12, band * 0.4))
   const t2 = textLine(p.subtitle, 0, 0, d.W - 16, Math.min(6, band * 0.2))
   if (t1 && t2) {
