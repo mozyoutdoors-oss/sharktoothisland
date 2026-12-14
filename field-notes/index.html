@@ -53,14 +53,34 @@
   html { scroll-behavior: smooth; }
 </style>
 <script src="/analytics.js" defer></script>
-<link rel="stylesheet" href="/css/tw/field-notes--index.css?v=20261102c">
+<link rel="stylesheet" href="/css/tw/field-notes--index.css?v=20261212">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://sharktoothisland.org/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Field Notes",
+      "item": "https://sharktoothisland.org/field-notes/"
+    }
+  ]
+}
+</script>
 </head>
 <body class="bg-field-cream text-field-ink font-body selection:bg-field-accent/20 selection:text-field-ink">
 
 <!-- NAV -->
 <header class="sticky top-0 z-50 bg-field-cream/85 backdrop-blur-xl border-b border-field-paper">
   <nav class="flex justify-between items-center max-w-7xl mx-auto px-6 md:px-8 h-16">
-    <a href="../index.html" class="text-base sm:text-lg font-bold tracking-tight text-field-dark font-headline whitespace-nowrap mr-4">SharkToothIsland.org</a>
+    <a href="/" class="text-base sm:text-lg font-bold tracking-tight text-field-dark font-headline whitespace-nowrap mr-4">SharkToothIsland.org</a>
     <div class="hidden md:flex items-center gap-8">
       <a href="../field-guide.html" class="text-field-ink-light hover:text-field-dark font-label text-[11px] uppercase tracking-[0.2em] transition-colors">Field Guide</a>
       <a href="index.html" class="text-field-accent-ink border-b border-field-accent font-label text-[11px] uppercase tracking-[0.2em] pb-1">Field Notes</a>
@@ -96,28 +116,20 @@
   <section class="relative paper-grain">
     <div class="max-w-5xl mx-auto px-6 md:px-8 pt-16 md:pt-24 pb-12 md:pb-16 relative z-10">
       <nav class="font-label text-[10px] uppercase tracking-[0.25em] text-field-ink-light mb-8" aria-label="Breadcrumb">
-        <a href="../index.html" class="hover:text-field-accent-ink">Home</a>
+        <a href="/" class="hover:text-field-accent-ink">Home</a>
         <span class="mx-2 text-field-rule">&middot;</span>
         <span class="text-field-accent-ink">Field Notes</span>
       </nav>
 
-      <span class="font-label text-field-accent-ink text-[11px] font-bold uppercase tracking-[0.3em] mb-5 block">The Freshness Layer</span>
+      <span class="font-label text-field-accent-ink text-[11px] font-bold uppercase tracking-[0.3em] mb-5 block">From the River</span>
       <h1 class="font-headline text-5xl md:text-7xl font-extrabold tracking-tight text-field-dark leading-[0.95] mb-8">
         Field Notes.
       </h1>
       <p class="font-body text-lg md:text-xl text-field-ink-mid leading-relaxed max-w-2xl font-light">
-        Ongoing observations, seasonal conditions, short educational pieces, and small useful additions to the record. Not a blog. A working field journal from the Cape Fear River.
+        Short pieces from Shark Tooth Island: what old maps and records tell us, how the river changes with the seasons, and what works on the shoreline.
       </p>
 
-      <div class="mt-10 flex flex-wrap items-center gap-2">
-        <span class="font-label text-[10px] uppercase tracking-[0.25em] text-field-ink-light mr-2">Topics:</span>
-        <span class="cat-pill">Observations</span>
-        <span class="cat-pill">History</span>
-        <span class="cat-pill">Finds</span>
-        <span class="cat-pill">Conditions</span>
-        <span class="cat-pill">Technique</span>
-        <span class="cat-pill">Resources</span>
-      </div>
+      <p class="mt-6 font-body text-sm text-field-ink-light">New here? <a href="welcome-to-field-notes.html" class="text-field-accent-ink underline underline-offset-2 hover:text-field-accent-light">Read the welcome note</a>.</p>
     </div>
   </section>
 
@@ -134,23 +146,23 @@
 
       <div id="entries-grid" class="grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-8">
 
-        <!-- FEATURED: Welcome to Field Notes -->
-        <a href="welcome-to-field-notes.html" class="note-card group block bg-white border border-field-rule overflow-hidden md:col-span-2">
+        <!-- FEATURED: How Old Is Shark Tooth Island? -->
+        <a href="how-old-is-shark-tooth-island.html" class="note-card group block bg-white border border-field-rule overflow-hidden md:col-span-2">
           <div class="grid grid-cols-1 md:grid-cols-12">
             <div class="md:col-span-5 aspect-[16/10] md:aspect-auto overflow-hidden bg-field-dark relative">
-              <img src="../images/hero-island.jpg" srcset="../images/hero-island-800.webp 800w, ../images/hero-island-1280.webp 1280w, ../images/hero-island.jpg 1920w" sizes="100vw" alt="Aerial view of Shark Tooth Island in the Cape Fear River" class="w-full h-full object-cover object-[center_60%] opacity-90 group-hover:scale-105 group-hover:opacity-100 transition-all duration-700">
-              <div class="absolute inset-0 bg-gradient-to-br from-field-dark/30 to-transparent"></div>
+              <img src="../images/island-site-1969.webp?v=20261212" width="800" height="800" alt="USGS photo map from April 1969 showing Shark Tooth Island at the marked location" class="w-full h-full object-cover opacity-90 group-hover:scale-105 group-hover:opacity-100 transition-all duration-700">
+              
               <div class="absolute top-4 left-4">
-                <span class="font-label text-[10px] uppercase tracking-[0.25em] text-field-cream bg-field-accent px-2.5 py-1 font-bold">Featured</span>
+                <span class="font-label text-[10px] uppercase tracking-[0.25em] text-field-cream bg-field-accent px-2.5 py-1 font-bold">New</span>
               </div>
             </div>
             <div class="md:col-span-7 p-7 md:p-10 flex flex-col justify-center">
               <div class="flex items-center gap-3 mb-4">
-                <span class="cat-pill accent">Resources</span>
-                <time class="font-label text-[10px] uppercase tracking-[0.2em] text-field-ink-light" datetime="2026-04-17">April 17, 2026</time>
+                <span class="cat-pill accent">History</span>
+                <time class="font-label text-[10px] uppercase tracking-[0.2em] text-field-ink-light" datetime="2026-12-12">December 12, 2026</time>
               </div>
-              <h2 class="font-headline text-2xl md:text-3xl font-extrabold tracking-tight text-field-dark leading-tight mb-3 group-hover:text-field-accent-ink transition-colors">Welcome to Field Notes.</h2>
-              <p class="text-field-ink-mid text-sm md:text-base leading-relaxed mb-5 max-w-lg">The site is built in layers: evergreen guides alongside a working field journal. A short note on what this section is, what it isn't, and what's coming.</p>
+              <h2 class="font-headline text-2xl md:text-3xl font-extrabold tracking-tight text-field-dark leading-tight mb-3 group-hover:text-field-accent-ink transition-colors">How Old Is Shark Tooth Island?</h2>
+              <p class="text-field-ink-mid text-sm md:text-base leading-relaxed mb-5 max-w-lg">Younger than you&rsquo;ve been told. In 1942 this spot was open water. By April 1969 the island was there.</p>
               <span class="inline-flex items-center gap-1.5 text-field-accent-ink font-label text-[11px] font-bold uppercase tracking-widest group-hover:gap-3 transition-all">
                 Read Entry <span class="material-symbols-outlined text-sm">arrow_forward</span>
               </span>
@@ -161,12 +173,12 @@
         <!-- Summer on the Cape Fear -->
         <a href="summer-on-the-cape-fear.html" class="note-card group block bg-white border border-field-rule overflow-hidden">
           <div class="aspect-[16/10] overflow-hidden">
-            <img src="../images/hero-island.jpg" srcset="../images/hero-island-800.webp 800w, ../images/hero-island-1280.webp 1280w, ../images/hero-island.jpg 1920w" sizes="100vw" alt="Aerial view of Shark Tooth Island in summer" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700">
+            <img src="../images/island-overhead.jpg" srcset="../images/island-overhead-800.webp 800w, ../images/island-overhead-1280.webp 1280w, ../images/island-overhead.jpg 1920w" sizes="100vw" alt="Shark Tooth Island from directly overhead, with kayaks pulled up on the sandy point" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700">
           </div>
           <div class="p-6 md:p-8">
             <div class="flex items-center gap-3 mb-4">
               <span class="cat-pill accent">Conditions</span>
-              <time class="font-label text-[10px] uppercase tracking-[0.2em] text-field-ink-light" datetime="2026-08-16">August 16, 2026</time>
+              <time class="font-label text-[10px] uppercase tracking-[0.2em] text-field-ink-light" datetime="2026-08-17">August 17, 2026</time>
             </div>
             <h3 class="font-headline text-xl md:text-2xl font-bold text-field-dark leading-tight mb-3 group-hover:text-field-accent-ink transition-colors">Summer on the Cape Fear.</h3>
             <p class="text-field-ink-mid text-sm leading-relaxed mb-5">Morning tides, afternoon storms, and peak boat traffic. What actually changes about a trip in June, July, and August.</p>
@@ -213,22 +225,20 @@
         </a>
 
         <!-- A Quick Map of the Epochs -->
-        <a href="a-quick-map-of-the-epochs.html" class="note-card group block bg-white border border-field-rule overflow-hidden md:col-span-2">
-          <div class="grid grid-cols-1 md:grid-cols-12">
-            <div class="md:col-span-5 aspect-[16/10] md:aspect-auto overflow-hidden bg-field-cream flex items-center justify-center p-8 md:p-12 relative">
-              <img src="../images/tooth-megalodon.webp" alt="Megalodon tooth illustration" class="max-w-full max-h-full object-contain group-hover:scale-105 transition-transform duration-700">
+        <a href="a-quick-map-of-the-epochs.html" class="note-card group block bg-white border border-field-rule overflow-hidden">
+          <div class="aspect-[16/10] overflow-hidden bg-field-cream flex items-center justify-center p-8">
+            <img src="../images/tooth-megalodon.webp" alt="Megalodon tooth illustration" class="max-w-full max-h-full object-contain group-hover:scale-105 transition-transform duration-700">
+          </div>
+          <div class="p-6 md:p-8">
+            <div class="flex items-center gap-3 mb-4">
+              <span class="cat-pill accent">Resources</span>
+              <time class="font-label text-[10px] uppercase tracking-[0.2em] text-field-ink-light" datetime="2026-04-17">April 17, 2026</time>
             </div>
-            <div class="md:col-span-7 p-6 md:p-10 flex flex-col justify-center">
-              <div class="flex items-center gap-3 mb-4">
-                <span class="cat-pill accent">Resources</span>
-                <time class="font-label text-[10px] uppercase tracking-[0.2em] text-field-ink-light" datetime="2026-04-17">April 17, 2026</time>
-              </div>
-              <h3 class="font-headline text-xl md:text-2xl font-bold text-field-dark leading-tight mb-3 group-hover:text-field-accent-ink transition-colors">A Quick Map of the Epochs.</h3>
-              <p class="text-field-ink-mid text-sm leading-relaxed mb-5 max-w-lg">Which geological epochs actually show up in what washes ashore. A short reference for placing your finds on the timeline.</p>
-              <span class="inline-flex items-center gap-1.5 text-field-accent-ink font-label text-[11px] font-bold uppercase tracking-widest group-hover:gap-3 transition-all">
-                Read Entry <span class="material-symbols-outlined text-sm">arrow_forward</span>
-              </span>
-            </div>
+            <h3 class="font-headline text-xl md:text-2xl font-bold text-field-dark leading-tight mb-3 group-hover:text-field-accent-ink transition-colors">A Quick Map of the Epochs.</h3>
+            <p class="text-field-ink-mid text-sm leading-relaxed mb-5">Which geological epochs actually show up in what washes ashore. A short reference for placing your finds on the timeline.</p>
+            <span class="inline-flex items-center gap-1.5 text-field-accent-ink font-label text-[11px] font-bold uppercase tracking-widest group-hover:gap-3 transition-all">
+              Read Entry <span class="material-symbols-outlined text-sm">arrow_forward</span>
+            </span>
           </div>
         </a>
 

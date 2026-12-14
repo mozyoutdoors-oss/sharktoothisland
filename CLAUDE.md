@@ -39,3 +39,6 @@ All 25 pages score 100. Text colors darkened (field-ink-light #6a655e, outline #
 
 ## Speed record
 Lighthouse mobile performance, before -> after (Nov 1, 2026): Home 56 -> 89, How to visit 57 -> 85, Hunt Planner 57 -> 86, Field Guide 56 -> 74, How to find 56 -> 90, Finds 57 -> 99.
+
+## Field guide PDF source (Dec 13, 2026)
+The printable field guide is built from `_field-guide-source/guide.html` (moved here from `Sites\sti-guide`). Render it to PDF, then copy the finished PDF to the repo root, where `field-guide-download.html` links it. The folder is excluded in `_config.yml`, so it is never published.
