@@ -20,6 +20,8 @@ const { renderPNG } = require('./render')
 const OUT = path.join(__dirname, '..', '..', 'downloads', '3d-print')
 const stand = require(path.join(OUT, 'megalodon-tooth-stand.jscad.js'))
 const box = require(path.join(OUT, 'shark-tooth-box.jscad.js'))
+const caliper = require(path.join(OUT, 'shark-tooth-caliper.jscad.js'))
+const { booleans } = require('@jscad/modeling')
 
 const STAND_SIZES = [
   { name: 'small', slant: 76, note: 'teeth 2 to 3 in' },
@@ -45,6 +47,10 @@ BOXES.forEach((b) => {
   parts.push({ file: 'shark-tooth-box-' + b.name + '-box', note: b.note, make: () => box.main(Object.assign({ part: 'box' }, p)) })
   parts.push({ file: 'shark-tooth-box-' + b.name + '-lid', note: 'lid for ' + b.name, flip: true, make: () => box.main(Object.assign({ part: 'lid' }, p)) })
 })
+
+parts.push({ file: 'shark-tooth-caliper-beam', note: 'caliper beam, 6 in', make: () => caliper.main({ part: 'beam' }) })
+parts.push({ file: 'shark-tooth-caliper-slider', note: 'caliper slider', make: () => caliper.main({ part: 'slider' }) })
+parts.push({ file: 'shark-tooth-caliper', previewOnly: true, make: () => booleans.union(caliper.main({ part: 'assembled', at: 60 })) })
 
 const key = (v) => v.join(',') // vertices are welded, so exact match is right
 
@@ -175,7 +181,7 @@ for (const part of parts) {
   const tris = triangles(g)
   if (part.previewOnly) {
     renderPNG(path.join(OUT, part.file + '.png'), tris)
-    renderPNG(path.join(OUT, part.file + '-with-tooth.png'), tris, { extra: triangles(part.tooth()), extraColor: [96, 88, 78] })
+    if (part.tooth) renderPNG(path.join(OUT, part.file + '-with-tooth.png'), tris, { extra: triangles(part.tooth()), extraColor: [96, 88, 78] })
     continue
   }
   const [[x0, y0, z0], [x1, y1, z1]] = measurements.measureBoundingBox(g)
