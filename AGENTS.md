@@ -1,6 +1,6 @@
-# SharkToothIsland.org: notes for Codex
+# SharkToothIsland.org: notes for any AI (Claude, Codex or another)
 
-Read this first. Last updated Nov 4, 2026. Codex edits this site (not Codex). Rob approves anything that goes live: a push to `main` publishes on GitHub Pages in about a minute, and there is no preview host, so work on a branch and preview locally (`.Codex/launch.json`). This repo is public, so keep private details out of this file. `_config.yml` keeps it and `tools/` off the live site.
+Read this first. Last updated Nov 4, 2026. Claude Code edits this site (not Codex). Rob approves anything that goes live: a push to `main` publishes on GitHub Pages in about a minute, and there is no preview host, so work on a branch and preview locally (`.claude/launch.json`). This repo is public, so keep private details out of this file. `_config.yml` keeps it and `tools/` off the live site.
 
 ## Identity and copy rules (Rob)
 - "The independent guide to the little fossil island." Never "field station" or "the station", on the site or in email (Rob, Nov 4, 2026). Emails sign off "SharkToothIsland.org" and use the footer "Mozy Outdoors · An independent guide to Shark Tooth Island."
@@ -39,3 +39,6 @@ All 25 pages score 100. Text colors darkened (field-ink-light #6a655e, outline #
 
 ## Speed record
 Lighthouse mobile performance, before -> after (Nov 1, 2026): Home 56 -> 89, How to visit 57 -> 85, Hunt Planner 57 -> 86, Field Guide 56 -> 74, How to find 56 -> 90, Finds 57 -> 99.
+
+## Field guide PDF source (Dec 13, 2026)
+The printable field guide is built from `_field-guide-source/guide.html` (moved here from `Sites\sti-guide`). Render it to PDF, then copy the finished PDF to the repo root, where `field-guide-download.html` links it. The folder is excluded in `_config.yml`, so it is never published.
