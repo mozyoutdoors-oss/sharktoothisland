@@ -53,7 +53,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Public+Sans:ital,wght@0,300;0,400;0,600;0,700;0,800;1,400&family=Space+Grotesk:wght@300;400;500;600;700&display=swap" onload="this.onload=null;this.rel='stylesheet'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Public+Sans:ital,wght@0,300;0,400;0,600;0,700;0,800;1,400&family=Space+Grotesk:wght@300;400;500;600;700&display=swap"></noscript>
-<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&icon_names=arrow_back,arrow_forward,article,auto_stories,backpack,badge,block,calendar_month,check,check_circle,class,close,collections_bookmark,compare,construction,dentistry,description,download,eco,email,emergency,event,expand_more,eyebrow,falling,function,gavel,help,hide,history_edu,home,iframe,image,info,input,kayaking,landscape,light,location_on,map,menu,menu_book,opacity,photo_camera,photo_library,resize,sailing,script,search,straighten,warning,waves,weight,width&display=swap" onload="this.onload=null;this.rel='stylesheet'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&icon_names=arrow_back,arrow_forward,article,auto_stories,backpack,badge,block,calendar_month,check,check_circle,class,close,collections_bookmark,compare,construction,dentistry,description,download,eco,email,emergency,event,expand_more,eyebrow,falling,function,gavel,help,hide,history_edu,home,iframe,image,info,input,kayaking,landscape,light,location_on,map,menu,menu_book,opacity,photo_camera,photo_library,resize,sailing,script,search,straighten,warning,waves,weight,width&display=swap"></noscript>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&icon_names=arrow_back,arrow_forward,article,auto_stories,backpack,badge,block,calendar_month,check,check_circle,class,close,collections_bookmark,compare,construction,dentistry,description,download,eco,email,emergency,event,expand_more,eyebrow,falling,function,gavel,help,hide,history_edu,home,iframe,image,info,input,kayaking,landscape,light,location_on,map,menu,menu_book,opacity,photo_camera,photo_library,resize,sailing,script,search,straighten,warning,waves,weight,width&display=swap" rel="stylesheet">
 <style>
   .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; vertical-align: middle; }
   .archival-grain {
@@ -69,7 +69,8 @@
   .sti-table { width: 100%; border-collapse: collapse; background: #ffffff; font-size: 0.9rem; }
   .sti-table th { font-family: 'Space Grotesk', sans-serif; font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase; color: #62686f; text-align: left; padding: 0.8rem 1rem; border-bottom: 2px solid #085f9e; background: #f3f3f3; }
   .sti-table td { padding: 0.8rem 1rem; border-bottom: 1px solid #e5e7eb; color: #414750; vertical-align: top; }
-  .sti-table td:first-child { font-weight: 700; color: #1a1c1c; }
+  .sti-table th[scope="row"] { font-family: 'Public Sans', sans-serif; font-size: 0.9rem; letter-spacing: normal; text-transform: none; font-weight: 700; color: #1a1c1c; background: #ffffff; border-bottom: 1px solid #e5e7eb; }
+  .sti-pad-top { padding-top: 1.5rem; }
   .sti-capture { background: #085f9e; color: #ffffff; padding: 2.5rem; position: relative; overflow: hidden; display: flex; flex-direction: column; gap: 1.75rem; }
   @media (min-width: 768px) { .sti-capture { padding: 3.25rem; flex-direction: row; align-items: center; justify-content: space-between; gap: 2.5rem; } }
   .sti-capture-eyebrow { font-family: 'Space Grotesk', sans-serif; font-size: 11px; font-weight: 700; letter-spacing: 0.28em; text-transform: uppercase; color: rgba(255,255,255,0.78); margin-bottom: 0.65rem; display: block; }
@@ -104,8 +105,8 @@
     </div>
     <div class="flex items-center gap-3">
       <a href="hunt-planner.html" class="bg-primary text-on-primary px-3 md:px-5 py-2 rounded font-label text-xs font-bold uppercase tracking-widest hover:bg-primary-container transition-all"><span class="md:hidden">Tides</span><span class="hidden md:inline">Current Conditions</span></a>
-      <button onclick="document.getElementById('mobile-menu').classList.toggle('hidden')" class="md:hidden flex items-center justify-center w-10 h-10" aria-label="Menu">
-        <span class="material-symbols-outlined text-on-surface">menu</span>
+      <button type="button" onclick="var m=document.getElementById('mobile-menu');var h=m.classList.toggle('hidden');this.setAttribute('aria-expanded',String(!h))" aria-expanded="false" aria-controls="mobile-menu" class="md:hidden flex items-center justify-center w-10 h-10" aria-label="Toggle navigation menu">
+        <span class="material-symbols-outlined text-on-surface" aria-hidden="true">menu</span>
       </button>
     </div>
   </nav>
@@ -145,35 +146,35 @@
     <div class="sti-prose">
       <div class="sti-qf">
         <span class="font-label text-primary text-xs font-bold uppercase tracking-[0.25em] block mb-2">Quick Answer</span>
-        <p style="margin-bottom:0"><strong>Keg Island is the neighboring dredge-spoil island immediately downriver of Shark Tooth Island in New Hanover County, NC.</strong> Reach it by kayak, paddleboard, or small boat from <a href="river-road-park-launch.html" class="text-primary underline underline-offset-2">River Road Park</a> (6500 River Rd, Wilmington). Check <a href="hunt-planner.html" class="text-primary underline underline-offset-2">NOAA Orton Point tides</a> before launching, watch strong tidal currents (NOAA current station CFR1613 sits right off Keg Island), and respect posted spring and summer bird-nesting closures.</p>
+        <p style="margin-bottom:0"><strong>Keg Island is a neighboring dredge-spoil island just downriver of Shark Tooth Island in New Hanover County, NC.</strong> Reach it by kayak, paddleboard, or small boat from <a href="river-road-park-launch.html" class="text-primary underline underline-offset-2">River Road Park</a> (6500 River Rd, Wilmington). Check <a href="hunt-planner.html" class="text-primary underline underline-offset-2">NOAA Orton Point tides</a> and wind before launching, remember that low tide does not necessarily mean slack current, and stay out of all posted bird-nesting or restricted areas.</p>
       </div>
 
       <h2>Shark Tooth Island vs. Keg Island</h2>
-      <div class="sti-table-wrap">
+      <div class="sti-table-wrap" tabindex="0" role="region" aria-label="Shark Tooth Island versus Keg Island comparison">
         <table class="sti-table">
           <thead>
-            <tr><th>Factor</th><th>Shark Tooth Island</th><th>Keg Island</th></tr>
+            <tr><th scope="col">Factor</th><th scope="col">Shark Tooth Island</th><th scope="col">Keg Island</th></tr>
           </thead>
           <tbody>
-            <tr><td>Position on river</td><td>Just upriver of Keg Island (34.1175 N, 77.9306 W)</td><td>Immediately downriver in the same spoil-island chain</td></tr>
-            <tr><td>Primary launch</td><td>River Road Park (6500 River Rd, Wilmington)</td><td>River Road Park (same launch area)</td></tr>
-            <tr><td>Best tide range</td><td>Any daytime low tide; 3+ ft range helps</td><td>Strong spring tides (4+ ft range) expose outer bars and edges best</td></tr>
-            <tr><td>Waterbird nesting</td><td>Respect any posted seasonal closures</td><td>Cape Fear spoil islands are active nesting habitat in spring/summer; stay out of all posted areas</td></tr>
-            <tr><td>River safety</td><td>Working shipping channel, heavy ship wakes</td><td>Same shipping channel plus brisk tidal currents (NOAA station CFR1613)</td></tr>
+            <tr><th scope="row">Position on river</th><td>Just upriver of Keg Island (34.1175 N, 77.9306 W)</td><td>Immediately downriver in the same spoil-island chain</td></tr>
+            <tr><th scope="row">Primary launch</th><td>River Road Park (6500 River Rd, Wilmington)</td><td>River Road Park (same launch area)</td></tr>
+            <tr><th scope="row">Tides &amp; water level</th><td>Lower tides uncover more shoreline; check NOAA Orton Point predictions</td><td>Same tidal river; larger spring tides expose lower shoreline but can also bring stronger currents</td></tr>
+            <tr><th scope="row">Waterbird nesting</th><td>Respect any posted seasonal closures</td><td>Cape Fear spoil islands are active nesting habitat in spring/summer; verify signage on arrival and stay out of posted areas</td></tr>
+            <tr><th scope="row">River safety</th><td>Working shipping channel, strong currents, heavy ship wakes</td><td>Same shipping channel and tidal currents; check wind and current before crossing between islands</td></tr>
           </tbody>
         </table>
       </div>
 
-      <h2>Why Tides and Currents Matter Around Keg Island</h2>
-      <p>On weaker tidal ranges, much of the outer shell-and-gravel bar around Keg Island stays underwater. Days around a <strong>New Moon or Full Moon</strong> bring spring tides of 4 feet or more at Orton Point (NOAA Station 8658501), pulling the river lower and opening more shoreline across the island cluster.</p>
-      <p>Keep an eye on river flow when planning a multi-island paddle. Moving between islands means spending more time exposed to wind, tidal currents, and wakes from container ships heading to and from the Port of Wilmington. Give the main channel wide clearance and pull your kayak high up on shore before stepping away to search.</p>
+      <h2>Tides, Currents, and Channel Caution Around Keg Island</h2>
+      <p><a href="https://api.tidesandcurrents.noaa.gov/mdapi/prod/webapi/stations/CFR1613.json" target="_blank" rel="noopener" class="text-primary underline underline-offset-2">NOAA surveyed currents near Keg Island in 2016</a> (temporary station CFR1613), and the lower Cape Fear remains a fast-moving tidal shipping channel. Check current <a href="https://tidesandcurrents.noaa.gov/noaatidepredictions.html?id=8658501" target="_blank" rel="noopener" class="text-primary underline underline-offset-2">NOAA Orton Point tide predictions</a> and wind forecasts before launching.</p>
+      <p>Keep two practical river rules in mind: <strong>a low tide does not necessarily mean the current has stopped</strong>, and days with wider tidal ranges around New or Full Moons can coincide with stronger moving water. Paddling between islands adds open-water exposure to wind, currents, and wakes from container ships heading to the Port of Wilmington. Give the main channel wide clearance and pull your kayak well above the waterline before stepping away.</p>
 
       <h2>Nesting Birds and Stewardship</h2>
-      <p>Several dredge-spoil islands in the lower Cape Fear River serve as critical nesting ground for colonial waterbirds from spring through summer. Never cross posted ropes or signs, keep dogs and loud movement away from bird colonies, pack out everything you bring, and collect only loose surface finds without digging into the banks. See <a href="can-you-keep-what-you-find.html" class="text-primary underline underline-offset-2">Can You Keep What You Find?</a> for full NC collecting guidance.</p>
+      <p>Dredge-spoil islands in the lower Cape Fear River serve as nesting habitat for colonial waterbirds in spring and summer. Verify posted signs on the water before landing, never cross ropes or wildlife closure markers, pack out everything you bring, and collect only loose surface finds without digging into the banks. See <a href="can-you-keep-what-you-find.html" class="text-primary underline underline-offset-2">Can You Keep What You Find?</a> and the <a href="https://www.deq.nc.gov/about/divisions/coastal-management" target="_blank" rel="noopener" class="text-primary underline underline-offset-2">NC Division of Coastal Management</a> for official coastal guidance.</p>
     </div>
   </section>
 
-  <section class="max-w-7xl mx-auto px-6 md:px-8 pt-6">
+  <section class="max-w-7xl mx-auto px-6 md:px-8 sti-pad-top">
     <div class="sti-capture">
       <div>
         <span class="sti-capture-eyebrow">Free Download &middot; 14 Pages</span>
@@ -189,7 +190,7 @@
         <p id="keg-signup-status" class="sti-capture-status" aria-live="polite">&nbsp;</p>
         <div id="keg-signup-dl" class="hidden">
           <a href="Shark-Tooth-Island-Field-Guide.pdf" download class="sti-capture-dl">
-            <span class="material-symbols-outlined text-sm">download</span>
+            <span class="material-symbols-outlined text-sm" aria-hidden="true">download</span>
             Download Field Guide PDF
           </a>
         </div>
@@ -201,21 +202,21 @@
     <p class="font-label text-[11px] uppercase tracking-[0.3em] text-primary font-bold mb-8">Continue Exploring</p>
     <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
       <a href="how-to-visit.html" class="group flex items-start gap-4 p-6 bg-surface-container-lowest border-l-2 border-outline-variant/30 hover:border-primary transition-colors">
-        <span class="material-symbols-outlined text-primary text-2xl mt-0.5">sailing</span>
+        <span class="material-symbols-outlined text-primary text-2xl mt-0.5" aria-hidden="true">sailing</span>
         <div>
           <p class="font-headline font-bold text-base mb-1 group-hover:text-primary transition-colors">How to Visit Shark Tooth Island</p>
           <p class="text-sm text-on-surface-variant leading-relaxed">Full safety notes, gear list, and shoreline hunting tips.</p>
         </div>
       </a>
       <a href="river-road-park-launch.html" class="group flex items-start gap-4 p-6 bg-surface-container-lowest border-l-2 border-outline-variant/30 hover:border-primary transition-colors">
-        <span class="material-symbols-outlined text-primary text-2xl mt-0.5">kayaking</span>
+        <span class="material-symbols-outlined text-primary text-2xl mt-0.5" aria-hidden="true">kayaking</span>
         <div>
           <p class="font-headline font-bold text-base mb-1 group-hover:text-primary transition-colors">River Road Park Launch</p>
           <p class="text-sm text-on-surface-variant leading-relaxed">Hours, free parking, ramp details, and river crossing route.</p>
         </div>
       </a>
       <a href="how-shark-tooth-island-was-made.html" class="group flex items-start gap-4 p-6 bg-surface-container-lowest border-l-2 border-outline-variant/30 hover:border-primary transition-colors">
-        <span class="material-symbols-outlined text-primary text-2xl mt-0.5">history_edu</span>
+        <span class="material-symbols-outlined text-primary text-2xl mt-0.5" aria-hidden="true">history_edu</span>
         <div>
           <p class="font-headline font-bold text-base mb-1 group-hover:text-primary transition-colors">How the Island Was Made</p>
           <p class="text-sm text-on-surface-variant leading-relaxed">The Cape Fear River dredging history behind the spoil islands.</p>

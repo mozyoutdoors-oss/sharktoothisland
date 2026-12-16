@@ -56,7 +56,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Public+Sans:ital,wght@0,300;0,400;0,600;0,700;0,800;1,400&family=Space+Grotesk:wght@300;400;500;600;700&display=swap" onload="this.onload=null;this.rel='stylesheet'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Public+Sans:ital,wght@0,300;0,400;0,600;0,700;0,800;1,400&family=Space+Grotesk:wght@300;400;500;600;700&display=swap"></noscript>
-<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&icon_names=arrow_back,arrow_forward,article,auto_stories,backpack,badge,block,calendar_month,check,check_circle,class,close,collections_bookmark,compare,construction,dentistry,description,download,eco,email,emergency,event,expand_more,eyebrow,falling,function,gavel,help,hide,history_edu,home,iframe,image,info,input,kayaking,landscape,light,location_on,map,menu,menu_book,opacity,photo_camera,photo_library,resize,sailing,script,search,straighten,warning,waves,weight,width&display=swap" onload="this.onload=null;this.rel='stylesheet'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&icon_names=arrow_back,arrow_forward,article,auto_stories,backpack,badge,block,calendar_month,check,check_circle,class,close,collections_bookmark,compare,construction,dentistry,description,download,eco,email,emergency,event,expand_more,eyebrow,falling,function,gavel,help,hide,history_edu,home,iframe,image,info,input,kayaking,landscape,light,location_on,map,menu,menu_book,opacity,photo_camera,photo_library,resize,sailing,script,search,straighten,warning,waves,weight,width&display=swap"></noscript>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&icon_names=arrow_back,arrow_forward,article,auto_stories,backpack,badge,block,calendar_month,check,check_circle,class,close,collections_bookmark,compare,construction,dentistry,description,download,eco,email,emergency,event,expand_more,eyebrow,falling,function,gavel,help,hide,history_edu,home,iframe,image,info,input,kayaking,landscape,light,location_on,map,menu,menu_book,opacity,photo_camera,photo_library,resize,sailing,script,search,straighten,warning,waves,weight,width&display=swap" rel="stylesheet">
 <style>
   .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; vertical-align: middle; }
   .archival-grain {
@@ -71,7 +71,9 @@
   .sti-table { width: 100%; border-collapse: collapse; background: #ffffff; font-size: 0.9rem; }
   .sti-table th { font-family: 'Space Grotesk', sans-serif; font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase; color: #62686f; text-align: left; padding: 0.8rem 1rem; border-bottom: 2px solid #085f9e; background: #f3f3f3; }
   .sti-table td { padding: 0.8rem 1rem; border-bottom: 1px solid #e5e7eb; color: #414750; vertical-align: top; }
-  .sti-table td:first-child { font-weight: 700; color: #1a1c1c; width: 12rem; }
+  .sti-table th[scope="row"] { font-family: 'Public Sans', sans-serif; font-size: 0.9rem; letter-spacing: normal; text-transform: none; font-weight: 700; color: #1a1c1c; background: #ffffff; border-bottom: 1px solid #e5e7eb; width: 12rem; }
+  .sti-list-tight li + li { margin-top: 0.35rem; }
+  .sti-pt-8 { padding-top: 2rem; }
   .sti-capture { background: #085f9e; color: #ffffff; padding: 2.5rem; position: relative; overflow: hidden; display: flex; flex-direction: column; gap: 1.75rem; }
   @media (min-width: 768px) { .sti-capture { padding: 3.25rem; flex-direction: row; align-items: center; justify-content: space-between; gap: 2.5rem; } }
   .sti-capture-eyebrow { font-family: 'Space Grotesk', sans-serif; font-size: 11px; font-weight: 700; letter-spacing: 0.28em; text-transform: uppercase; color: rgba(255,255,255,0.78); margin-bottom: 0.65rem; display: block; }
@@ -106,8 +108,8 @@
     </div>
     <div class="flex items-center gap-3">
       <a href="hunt-planner.html" class="bg-primary text-on-primary px-3 md:px-5 py-2 rounded font-label text-xs font-bold uppercase tracking-widest hover:bg-primary-container transition-all"><span class="md:hidden">Tides</span><span class="hidden md:inline">Current Conditions</span></a>
-      <button onclick="document.getElementById('mobile-menu').classList.toggle('hidden')" class="md:hidden flex items-center justify-center w-10 h-10" aria-label="Menu">
-        <span class="material-symbols-outlined text-on-surface">menu</span>
+      <button type="button" onclick="var m=document.getElementById('mobile-menu');var h=m.classList.toggle('hidden');this.setAttribute('aria-expanded',String(!h))" aria-expanded="false" aria-controls="mobile-menu" class="md:hidden flex items-center justify-center w-10 h-10" aria-label="Toggle navigation menu">
+        <span class="material-symbols-outlined text-on-surface" aria-hidden="true">menu</span>
       </button>
     </div>
   </nav>
@@ -145,19 +147,19 @@
 
   <section class="max-w-7xl mx-auto px-6 md:px-8 pb-12">
     <div class="sti-prose">
-      <div class="sti-table-wrap">
+      <div class="sti-table-wrap" tabindex="0" role="region" aria-label="River Road Park launch details">
         <table class="sti-table">
           <thead>
-            <tr><th>Detail</th><th>River Road Park Facts</th></tr>
+            <tr><th scope="col">Detail</th><th scope="col">River Road Park Facts</th></tr>
           </thead>
           <tbody>
-            <tr><td>Address</td><td>6500 River Rd, Wilmington, NC 28412 (<a href="https://www.nhcgov.com/2482/River-Road-Park" target="_blank" rel="noopener" class="text-primary underline underline-offset-2">New Hanover County Park page</a>)</td></tr>
-            <tr><td>Hours</td><td>8 a.m. to sunset daily. No overnight parking.</td></tr>
-            <tr><td>Parking &amp; Amenities</td><td>Free parking (modest lot; usually open on moderately busy days) and public restrooms.</td></tr>
-            <tr><td>Ramp &amp; Craft</td><td>Public ramp suited for kayaks, canoes, paddleboards (SUPs), and small jon boats.</td></tr>
-            <tr><td>Paddle Distance</td><td>About 0.4 miles northwest across the Cape Fear River (roughly 15 to 20 minutes in calm water).</td></tr>
-            <tr><td>Best Landing Spot</td><td>Small sheltered cove on the east side of Shark Tooth Island, keeping the island between you and the shipping channel.</td></tr>
-            <tr><td>Best Launch Timing</td><td>Time your launch so you land roughly 1 hour before low tide. Check <a href="hunt-planner.html" class="text-primary underline underline-offset-2">Orton Point NOAA tides</a> (+20 min lag to the island).</td></tr>
+            <tr><th scope="row">Address</th><td>6500 River Rd, Wilmington, NC 28412 (<a href="https://www.nhcgov.com/2482/River-Road-Park" target="_blank" rel="noopener" class="text-primary underline underline-offset-2">New Hanover County Park page</a>)</td></tr>
+            <tr><th scope="row">Hours</th><td>8 a.m. to sunset daily. No overnight parking.</td></tr>
+            <tr><th scope="row">Parking &amp; Amenities</th><td>Free public lot and restrooms on site; space is limited and can fill up on busy weekends and holidays.</td></tr>
+            <tr><th scope="row">Ramp &amp; Craft</th><td>Public ramp suited for kayaks, canoes, paddleboards (SUPs), and small jon boats.</td></tr>
+            <tr><th scope="row">Paddle Distance</th><td>About 0.4 miles northwest across the Cape Fear River (roughly 15 to 20 minutes in calm water).</td></tr>
+            <tr><th scope="row">Best Landing Spot</th><td>Small sheltered cove on the east side of Shark Tooth Island, keeping the island between you and the shipping channel.</td></tr>
+            <tr><th scope="row">Best Launch Timing</th><td>Time your launch so you land roughly 1 hour before low tide. Check <a href="hunt-planner.html" class="text-primary underline underline-offset-2">Orton Point NOAA tides</a> (+20 min lag to the island).</td></tr>
           </tbody>
         </table>
       </div>
@@ -180,7 +182,7 @@
         <span class="font-label text-[11px] font-bold uppercase tracking-[0.25em] text-[#f2b84b]">Emergencies Only</span>
       </div>
       <p class="text-sm text-white/85 leading-relaxed mb-3">For life-threatening trouble on the river (capsized, hurt, or missing):</p>
-      <ul class="space-y-1 text-sm text-white/85">
+      <ul class="sti-list-tight text-sm text-white/85">
         <li><strong class="text-white">911</strong></li>
         <li>Coast Guard Sector North Carolina (24-hour command center): <a href="tel:9103433882" class="font-bold text-white underline underline-offset-2">910-343-3882</a></li>
         <li>Marine radio: <strong class="text-white">VHF Channel 16</strong></li>
@@ -188,7 +190,7 @@
     </div>
   </section>
 
-  <section class="max-w-7xl mx-auto px-6 md:px-8 pt-8">
+  <section class="max-w-7xl mx-auto px-6 md:px-8 sti-pt-8">
     <div class="sti-capture">
       <div>
         <span class="sti-capture-eyebrow">Free Download &middot; 14 Pages</span>
@@ -204,7 +206,7 @@
         <p id="rrp-signup-status" class="sti-capture-status" aria-live="polite">&nbsp;</p>
         <div id="rrp-signup-dl" class="hidden">
           <a href="Shark-Tooth-Island-Field-Guide.pdf" download class="sti-capture-dl">
-            <span class="material-symbols-outlined text-sm">download</span>
+            <span class="material-symbols-outlined text-sm" aria-hidden="true">download</span>
             Download Field Guide PDF
           </a>
         </div>
@@ -216,21 +218,21 @@
     <p class="font-label text-[11px] uppercase tracking-[0.3em] text-primary font-bold mb-8">Continue Exploring</p>
     <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
       <a href="how-to-visit.html" class="group flex items-start gap-4 p-6 bg-surface-container-lowest border-l-2 border-outline-variant/30 hover:border-primary transition-colors">
-        <span class="material-symbols-outlined text-primary text-2xl mt-0.5">sailing</span>
+        <span class="material-symbols-outlined text-primary text-2xl mt-0.5" aria-hidden="true">sailing</span>
         <div>
           <p class="font-headline font-bold text-base mb-1 group-hover:text-primary transition-colors">How to Visit</p>
           <p class="text-sm text-on-surface-variant leading-relaxed">Complete packing list, search method, and Leave It Right ethics.</p>
         </div>
       </a>
       <a href="hunt-planner.html" class="group flex items-start gap-4 p-6 bg-surface-container-lowest border-l-2 border-outline-variant/30 hover:border-primary transition-colors">
-        <span class="material-symbols-outlined text-primary text-2xl mt-0.5">waves</span>
+        <span class="material-symbols-outlined text-primary text-2xl mt-0.5" aria-hidden="true">waves</span>
         <div>
           <p class="font-headline font-bold text-base mb-1 group-hover:text-primary transition-colors">Tide Chart &amp; Hunt Planner</p>
           <p class="text-sm text-on-surface-variant leading-relaxed">Live NOAA Orton Point predictions and 7-day weather scoring.</p>
         </div>
       </a>
       <a href="keg-island-nc.html" class="group flex items-start gap-4 p-6 bg-surface-container-lowest border-l-2 border-outline-variant/30 hover:border-primary transition-colors">
-        <span class="material-symbols-outlined text-primary text-2xl mt-0.5">map</span>
+        <span class="material-symbols-outlined text-primary text-2xl mt-0.5" aria-hidden="true">map</span>
         <div>
           <p class="font-headline font-bold text-base mb-1 group-hover:text-primary transition-colors">Keg Island Guide</p>
           <p class="text-sm text-on-surface-variant leading-relaxed">Exploring the neighboring spoil island just downriver.</p>

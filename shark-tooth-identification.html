@@ -62,7 +62,7 @@
   ]
 }
 </script>
-<meta name="description" content="Identify fossil shark teeth from any beach: species chart (megalodon, great white, tiger, mako, bull, snaggletooth), megalodon vs great white, and free ID.">
+<meta name="description" content="Identify fossil shark teeth from the Southeastern US coast: species chart (megalodon, great white, tiger, mako, bull, snaggletooth), megalodon vs great white, and free ID.">
 <meta property="og:title" content="Shark Tooth Identification Guide: Species Chart &amp; Key">
 <meta property="og:description" content="Step-by-step fossil shark tooth identification chart, megalodon vs. great white comparison, and free photo ID.">
 <meta property="og:image" content="https://sharktoothisland.org/images/tooth-megalodon.webp">
@@ -70,7 +70,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Public+Sans:ital,wght@0,300;0,400;0,600;0,700;0,800;1,400&family=Space+Grotesk:wght@300;400;500;600;700&display=swap" onload="this.onload=null;this.rel='stylesheet'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Public+Sans:ital,wght@0,300;0,400;0,600;0,700;0,800;1,400&family=Space+Grotesk:wght@300;400;500;600;700&display=swap"></noscript>
-<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&icon_names=arrow_back,arrow_forward,article,auto_stories,backpack,badge,block,calendar_month,check,check_circle,class,close,collections_bookmark,compare,construction,dentistry,description,download,eco,email,emergency,event,expand_more,eyebrow,falling,function,gavel,help,hide,history_edu,home,iframe,image,info,input,kayaking,landscape,light,location_on,map,menu,menu_book,opacity,photo_camera,photo_library,resize,sailing,script,search,straighten,warning,waves,weight,width&display=swap" onload="this.onload=null;this.rel='stylesheet'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&icon_names=arrow_back,arrow_forward,article,auto_stories,backpack,badge,block,calendar_month,check,check_circle,class,close,collections_bookmark,compare,construction,dentistry,description,download,eco,email,emergency,event,expand_more,eyebrow,falling,function,gavel,help,hide,history_edu,home,iframe,image,info,input,kayaking,landscape,light,location_on,map,menu,menu_book,opacity,photo_camera,photo_library,resize,sailing,script,search,straighten,warning,waves,weight,width&display=swap"></noscript>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&icon_names=arrow_back,arrow_forward,article,auto_stories,backpack,badge,block,calendar_month,check,check_circle,class,close,collections_bookmark,compare,construction,dentistry,description,download,eco,email,emergency,event,expand_more,eyebrow,falling,function,gavel,help,hide,history_edu,home,iframe,image,info,input,kayaking,landscape,light,location_on,map,menu,menu_book,opacity,photo_camera,photo_library,resize,sailing,script,search,straighten,warning,waves,weight,width&display=swap" rel="stylesheet">
 <style>
   .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; vertical-align: middle; }
   .archival-grain {
@@ -89,7 +89,9 @@
   .sti-table { width: 100%; border-collapse: collapse; background: #ffffff; font-size: 0.88rem; }
   .sti-table th { font-family: 'Space Grotesk', sans-serif; font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase; color: #62686f; text-align: left; padding: 0.8rem 0.9rem; border-bottom: 2px solid #085f9e; background: #f3f3f3; }
   .sti-table td { padding: 0.8rem 0.9rem; border-bottom: 1px solid #e5e7eb; color: #414750; vertical-align: top; }
-  .sti-table td:first-child { font-weight: 700; color: #1a1c1c; white-space: nowrap; }
+  .sti-table th[scope="row"] { font-family: 'Public Sans', sans-serif; font-size: 0.88rem; letter-spacing: normal; text-transform: none; font-weight: 700; color: #1a1c1c; background: #ffffff; border-bottom: 1px solid #e5e7eb; white-space: nowrap; }
+  .sti-pb-10 { padding-bottom: 2.5rem; }
+  .sti-pt-4 { padding-top: 1rem; }
   .id-species-grid { display: grid; grid-template-columns: 1fr; gap: 1.25rem; margin: 1.5rem 0 2.5rem; }
   @media (min-width: 640px) { .id-species-grid { grid-template-columns: repeat(2, 1fr); } }
   @media (min-width: 1024px) { .id-species-grid { grid-template-columns: repeat(3, 1fr); } }
@@ -134,8 +136,8 @@
     </div>
     <div class="flex items-center gap-3">
       <a href="hunt-planner.html" class="bg-primary text-on-primary px-3 md:px-5 py-2 rounded font-label text-xs font-bold uppercase tracking-widest hover:bg-primary-container transition-all"><span class="md:hidden">Tides</span><span class="hidden md:inline">Current Conditions</span></a>
-      <button onclick="document.getElementById('mobile-menu').classList.toggle('hidden')" class="md:hidden flex items-center justify-center w-10 h-10" aria-label="Menu">
-        <span class="material-symbols-outlined text-on-surface">menu</span>
+      <button type="button" onclick="var m=document.getElementById('mobile-menu');var h=m.classList.toggle('hidden');this.setAttribute('aria-expanded',String(!h))" aria-expanded="false" aria-controls="mobile-menu" class="md:hidden flex items-center justify-center w-10 h-10" aria-label="Toggle navigation menu">
+        <span class="material-symbols-outlined text-on-surface" aria-hidden="true">menu</span>
       </button>
     </div>
   </nav>
@@ -152,7 +154,7 @@
 <main class="relative min-h-screen">
   <div class="archival-grain fixed inset-0"></div>
 
-  <section class="max-w-7xl mx-auto px-6 md:px-8 pt-16 md:pt-20 pb-10">
+  <section class="max-w-7xl mx-auto px-6 md:px-8 pt-16 md:pt-20 sti-pb-10">
     <nav class="font-label text-[10px] uppercase tracking-[0.25em] text-outline mb-6" aria-label="Breadcrumb">
       <a href="/" class="hover:text-primary">Home</a>
       <span class="mx-2">&middot;</span>
@@ -161,17 +163,17 @@
       <span class="text-primary">Shark Tooth Identification</span>
     </nav>
     <div class="max-w-4xl">
-      <span class="font-label text-primary text-xs font-bold uppercase tracking-[0.3em] mb-4 block">Identification Hub &middot; Works for Any Beach</span>
+      <span class="font-label text-primary text-xs font-bold uppercase tracking-[0.3em] mb-4 block">Identification Guide &middot; Southeastern US Coast</span>
       <h1 class="font-headline text-4xl md:text-6xl font-extrabold tracking-tighter text-on-surface leading-[1.0] mb-6">
         Shark Tooth<br><span class="text-outline italic font-light">Identification Guide.</span>
       </h1>
       <p class="font-body text-lg md:text-xl text-on-surface-variant max-w-2xl leading-relaxed">
-        How to identify fossil shark teeth found on Shark Tooth Island or any East Coast beach, from common bull and tiger teeth to great white, mako, snaggletooth, and megalodon.
+        How to identify common fossil shark teeth found on Shark Tooth Island and along North Carolina and southeastern US coastal deposits, from bull and tiger teeth to great white, mako, snaggletooth, and megalodon.
       </p>
     </div>
   </section>
 
-  <section class="max-w-7xl mx-auto px-6 md:px-8 pb-10">
+  <section class="max-w-7xl mx-auto px-6 md:px-8 sti-pb-10">
     <div class="sti-qf">
       <span class="font-label text-primary text-xs font-bold uppercase tracking-[0.25em] block mb-2">3-Step Quick ID Key</span>
       <p class="text-sm md:text-base text-on-surface leading-relaxed"><strong>Start with three fast checks:</strong> confirm it is fossil enamel (not shell), look at the cutting edge for serrations, and check the shape and base (<a href="shark-tooth-anatomy.html" class="text-primary underline underline-offset-2">tooth anatomy guide</a>). Still stumped? <a href="identify.html" class="text-primary underline underline-offset-2">Send two photos with a quarter</a> and we will email our best guess.</p>
@@ -193,25 +195,25 @@
 
     <h2 class="sti-section-h2">Species Identification Chart</h2>
     <p class="sti-lead">Seven fossil shark species found across North Carolina and southeastern coastal deposits, side by side.</p>
-    <div class="sti-table-wrap">
+    <div class="sti-table-wrap" tabindex="0" role="region" aria-label="Seven fossil shark species comparison chart">
       <table class="sti-table">
         <thead>
           <tr>
-            <th>Species</th>
-            <th>Typical Size</th>
-            <th>Blade Shape</th>
-            <th>Serrations</th>
-            <th>Key Distinguishing Clue</th>
+            <th scope="col">Species</th>
+            <th scope="col">Typical Size</th>
+            <th scope="col">Blade Shape</th>
+            <th scope="col">Serrations</th>
+            <th scope="col">Key Distinguishing Clue</th>
           </tr>
         </thead>
         <tbody>
-          <tr><td>Megalodon</td><td>25 to 175 mm (1 to 7 in)</td><td>Thick, broad triangle</td><td>Fine, even, regular</td><td>Prominent dark V-shaped bourlette; heavy U-shaped root</td></tr>
-          <tr><td>Great White</td><td>30 to 65 mm</td><td>Flat, thin triangle</td><td>Larger, slightly irregular</td><td>No bourlette; noticeably thinner blade than megalodon</td></tr>
-          <tr><td>Tiger Shark</td><td>20 to 40 mm</td><td>Hooked, asymmetric cockscomb</td><td>Coarse notch on back edge</td><td>Unmistakable curved hook with a deep side notch</td></tr>
-          <tr><td>Broad-Tooth Mako</td><td>40 to 75 mm</td><td>Broad, flat triangle</td><td>None (completely smooth)</td><td>Looks like a smooth-edged great white; razor-clean margins</td></tr>
-          <tr><td>Bull Shark</td><td>15 to 25 mm</td><td>Short, broad triangle</td><td>Fine along entire edge</td><td>Upper teeth are stout triangles; lower teeth are narrower spikes</td></tr>
-          <tr><td>Snaggletooth</td><td>20 to 40 mm</td><td>Curved, stout blade</td><td>Very coarse, spaced</td><td>Huge saw-like serrations stopping short of the smooth tip</td></tr>
-          <tr><td>Sand Tiger</td><td>15 to 40 mm</td><td>Long, narrow needle</td><td>None (smooth)</td><td>Slender S-curved blade with sharp needle cusplets on each side</td></tr>
+          <tr><th scope="row">Megalodon</th><td>25 to 175 mm (1 to 7 in)</td><td>Thick, broad triangle</td><td>Fine, even, regular</td><td>Prominent dark V-shaped bourlette; heavy U-shaped root</td></tr>
+          <tr><th scope="row">Great White</th><td>30 to 65 mm</td><td>Flat, thin triangle</td><td>Larger, slightly irregular</td><td>No bourlette; noticeably thinner blade than megalodon</td></tr>
+          <tr><th scope="row">Tiger Shark</th><td>20 to 40 mm</td><td>Hooked, asymmetric cockscomb</td><td>Coarse notch on back edge</td><td>Distinct curved hook with a deep side notch</td></tr>
+          <tr><th scope="row">Broad-Tooth Mako</th><td>40 to 75 mm</td><td>Broad, flat triangle</td><td>None (completely smooth)</td><td>Similar outline to a great white, but with smooth cutting margins</td></tr>
+          <tr><th scope="row">Bull Shark</th><td>15 to 25 mm</td><td>Short, broad triangle</td><td>Fine along entire edge</td><td>Upper teeth are stout triangles; lower teeth are narrower spikes</td></tr>
+          <tr><th scope="row">Snaggletooth</th><td>20 to 40 mm</td><td>Curved, stout blade</td><td>Very coarse, spaced</td><td>Large saw-like serrations stopping short of the smooth tip</td></tr>
+          <tr><th scope="row">Sand Tiger</th><td>15 to 40 mm</td><td>Long, narrow needle</td><td>None (smooth)</td><td>Slender S-curved blade with sharp needle cusplets on each side</td></tr>
         </tbody>
       </table>
     </div>
@@ -219,7 +221,7 @@
     <h2 class="sti-section-h2">Six Regular Species Visually</h2>
     <div class="id-species-grid">
       <article class="id-card">
-        <div class="id-card-img"><img src="images/tooth-megalodon.webp" alt="Fossilized megalodon tooth illustration" loading="lazy"></div>
+        <div class="id-card-img"><img src="images/tooth-megalodon.webp" alt="Broad, thick triangular megalodon tooth with fine even serrations, a dark V-shaped bourlette above the root, and a heavy U-shaped root" loading="lazy"></div>
         <div class="id-card-body">
           <h3>Megalodon</h3>
           <span class="id-card-sci">Otodus megalodon &middot; Extinct &middot; 25 to 175 mm</span>
@@ -227,7 +229,7 @@
         </div>
       </article>
       <article class="id-card">
-        <div class="id-card-img"><img src="images/tooth-great-white.webp" alt="Fossilized great white shark tooth illustration" loading="lazy"></div>
+        <div class="id-card-img"><img src="images/tooth-great-white.webp" alt="Flat triangular great white shark tooth with visibly serrated edges, a thinner root, and no dark bourlette band between crown and root" loading="lazy"></div>
         <div class="id-card-body">
           <h3>Great White</h3>
           <span class="id-card-sci">Carcharodon carcharias &middot; 30 to 65 mm</span>
@@ -235,7 +237,7 @@
         </div>
       </article>
       <article class="id-card">
-        <div class="id-card-img"><img src="images/tooth-tiger.webp" alt="Fossilized tiger shark tooth illustration" loading="lazy"></div>
+        <div class="id-card-img"><img src="images/tooth-tiger.webp" alt="Asymmetric hooked tiger shark tooth with a curved crown, a deep notch on the trailing edge, and coarse serrations" loading="lazy"></div>
         <div class="id-card-body">
           <h3>Tiger Shark</h3>
           <span class="id-card-sci">Galeocerdo cuvier &middot; 20 to 40 mm</span>
@@ -243,15 +245,15 @@
         </div>
       </article>
       <article class="id-card">
-        <div class="id-card-img"><img src="images/tooth-mako.webp" alt="Fossilized broad-tooth mako tooth illustration" loading="lazy"></div>
+        <div class="id-card-img"><img src="images/tooth-mako.webp" alt="Broad flat triangular mako shark tooth with completely smooth, unserrated cutting margins and a clean flared root" loading="lazy"></div>
         <div class="id-card-body">
           <h3>Broad-Tooth Mako</h3>
           <span class="id-card-sci">Cosmopolitodus hastalis &middot; Extinct &middot; 40 to 75 mm</span>
-          <p>Broad triangular blade with completely smooth, unserrated edges. Often mistaken for a great white until you run a finger along the margin.</p>
+          <p>Broad triangular blade with completely smooth, unserrated edges. Often mistaken for a great white until you check the cutting margin.</p>
         </div>
       </article>
       <article class="id-card">
-        <div class="id-card-img"><img src="images/tooth-bull.webp" alt="Fossilized bull shark tooth illustration" loading="lazy"></div>
+        <div class="id-card-img"><img src="images/tooth-bull.webp" alt="Compact stout triangular bull shark tooth with fine serrations along both blade edges and a broad slightly arched root" loading="lazy"></div>
         <div class="id-card-body">
           <h3>Bull Shark</h3>
           <span class="id-card-sci">Carcharhinus leucas &middot; 15 to 25 mm</span>
@@ -259,33 +261,33 @@
         </div>
       </article>
       <article class="id-card">
-        <div class="id-card-img"><img src="images/tooth-snaggletooth.webp" alt="Fossilized snaggletooth shark tooth illustration" loading="lazy"></div>
+        <div class="id-card-img"><img src="images/tooth-snaggletooth.webp" alt="Curved snaggletooth shark tooth with large coarse widely spaced serrations along the lower blade and a smooth pointed tip" loading="lazy"></div>
         <div class="id-card-body">
           <h3>Snaggletooth</h3>
           <span class="id-card-sci">Hemipristis serra &middot; Extinct &middot; 20 to 40 mm</span>
-          <p>Curved blade lined with chunky, widely spaced serrations that stop below a smooth tip. Rare locally and immediately recognizable once spotted.</p>
+          <p>Curved blade lined with chunky, widely spaced serrations that stop below a smooth tip. Rare locally and easy to recognize once spotted.</p>
         </div>
       </article>
     </div>
 
     <h2 class="sti-section-h2">Megalodon vs. Great White Tooth: 4 Quick Differences</h2>
     <p class="sti-lead">A worn 2-inch triangular tooth trips up even seasoned collectors. Check these four features before calling it a megalodon:</p>
-    <div class="sti-table-wrap">
+    <div class="sti-table-wrap" tabindex="0" role="region" aria-label="Megalodon versus Great White tooth comparison">
       <table class="sti-table">
         <thead>
-          <tr><th>Feature</th><th>Megalodon (Otodus megalodon)</th><th>Great White (Carcharodon carcharias)</th></tr>
+          <tr><th scope="col">Feature</th><th scope="col">Megalodon (Otodus megalodon)</th><th scope="col">Great White (Carcharodon carcharias)</th></tr>
         </thead>
         <tbody>
-          <tr><td>Bourlette (neck band)</td><td>Present: dark chevron band between blade and root</td><td>Absent: enamel meets the root directly</td></tr>
-          <tr><td>Blade thickness</td><td>Thick, convex, heavy in hand</td><td>Noticeably thinner and flatter</td></tr>
-          <tr><td>Serrations</td><td>Fine, tightly spaced, very regular</td><td>Larger, slightly more jagged or irregular</td></tr>
-          <tr><td>Root shape</td><td>Thick, heavy U-shape</td><td>Thinner, flatter root</td></tr>
+          <tr><th scope="row">Bourlette (neck band)</th><td>Present: dark chevron band between blade and root</td><td>Absent: enamel meets the root directly</td></tr>
+          <tr><th scope="row">Blade thickness</th><td>Thick, convex, heavy in hand</td><td>Noticeably thinner and flatter</td></tr>
+          <tr><th scope="row">Serrations</th><td>Fine, tightly spaced, very regular</td><td>Larger, slightly more jagged or irregular</td></tr>
+          <tr><th scope="row">Root shape</th><td>Thick, heavy U-shape</td><td>Thinner, flatter root</td></tr>
         </tbody>
       </table>
     </div>
   </section>
 
-  <section class="max-w-7xl mx-auto px-6 md:px-8 pt-4">
+  <section class="max-w-7xl mx-auto px-6 md:px-8 sti-pt-4">
     <div class="sti-capture">
       <div>
         <span class="sti-capture-eyebrow">Free Download &middot; 14 Pages</span>
@@ -301,7 +303,7 @@
         <p id="idhub-signup-status" class="sti-capture-status" aria-live="polite">&nbsp;</p>
         <div id="idhub-signup-dl" class="hidden">
           <a href="Shark-Tooth-Island-Field-Guide.pdf" download class="sti-capture-dl">
-            <span class="material-symbols-outlined text-sm">download</span>
+            <span class="material-symbols-outlined text-sm" aria-hidden="true">download</span>
             Download Field Guide PDF
           </a>
         </div>
@@ -313,21 +315,21 @@
     <p class="font-label text-[11px] uppercase tracking-[0.3em] text-primary font-bold mb-8">Fossil Identification Toolkit</p>
     <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
       <a href="identify.html" class="group flex items-start gap-4 p-6 bg-surface-container-lowest border-l-2 border-outline-variant/30 hover:border-primary transition-colors">
-        <span class="material-symbols-outlined text-primary text-2xl mt-0.5">photo_camera</span>
+        <span class="material-symbols-outlined text-primary text-2xl mt-0.5" aria-hidden="true">photo_camera</span>
         <div>
           <p class="font-headline font-bold text-base mb-1 group-hover:text-primary transition-colors">Free Photo Tooth ID</p>
           <p class="text-sm text-on-surface-variant leading-relaxed">Upload front and back photos next to a quarter for a free human ID by email.</p>
         </div>
       </a>
       <a href="megalodon-calculator-v5.html" class="group flex items-start gap-4 p-6 bg-surface-container-lowest border-l-2 border-outline-variant/30 hover:border-primary transition-colors">
-        <span class="material-symbols-outlined text-primary text-2xl mt-0.5">straighten</span>
+        <span class="material-symbols-outlined text-primary text-2xl mt-0.5" aria-hidden="true">straighten</span>
         <div>
           <p class="font-headline font-bold text-base mb-1 group-hover:text-primary transition-colors">Megalodon Size Calculator</p>
           <p class="text-sm text-on-surface-variant leading-relaxed">Estimate shark body length, mass, jaw width, and bite force from slant height.</p>
         </div>
       </a>
       <a href="shark-tooth-display.html" class="group flex items-start gap-4 p-6 bg-surface-container-lowest border-l-2 border-outline-variant/30 hover:border-primary transition-colors">
-        <span class="material-symbols-outlined text-primary text-2xl mt-0.5">download</span>
+        <span class="material-symbols-outlined text-primary text-2xl mt-0.5" aria-hidden="true">download</span>
         <div>
           <p class="font-headline font-bold text-base mb-1 group-hover:text-primary transition-colors">Free 3D Print Display Files</p>
           <p class="text-sm text-on-surface-variant leading-relaxed">Print a megalodon tooth stand and numbered collector box at home.</p>
