@@ -1,7 +1,9 @@
 # GitHub Pages build settings. The site is plain HTML; this file only keeps
 # internal project files in the repo without publishing them on sharktoothisland.org.
 exclude:
+  - AGENTS.md
   - CLAUDE.md
+  - TODO.md
   - EXPLAINER.md
   - tools
   - README.md

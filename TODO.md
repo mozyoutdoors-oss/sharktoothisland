@@ -4,12 +4,16 @@ What is open now. Newest notes at the top of each section. When something is don
 Started 2026-12-14 from the project's existing notes.
 
 ## Waiting on Rob
+- GSC: re-submit `https://sharktoothisland.org/sitemap.xml` under Indexing -> Sitemaps (last read Apr 20, 2026; 25 URLs now in sitemap vs 19 discovered) and inspect the 2 "Crawled - currently not indexed" pages.
+- GitHub Pages: confirm "Enforce HTTPS" is on so `http://` and `www.` redirect cleanly to `https://sharktoothisland.org/`.
 - 3D prints: publish the Thingiverse box after the 24-hour wait (Terms box, then Publish); the box draft lives only in its open Chrome tab.
 - 3D prints: add 3 or more real print photos to both MakerWorld drafts, then Publish. Add photos to Printables too.
 - 3D prints: test-print the caliper (check the 1 mm marks, slider fit and zero).
 - 3D prints: sign in to Thangs; get past the Cults3D bot check.
 
 ## Next up
+- Off-site backlinks & AI citability (Why Won't AI baseline 2026-12-16: 87/100 overall, 100/100 body copy, 100/100 tech health, 30/100 AI citability, Domain Rating 0.3/100 by Ahrefs): finish 3D print listings with real photos, share Hunt Planner in local NC/Wilmington paddle & fossil communities, and pitch local outfitters/tourism blogs to link the free NOAA Hunt Planner.
+- Optional future page (held off for now per Rob): "Guided Tours vs. DIY Kayak Launch" targeting `shark tooth island tours` and outfitter partnerships.
 - Caliper: once it prints right, add it to shark-tooth-display.html, PRINT-NOTES, the ZIPs and the listings, then push with Rob's OK.
 - Shark tooth ID hub page 1 (keyword research is in HANDOFF-ISLAND-STATIONS.md).
 - "Leave It Better" post (in the Content Ideas doc).
@@ -21,4 +25,11 @@ Started 2026-12-14 from the project's existing notes.
 More history: `Sites\HANDOFF-ISLAND-STATIONS.md`, `Sites\marketing\sti\3d-print-listings-2026-12-13.md`.
 
 ## Done
-(nothing moved here yet)
+- 2026-12-16: SEO, AI visibility & email capture pass (commits `cdc0194` + follow-up):
+  - Added inline MailerLite Field Guide signup bars (self-contained CSS, `stiTrack` sign_up events, direct PDF unlock on submit) to `how-to-visit.html`, `hunt-planner.html`, and `megalodon-calculator-v5.html`.
+  - Upgraded titles (<60 chars) and meta descriptions (<155 chars) across `index.html`, `how-to-visit.html`, `hunt-planner.html`, `megalodon-calculator-v5.html`, `field-guide.html`, `faq.html`, `identify.html`, `field-guide-download.html`, `what-is-shark-tooth-island.html`, `can-you-keep-what-you-find.html`, and `fossil-vs-shell.html`.
+  - Added static crawlable content (Orton Point tide guide on `hunt-planner.html`, 1" to 7" Megalodon size chart + `<h1>` + 3D print / Tooth ID cross-links on `megalodon-calculator-v5.html`, Island Quick Facts on `index.html`, expanded 6-card Continue Exploring on `how-to-visit.html`).
+  - Moved `FAQPage` JSON-LD on `faq.html` from client-side JS to static `<head>` HTML (fixing `id="tooth-size"` spacing typo); added `WebApplication` JSON-LD on `hunt-planner.html`, `megalodon-calculator-v5.html`, and `identify.html`; fixed Tooth ID active nav highlight; removed leftover hidden Web3Forms input on `field-guide-download.html`.
+  - Switched `Material Symbols Outlined` font link to non-render-blocking `rel="preload"` across 15 HTML pages after Why Won't AI flagged `fonts.googleapis.com` as render-blocking.
+  - Added `AGENTS.md` and `TODO.md` to `_config.yml` exclude list and updated `sitemap.xml` `<lastmod>` dates to `2026-12-16`.
+  - Baseline recorded: GSC 3-month (462 clicks, 24.2K impr, 1.9% CTR, pos 5.7); Why Won't AI scan 2026-12-16 (87/100 overall, 100/100 body copy & tech health, 97/100 crawl, 93/100 internal links, 82/100 intent, 30/100 AI citability, DR 0.3/100 by Ahrefs; Perplexity already cites site accurately).
