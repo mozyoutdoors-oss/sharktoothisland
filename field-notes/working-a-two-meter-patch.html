@@ -2,7 +2,8 @@
 <html class="light" lang="en">
 <head>
 <meta charset="utf-8">
-<link rel="icon" href="data:,">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.png" type="image/png" sizes="96x96">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>On Working a Two-Meter Patch | SharkToothIsland.org</title>
 <link rel="canonical" href="https://sharktoothisland.org/field-notes/working-a-two-meter-patch.html">
@@ -77,7 +78,9 @@
     </div>
     <div class="flex items-center gap-3">
       <a href="../hunt-planner.html" class="bg-field-dark text-field-cream px-3 md:px-5 py-2 rounded font-label text-[11px] font-bold uppercase tracking-widest hover:bg-field-teal transition-all"><span class="md:hidden">Tides</span><span class="hidden md:inline">Current Conditions</span></a>
-      <button onclick="document.getElementById('mobile-menu').classList.toggle('hidden')" class="md:hidden flex items-center justify-center w-10 h-10" aria-label="Menu"><span class="material-symbols-outlined text-field-dark">menu</span></button>
+      <button type="button" onclick="var m=document.getElementById('mobile-menu');var h=m.classList.toggle('hidden');this.setAttribute('aria-expanded',String(!h))" aria-expanded="false" aria-controls="mobile-menu" aria-label="Toggle navigation menu" class="md:hidden flex items-center justify-center w-10 h-10">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" class="text-field-dark" aria-hidden="true"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+      </button>
     </div>
   </nav>
   <div id="mobile-menu" class="hidden md:hidden bg-field-cream/95 backdrop-blur-xl border-t border-field-paper px-6 pb-6 pt-4 space-y-4">

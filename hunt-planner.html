@@ -2,7 +2,8 @@
 <html class="light" lang="en">
 <head>
 <meta charset="utf-8">
-<link rel="icon" href="data:,">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.png" type="image/png" sizes="96x96">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Shark Tooth Island Tide Chart &amp; 7-Day Hunt Planner (NOAA Orton Point)</title>
 <link rel="canonical" href="https://sharktoothisland.org/hunt-planner.html">
@@ -42,15 +43,17 @@
   }
 
   /* Week strip */
-  .week-strip { display:flex; gap:8px; overflow-x:auto; padding-bottom:4px; }
+  .week-strip { display:flex; gap:8px; overflow-x:auto; padding:2px 2px 6px; }
   .day-pill {
     flex:1; min-width:72px;
     background:var(--stp-surface); border:1px solid var(--stp-line);
     border-radius:0.5rem; padding:14px 10px; text-align:center; cursor:pointer;
     transition:border-color .15s, background .15s, transform .15s;
     font-family:'Public Sans', sans-serif;
+    appearance:none; -webkit-appearance:none; color:inherit;
   }
   .day-pill:hover { border-color:var(--stp-primary); transform:translateY(-1px); }
+  .day-pill:focus-visible { outline:2px solid var(--stp-primary); outline-offset:2px; }
   .day-pill.selected {
     border-color:var(--stp-primary);
     background:#eaf2fa;
@@ -91,14 +94,16 @@
   .verdict-summary { font-size:15px; color:var(--stp-ink-2); line-height:1.7; max-width:660px; }
 
   /* Stat grid */
-  .data-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:10px; margin-bottom:16px; }
+  .data-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; margin-bottom:16px; }
+  @media (min-width:640px) { .data-grid { grid-template-columns:repeat(3,minmax(0,1fr)); } }
   @media (min-width:900px) { .data-grid { grid-template-columns:repeat(6,1fr); } }
   .data-cell {
     background:var(--stp-surface); border:1px solid var(--stp-line); border-radius:0.5rem;
-    padding:18px 14px; text-align:center;
+    padding:16px 12px; text-align:center; min-width:0; overflow-wrap:break-word;
   }
   .cell-label { font-family:'Space Grotesk', sans-serif; font-size:9px; letter-spacing:0.16em; text-transform:uppercase; color:var(--stp-muted); margin-bottom:8px; display:block; }
-  .cell-value { font-family:'Public Sans', sans-serif; font-size:22px; font-weight:800; color:var(--stp-primary); line-height:1.1; margin-bottom:4px; }
+  .cell-value { font-family:'Public Sans', sans-serif; font-size:18px; font-weight:800; color:var(--stp-primary); line-height:1.15; margin-bottom:4px; }
+  @media (min-width:640px) { .cell-value { font-size:21px; } }
   .cell-value.good { color:var(--stp-good); }
   .cell-value.warn { color:var(--stp-warn); }
   .cell-value.bad  { color:var(--stp-bad); }
@@ -222,8 +227,8 @@
     </div>
     <div class="flex items-center gap-3">
       <a href="hunt-planner.html" class="bg-primary text-on-primary px-3 md:px-5 py-2 rounded font-label text-xs font-bold uppercase tracking-widest hover:bg-primary-container transition-all"><span class="md:hidden">Tides</span><span class="hidden md:inline">Current Conditions</span></a>
-      <button onclick="document.getElementById('mobile-menu').classList.toggle('hidden')" class="md:hidden flex items-center justify-center w-10 h-10">
-        <span class="material-symbols-outlined text-on-surface">menu</span>
+      <button type="button" onclick="var m=document.getElementById('mobile-menu');var h=m.classList.toggle('hidden');this.setAttribute('aria-expanded',String(!h))" aria-expanded="false" aria-controls="mobile-menu" aria-label="Toggle navigation menu" class="md:hidden flex items-center justify-center w-10 h-10">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" class="text-on-surface" aria-hidden="true"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
       </button>
     </div>
   </nav>
@@ -279,14 +284,14 @@
         </div>
         <p class="hidden md:block font-label text-[10px] uppercase tracking-widest text-outline">Tap a day to load its briefing</p>
       </div>
-      <div class="week-strip" id="week-strip">
-        <div class="day-pill"><div class="day-name">—</div><div class="day-date loading-pulse">—</div><div class="day-dot dot-gray"></div><div class="day-low">loading</div></div>
-        <div class="day-pill"><div class="day-name">—</div><div class="day-date loading-pulse">—</div><div class="day-dot dot-gray"></div><div class="day-low">loading</div></div>
-        <div class="day-pill"><div class="day-name">—</div><div class="day-date loading-pulse">—</div><div class="day-dot dot-gray"></div><div class="day-low">loading</div></div>
-        <div class="day-pill"><div class="day-name">—</div><div class="day-date loading-pulse">—</div><div class="day-dot dot-gray"></div><div class="day-low">loading</div></div>
-        <div class="day-pill"><div class="day-name">—</div><div class="day-date loading-pulse">—</div><div class="day-dot dot-gray"></div><div class="day-low">loading</div></div>
-        <div class="day-pill"><div class="day-name">—</div><div class="day-date loading-pulse">—</div><div class="day-dot dot-gray"></div><div class="day-low">loading</div></div>
-        <div class="day-pill"><div class="day-name">—</div><div class="day-date loading-pulse">—</div><div class="day-dot dot-gray"></div><div class="day-low">loading</div></div>
+      <div class="week-strip" id="week-strip" role="group" aria-label="7-day tide and forecast selector">
+        <button type="button" class="day-pill" disabled><span class="day-name block">&mdash;</span><span class="day-date block loading-pulse">&mdash;</span><span class="day-dot block dot-gray"></span><span class="day-low block">loading</span></button>
+        <button type="button" class="day-pill" disabled><span class="day-name block">&mdash;</span><span class="day-date block loading-pulse">&mdash;</span><span class="day-dot block dot-gray"></span><span class="day-low block">loading</span></button>
+        <button type="button" class="day-pill" disabled><span class="day-name block">&mdash;</span><span class="day-date block loading-pulse">&mdash;</span><span class="day-dot block dot-gray"></span><span class="day-low block">loading</span></button>
+        <button type="button" class="day-pill" disabled><span class="day-name block">&mdash;</span><span class="day-date block loading-pulse">&mdash;</span><span class="day-dot block dot-gray"></span><span class="day-low block">loading</span></button>
+        <button type="button" class="day-pill" disabled><span class="day-name block">&mdash;</span><span class="day-date block loading-pulse">&mdash;</span><span class="day-dot block dot-gray"></span><span class="day-low block">loading</span></button>
+        <button type="button" class="day-pill" disabled><span class="day-name block">&mdash;</span><span class="day-date block loading-pulse">&mdash;</span><span class="day-dot block dot-gray"></span><span class="day-low block">loading</span></button>
+        <button type="button" class="day-pill" disabled><span class="day-name block">&mdash;</span><span class="day-date block loading-pulse">&mdash;</span><span class="day-dot block dot-gray"></span><span class="day-low block">loading</span></button>
       </div>
     </div>
 
@@ -321,15 +326,15 @@
       <div class="tide-guide-grid">
         <div>
           <h3>Use Orton Point, Not Beach Tides</h3>
-          <p>Wrightsville Beach and Carolina Beach ocean tide tables run well ahead of the lower Cape Fear River. This planner pulls directly from <strong>NOAA CO-OPS Station 8658501 (Orton Point)</strong>, about 4 miles downriver from Shark Tooth Island. Because the tide wave travels upriver, low tide reaches the island roughly <strong>20 minutes after</strong> the Orton Point time shown above.</p>
+          <p>Wrightsville Beach and Carolina Beach ocean tide tables run well ahead of the lower Cape Fear River. This planner pulls directly from <strong>NOAA CO-OPS Station 8658501 (Orton Point)</strong>, about 4 miles downriver from Shark Tooth Island. Because the tide wave travels upriver, low tide reaches the island roughly <strong>20 minutes after</strong> the Orton Point time shown above, by local estimate.</p>
         </div>
         <div>
           <h3>Arrive 1 Hour Before Low Tide</h3>
           <p>Plan to launch from <a href="how-to-visit.html#getting-there" class="text-primary underline underline-offset-2">River Road Park</a> (open 8 a.m. to sunset) so you land on the island about an hour before low tide. Hunting on a falling tide exposes fresh shell hash and gravel bars as water recedes, giving you 60 to 120 minutes of peak shoreline before the water rises again.</p>
         </div>
         <div>
-          <h3>Watch Tidal Range &amp; Moon Phase</h3>
-          <p>Days around a <strong>New Moon or Full Moon</strong> bring spring tides with ranges of 4+ feet at Orton Point. Higher tidal range pulls the river lower off the spoil banks, uncovering outer bars and the edges of nearby Keg Island where heavier fossils settle.</p>
+          <h3>Check Low-Water Height &amp; Current, Not Range Alone</h3>
+          <p>Days around a <strong>New Moon or Full Moon</strong> bring spring tides with wider tidal ranges (often 4+ feet at Orton Point). Tidal range alone does not establish how low the shoreline drops; check the predicted low-tide height in feet MLLW, and keep in mind that wider ranges can also bring stronger currents and that low tide is not always slack water.</p>
         </div>
         <div>
           <h3>Wind Against Tide = Rough Crossing</h3>
@@ -423,17 +428,32 @@ const NOAA_STATION = '8658501'; // Orton Point, Cape Fear River (~4 mi downstrea
 const LAT = 34.1175;
 const LON = -77.93066;
 
-// ─── DATE HELPERS ─────────────────────────────────────────────
-function today() { return new Date(); }
-function fmtNoaa(d) {
-  const y = d.getFullYear();
-  const m = String(d.getMonth()+1).padStart(2,'0');
-  const day = String(d.getDate()).padStart(2,'0');
-  return `${y}${m}${day}`;
+// ─── DATE HELPERS (NORTH CAROLINA EASTERN TIME) ───────────────
+function todayEasternISO() {
+  return new Intl.DateTimeFormat('en-CA', {
+    timeZone: 'America/New_York',
+    year: 'numeric',
+    month: '2-digit',
+    day: '2-digit'
+  }).format(new Date());
 }
-function fmtISO(d) { return d.toISOString().split('T')[0]; }
-function addDays(d, n) { const r = new Date(d); r.setDate(r.getDate() + n); return r; }
-function dayName(d) { return d.toLocaleDateString('en-US',{weekday:'short'}).toUpperCase(); }
+function parseISODate(iso) { return new Date(iso + 'T12:00:00Z'); }
+function addDaysISO(iso, n) {
+  const d = parseISODate(iso);
+  d.setUTCDate(d.getUTCDate() + n);
+  return d.toISOString().slice(0, 10);
+}
+function fmtNoaaFromISO(iso) { return iso.replace(/-/g, ''); }
+function dayNameFromISO(iso) {
+  return parseISODate(iso).toLocaleDateString('en-US', { weekday: 'short', timeZone: 'UTC' }).toUpperCase();
+}
+function dayNumFromISO(iso) { return parseISODate(iso).getUTCDate(); }
+function fmtLongDate(iso) {
+  return parseISODate(iso).toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric', timeZone: 'UTC' });
+}
+function fmtShortDate(iso) {
+  return parseISODate(iso).toLocaleDateString('en-US', { month: 'short', day: 'numeric', timeZone: 'UTC' });
+}
 function fmtTime(timeStr) {
   const parts = timeStr.split(' ')[1];
   const [h, m] = parts.split(':').map(Number);
@@ -442,7 +462,7 @@ function fmtTime(timeStr) {
   return `${h12}:${String(m).padStart(2,'0')} ${ampm}`;
 }
 function moonPhase(date) {
-  const known = new Date('2000-01-06');
+  const known = new Date('2000-01-06T12:00:00Z');
   const diff = (date - known) / (1000*60*60*24);
   const cycle = 29.53059;
   const phase = ((diff % cycle) + cycle) % cycle;
@@ -461,9 +481,10 @@ function moonPhase(date) {
 async function fetchTides(dateStr) {
   const url = `https://api.tidesandcurrents.noaa.gov/api/prod/datagetter?begin_date=${dateStr}&end_date=${dateStr}&station=${NOAA_STATION}&product=predictions&datum=MLLW&time_zone=lst_ldt&interval=hilo&units=english&application=SharkToothIsland&format=json`;
   const res = await fetch(url);
+  if (!res.ok) throw new Error(`NOAA tide service returned HTTP ${res.status}`);
   const data = await res.json();
-  if (data.error) throw new Error(data.error.message);
-  return data.predictions;
+  if (data.error) throw new Error(data.error.message || 'NOAA tide service error');
+  return Array.isArray(data.predictions) ? data.predictions : [];
 }
 
 // Generate smooth tide curve from hi/lo points using cosine interpolation
@@ -498,58 +519,130 @@ function generateTideCurve(tides, dateStr) {
 }
 
 // ─── OPEN-METEO WEATHER API ───────────────────────────────────
-async function fetchWeather(dateStr) {
-  const url = `https://api.open-meteo.com/v1/forecast?latitude=${LAT}&longitude=${LON}&daily=precipitation_sum,windspeed_10m_max,winddirection_10m_dominant,weathercode&wind_speed_unit=mph&precipitation_unit=inch&timezone=America%2FNew_York&start_date=${dateStr}&end_date=${dateStr}`;
-  const res = await fetch(url);
-  return await res.json();
+function toFiniteNum(v) {
+  if (v === null || v === undefined || v === '') return null;
+  const n = Number(v);
+  return Number.isFinite(n) ? n : null;
 }
 
-// ─── SCORE A DAY ──────────────────────────────────────────────
-function scoreDay(tides, weather, date) {
-  const lows = tides.filter(t => t.type === 'L');
-  const highs = tides.filter(t => t.type === 'H');
-  if (!lows.length) return { verdict:'unknown', score:0 };
-
-  // Prefer lows you can reach while River Road Park is open (8 a.m. to sunset); fall back to the lowest low.
-  const hourOf = t => parseInt(t.t.split(' ')[1].split(':')[0]);
-  const reachable = lows.filter(t => hourOf(t) >= 9 && hourOf(t) <= 17);
-  const bestLow = (reachable.length ? reachable : lows).reduce((a,b) => parseFloat(a.v) < parseFloat(b.v) ? a : b);
-  const lowTime = fmtTime(bestLow.t);
-  const lowHeight = parseFloat(bestLow.v).toFixed(1);
-
-  const maxHigh = highs.length ? Math.max(...highs.map(h => parseFloat(h.v))) : 0;
-  const tidalRange = (maxHigh - parseFloat(bestLow.v)).toFixed(1);
-
-  let score = 0;
-  const rangeF = parseFloat(tidalRange);
-  if (rangeF >= 4.0) score += 40;
-  else if (rangeF >= 3.0) score += 28;
-  else if (rangeF >= 2.0) score += 16;
-  else score += 6;
-
-  const lowHour = parseInt(bestLow.t.split(' ')[1].split(':')[0]);
-  // River Road Park is open 8 a.m. to sunset, and you arrive about an hour before low.
-  if (lowHour >= 9 && lowHour <= 15) score += 25;
-  else if (lowHour === 16 || lowHour === 17) score += 15;
-  else if (lowHour === 8) score += 10;
-  else score += 0;
-
-  let rain = 0, wind = 0, wcode = 0;
-  if (weather && weather.daily) {
-    rain  = weather.daily.precipitation_sum?.[0] || 0;
-    wind  = weather.daily.windspeed_10m_max?.[0] || 0;
-    wcode = weather.daily.weathercode?.[0] || 0;
+function extractDayWeather(data, iso) {
+  if (!data || data.error || !data.daily) return null;
+  const d = data.daily;
+  let idx = 0;
+  if (Array.isArray(d.time)) {
+    const found = d.time.indexOf(iso);
+    if (found === -1) return null;
+    idx = found;
   }
-  if (rain < 0.1) score += 20;
-  else if (rain < 0.5) score += 10;
-  if (wind < 10) score += 15;
-  else if (wind < 18) score += 8;
+  const rain  = toFiniteNum(d.precipitation_sum?.[idx]);
+  const wind  = toFiniteNum(d.windspeed_10m_max?.[idx]);
+  const wdir  = toFiniteNum(d.winddirection_10m_dominant?.[idx]);
+  const wcode = toFiniteNum(d.weathercode?.[idx]);
+  if (rain === null && wind === null && wcode === null) return null;
+  return { rain, wind, wdir, wcode };
+}
 
+async function fetchWeather(dateStr) {
+  const url = `https://api.open-meteo.com/v1/forecast?latitude=${LAT}&longitude=${LON}&daily=precipitation_sum,windspeed_10m_max,winddirection_10m_dominant,weathercode&wind_speed_unit=mph&precipitation_unit=inch&timezone=America%2FNew_York&start_date=${dateStr}&end_date=${dateStr}`;
+  try {
+    const res = await fetch(url);
+    if (!res.ok) return null;
+    const data = await res.json();
+    if (!data || data.error || !data.daily) return null;
+    return extractDayWeather(data, dateStr);
+  } catch (e) {
+    return null;
+  }
+}
+
+// ─── SHARED LOW-TIDE SELECTION & DAY EVALUATION ───────────────
+const HAZARD_WEATHER_CODES = new Set([48, 65, 75, 82, 86, 95, 96, 99]);
+
+function selectLowTide(tides) {
+  const lows = tides.filter(t => t.type === 'L');
+  if (!lows.length) return { bestLow: null, lowestLow: null, usedParkWindow: false, lows };
+  const hourOf = t => parseInt(t.t.split(' ')[1].split(':')[0], 10);
+  const lowestLow = lows.reduce((a, b) => parseFloat(a.v) < parseFloat(b.v) ? a : b);
+  const reachable = lows.filter(t => hourOf(t) >= 9 && hourOf(t) <= 17);
+  const bestLow = (reachable.length ? reachable : lows).reduce((a, b) => parseFloat(a.v) < parseFloat(b.v) ? a : b);
+  return {
+    bestLow,
+    lowestLow,
+    usedParkWindow: reachable.length > 0 && bestLow.t !== lowestLow.t,
+    lows
+  };
+}
+
+function scoreDay(tides, dayWeather) {
+  const highs = tides.filter(t => t.type === 'H');
+  const { bestLow, lowestLow, usedParkWindow, lows } = selectLowTide(tides);
+  if (!bestLow) return { verdict: 'notides', score: 0, lows: [], highs };
+
+  const lowTime = fmtTime(bestLow.t);
+  const lowHeightNum = parseFloat(bestLow.v);
+  const lowHeight = lowHeightNum.toFixed(1);
+  const lowHour = parseInt(bestLow.t.split(' ')[1].split(':')[0], 10);
+
+  const maxHigh = highs.length ? Math.max(...highs.map(h => parseFloat(h.v))) : lowHeightNum;
+  const rangeF = Math.max(0, maxHigh - lowHeightNum);
+  const tidalRange = rangeF.toFixed(1);
+
+  // Separate tide-window score (0-65)
+  let tideScore = 0;
+  if (rangeF >= 4.0) tideScore += 40;
+  else if (rangeF >= 3.0) tideScore += 28;
+  else if (rangeF >= 2.0) tideScore += 16;
+  else tideScore += 6;
+
+  // River Road Park is open 8 a.m. to sunset; arriving ~1 hour before low fits 9 a.m.-5 p.m. lows best.
+  if (lowHour >= 9 && lowHour <= 15) tideScore += 25;
+  else if (lowHour === 16 || lowHour === 17) tideScore += 15;
+  else if (lowHour === 8) tideScore += 10;
+
+  const rain  = dayWeather ? dayWeather.rain  : null;
+  const wind  = dayWeather ? dayWeather.wind  : null;
+  const wdir  = dayWeather ? dayWeather.wdir  : null;
+  const wcode = dayWeather ? dayWeather.wcode : null;
+  const weatherComplete = rain !== null && wind !== null && wcode !== null;
+
+  const isStormCode  = wcode !== null && HAZARD_WEATHER_CODES.has(wcode);
+  const isHighWind   = wind !== null && wind >= 20;
+  const isHeavyRain  = rain !== null && rain >= 0.5;
+  const isHazard     = isStormCode || isHighWind || isHeavyRain;
+  const isCaution    = !isHazard && ((wind !== null && wind >= 15) || (rain !== null && rain >= 0.1));
+
+  let weatherScore = 0;
+  if (weatherComplete) {
+    if (rain < 0.1) weatherScore += 20;
+    else if (rain < 0.5) weatherScore += 10;
+    if (wind < 10) weatherScore += 15;
+    else if (wind < 18) weatherScore += 8;
+  }
+
+  const score = tideScore + weatherScore;
   let verdict = 'pass';
-  if (score >= 78) verdict = 'go';
-  else if (score >= 45) verdict = 'maybe';
 
-  return { verdict, score, bestLow, lowTime, lowHeight, tidalRange, rangeF, lowHour, rain, wind, wcode, lows, highs };
+  if (isHazard) {
+    verdict = 'hazard';
+  } else if (!weatherComplete) {
+    verdict = 'unavailable';
+  } else if (isCaution) {
+    verdict = tideScore >= 35 ? 'maybe' : 'pass';
+  } else if (score >= 78 && lowHour >= 9 && lowHour <= 17) {
+    verdict = 'go';
+  } else if (score >= 45) {
+    verdict = 'maybe';
+  } else {
+    verdict = 'pass';
+  }
+
+  return {
+    verdict, score, tideScore, weatherComplete,
+    isHazard, isStormCode, isHighWind, isHeavyRain, isCaution,
+    bestLow, lowestLow, usedParkWindow,
+    lowTime, lowHeight, lowHeightNum, tidalRange, rangeF, lowHour,
+    rain, wind, wdir, wcode, lows, highs
+  };
 }
 
 function wmoDesc(code) {
@@ -571,42 +664,106 @@ function windDir(deg) {
   return dirs[Math.round(deg/45) % 8];
 }
 
+function fmtArriveBy(bestLow) {
+  const [hh, mm] = bestLow.t.split(' ')[1].split(':').map(Number);
+  const arrive = new Date(2000, 0, 1, hh, mm - 60);
+  const ah = arrive.getHours() % 12 || 12;
+  const am = String(arrive.getMinutes()).padStart(2, '0');
+  const ap = arrive.getHours() >= 12 ? 'pm' : 'am';
+  return ah + ':' + am + ' ' + ap;
+}
+
 // ─── RENDER BRIEFING ──────────────────────────────────────────
-function renderBriefing(dateStr, tides, curve, weather) {
-  const dateObj = new Date(dateStr + 'T12:00:00');
-  const s = scoreDay(tides, weather, dateObj);
+function renderBriefing(dateStr, tides, curve, dayWeather) {
+  const dateObj = parseISODate(dateStr);
+  const s = scoreDay(tides, dayWeather);
   const moon = moonPhase(dateObj);
 
-  const wDay = weather?.daily;
-  const rain  = wDay?.precipitation_sum?.[0] ?? null;
-  const wind  = wDay?.windspeed_10m_max?.[0] ?? null;
-  const wdir  = wDay?.winddirection_10m_dominant?.[0] ?? null;
-  const wcode = wDay?.weathercode?.[0] ?? null;
-
-  const vConf = {
-    go:    { icon:'\u25B2', label:'GO: Excellent conditions', cls:'go' },
-    maybe: { icon:'\u25C8', label:'MARGINAL: Worth considering', cls:'maybe' },
-    pass:  { icon:'\u25BC', label:'PASS: Wait for better conditions', cls:'pass' },
-    unknown:{ icon:'\u25CB', label:'CHECKING CONDITIONS...', cls:'loading' }
-  }[s.verdict];
-
-  let summaryText = '';
-  const preDawn = s.lowHour < 5;
-  const afterDark = s.lowHour >= 19;
-  const darkWarning = preDawn ? ' Note: this low occurs before sunrise, so you\'d be hunting in the dark.' : afterDark ? ' Note: this low occurs after sunset, limited visibility.' : '';
-
-  if (s.verdict === 'go') {
-    summaryText = `Low tide at ${s.lowTime} with a ${s.tidalRange} ft tidal range. That's solid exposure. ${s.rangeF >= 4 ? 'Strong range this day, more island surface than average.' : 'Good range for productive hunting.'} ${rain < 0.1 ? 'Dry conditions.' : `Light rain possible (${rain.toFixed(2)}")`} ${wind < 10 ? 'Calm winds.' : `Wind ${Math.round(wind)} mph.`} ${moon.amp}.${darkWarning}`;
-  } else if (s.verdict === 'maybe') {
-    summaryText = `Low tide at ${s.lowTime}, ${s.tidalRange} ft range. ${preDawn ? 'Low tide falls before sunrise, which limits the practical hunting window. ' : ''}${s.rangeF < 2.5 ? 'Modest tidal range limits how much island is exposed. ' : ''}${rain > 0.5 ? `Rain expected (${rain.toFixed(2)}"), worth watching. ` : ''}${wind > 15 ? `Wind up to ${Math.round(wind)} mph could make the river crossing uncomfortable. ` : ''}If conditions align otherwise, it could still be worth the trip. Check the week strip for stronger options.`;
-  } else {
-    summaryText = `${preDawn ? 'Low tide is pre-dawn, not a practical hunting window. ' : ''}${rain > 0.5 ? `Rain in the forecast (${rain.toFixed(2)}"). ` : ''}${wind > 18 ? `Wind up to ${Math.round(wind)} mph, rough conditions on the river. ` : ''}${s.rangeF < 1.5 ? 'Weak tidal range, minimal island exposure. ' : ''}Better conditions likely in the coming days.`;
+  if (s.verdict === 'notides') {
+    document.getElementById('briefing-area').innerHTML = `
+      <div class="verdict maybe">
+        <div class="verdict-icon" aria-hidden="true">!</div>
+        <div>
+          <div class="verdict-label">Tide predictions unavailable</div>
+          <div class="verdict-title">${fmtLongDate(dateStr)}</div>
+          <div class="verdict-summary">No NOAA low-tide predictions were returned for this date at Orton Point (Station 8658501). Check NOAA CO-OPS directly before planning a trip.</div>
+        </div>
+      </div>`;
+    return;
   }
 
-  const rangeQuality = s.rangeF >= 4 ? ['good','Excellent, strong exposure'] : s.rangeF >= 3 ? ['good','Good, solid hunting window'] : s.rangeF >= 2 ? ['warn','Moderate, limited exposure'] : ['bad','Weak, minimal island surface'];
-  const lowQuality   = s.lowHour >= 9 && s.lowHour <= 15 ? ['good','Daytime low, park open'] : (s.lowHour === 16 || s.lowHour === 17) ? ['warn','Late low, watch the sunset closing'] : s.lowHour === 8 ? ['warn','Early low, park opens at 8 a.m.'] : ['bad','Park closed (open 8 a.m. to sunset)'];
-  const rainQuality  = rain === null ? ['','\u2014'] : rain < 0.1 ? ['good','Dry'] : rain < 0.4 ? ['warn',`${rain.toFixed(2)}" expected`] : ['bad',`${rain.toFixed(2)}", significant rain`];
-  const windQuality  = wind === null ? ['','\u2014'] : wind < 10 ? ['good',`${Math.round(wind)} mph, calm`] : wind < 18 ? ['warn',`${Math.round(wind)} mph, moderate`] : ['bad',`${Math.round(wind)} mph, rough`];
+  const rain  = s.rain;
+  const wind  = s.wind;
+  const wdir  = s.wdir;
+  const wcode = s.wcode;
+
+  const vConf = {
+    go:          { icon:'\u25B2', label:'FAVORABLE TIDE WINDOW', cls:'go' },
+    maybe:       { icon:'\u25C8', label:'MIXED CONDITIONS: Check forecast closely', cls:'maybe' },
+    hazard:      { icon:'\u26A0', label:'WEATHER HAZARD: Unfavorable for paddling', cls:'pass' },
+    unavailable: { icon:'!',      label:'TIDE WINDOW ONLY: Weather forecast unavailable', cls:'maybe' },
+    pass:        { icon:'\u25BC', label:'LIMITED TIDE WINDOW: Consider another day', cls:'pass' }
+  }[s.verdict];
+
+  const preDawn = s.lowHour < 6;
+  const afterDark = s.lowHour >= 19;
+  const darkWarning = preDawn
+    ? ' Note: this low occurs before sunrise, when River Road Park is closed.'
+    : afterDark
+    ? ' Note: this low occurs after sunset, when River Road Park is closed.'
+    : '';
+  const parkWindowNote = s.usedParkWindow
+    ? ` Showing the daytime low (${s.lowTime}) during River Road Park hours; an earlier/later low also occurs at ${fmtTime(s.lowestLow.t)} (${parseFloat(s.lowestLow.v).toFixed(1)} ft MLLW).`
+    : '';
+
+  let summaryText = '';
+  if (s.verdict === 'hazard') {
+    const hazards = [];
+    if (s.isStormCode) hazards.push(`${wmoDesc(wcode)} in the forecast`);
+    if (s.isHighWind)  hazards.push(`wind up to ${Math.round(wind)} mph`);
+    if (s.isHeavyRain) hazards.push(`heavy rain (${rain.toFixed(2)}")`);
+    summaryText = `Hazardous weather forecast overrides the tide window: ${hazards.join('; ')}. Do not cross the Cape Fear River shipping channel in hazardous wind, rain, or storm conditions. Predicted low tide is ${s.lowTime} (${s.lowHeight} ft MLLW, ${s.tidalRange} ft range). Check NWS Wilmington and pick a calmer day.${parkWindowNote}`;
+  } else if (s.verdict === 'unavailable') {
+    summaryText = `Weather forecast data could not be loaded for this date, so paddling conditions are unknown. Predicted low tide is ${s.lowTime} (${s.lowHeight} ft MLLW, ${s.tidalRange} ft range). Check the National Weather Service Wilmington forecast and inspect the river at the launch before deciding whether to paddle.${darkWarning}${parkWindowNote}`;
+  } else if (s.verdict === 'go') {
+    summaryText = `Daytime low tide at ${s.lowTime} (${s.lowHeight} ft MLLW, ${s.tidalRange} ft range). Forecast calls for ${wmoDesc(wcode).toLowerCase()}, ${rain < 0.1 ? 'little or no rain' : `${rain.toFixed(2)}" rain`}, and wind up to ${Math.round(wind)} mph. ${moon.amp}. This is a tide-and-forecast outlook, not a launch clearance; inspect live wind, current, and ship traffic at the ramp before paddling.${parkWindowNote}`;
+  } else if (s.verdict === 'maybe') {
+    const notes = [];
+    if (preDawn || afterDark) notes.push('Low tide falls outside park hours.');
+    if (s.rangeF < 2.5) notes.push('Modest tidal range.');
+    if (rain !== null && rain >= 0.1) notes.push(`Rain forecast (${rain.toFixed(2)}").`);
+    if (wind !== null && wind >= 15) notes.push(`Wind up to ${Math.round(wind)} mph can build steep chop against the river current.`);
+    summaryText = `Low tide at ${s.lowTime} (${s.lowHeight} ft MLLW, ${s.tidalRange} ft range). ${notes.join(' ')} Check live marine weather and river conditions at the launch before deciding whether to paddle.${parkWindowNote}`;
+  } else {
+    const notes = [];
+    if (preDawn || afterDark) notes.push('Low tide falls outside River Road Park hours (8 a.m. to sunset).');
+    if (rain !== null && rain >= 0.1) notes.push(`Rain in the forecast (${rain.toFixed(2)}").`);
+    if (wind !== null && wind >= 15) notes.push(`Wind up to ${Math.round(wind)} mph.`);
+    if (s.rangeF < 2.0) notes.push('Small tidal range.');
+    summaryText = `Low tide at ${s.lowTime} (${s.lowHeight} ft MLLW, ${s.tidalRange} ft range). ${notes.join(' ')} Check the 7-day strip for stronger daytime windows.${parkWindowNote}`;
+  }
+
+  const rangeQuality = s.rangeF >= 4 ? ['good','Large range (watch stronger currents)'] : s.rangeF >= 3 ? ['good','Moderate-to-large range'] : s.rangeF >= 2 ? ['warn','Moderate range'] : ['bad','Small range'];
+  const lowQuality   = s.lowHour >= 9 && s.lowHour <= 15 ? ['good','Daytime low, park open'] : (s.lowHour === 16 || s.lowHour === 17) ? ['warn','Late low, watch sunset closing'] : s.lowHour === 8 ? ['warn','Early low, park opens at 8 a.m.'] : ['bad','Outside park hours (8 a.m. to sunset)'];
+  const weatherVal   = wcode !== null ? wmoDesc(wcode) : 'Unavailable';
+  const rainQuality  = !s.weatherComplete
+    ? ['warn', 'Forecast unavailable']
+    : s.isStormCode
+    ? ['bad', `${wmoDesc(wcode)}${rain > 0 ? ` (${rain.toFixed(2)}")` : ''}`]
+    : rain < 0.1
+    ? ['good', 'Little or no rain forecast']
+    : rain < 0.5
+    ? ['warn', `${rain.toFixed(2)}" forecast`]
+    : ['bad', `${rain.toFixed(2)}", heavy rain`];
+  const windQuality  = wind === null
+    ? ['warn', 'Unavailable']
+    : wind < 10
+    ? ['good', `${Math.round(wind)} mph max`]
+    : wind < 15
+    ? ['warn', `${Math.round(wind)} mph max (moderate)`]
+    : wind < 20
+    ? ['warn', `${Math.round(wind)} mph max (choppy)`]
+    : ['bad', `${Math.round(wind)} mph max (hazardous)`];
 
   // Build tide curve SVG
   let curveSVG = '';
@@ -639,7 +796,7 @@ function renderBriefing(dateStr, tides, curve, weather) {
     }).join('');
 
     curveSVG = `
-      <svg viewBox="0 0 ${W} ${H+20}" preserveAspectRatio="none" style="width:100%;height:150px;overflow:visible;">
+      <svg viewBox="0 0 ${W} ${H+20}" preserveAspectRatio="none" role="img" aria-label="Predicted tide curve for ${fmtShortDate(dateStr)}" style="width:100%;height:150px;overflow:visible;">
         <defs>
           <linearGradient id="waveGrad" x1="0" y1="0" x2="0" y2="1">
             <stop offset="0%" stop-color="#085f9e" stop-opacity="0.25"/>
@@ -658,16 +815,24 @@ function renderBriefing(dateStr, tides, curve, weather) {
       <td class="hl">${t.type==='H'?'High':'Low'}</td>
       <td>${fmtTime(t.t)}</td>
       <td>${parseFloat(t.v).toFixed(1)} ft</td>
-      <td>${t.type==='L'?`${(parseFloat(t.v)<0.5?'Very low':'Low')}, prime window`:'\u2014'}</td>
+      <td>${t.type==='L'?(t.t === s.bestLow.t ? 'Selected hunting window' : 'Low tide'):'\u2014'}</td>
     </tr>`).join('');
+
+  const weatherBriefingText = !s.weatherComplete
+    ? 'Weather forecast data is unavailable for this date. Check the National Weather Service Wilmington marine forecast and inspect the river at River Road Park before launching.'
+    : s.isHazard
+    ? `${wmoDesc(wcode)}${rain > 0 ? ' \u00B7 ' + rain.toFixed(2) + '" precipitation forecast' : ''}. Wind up to ${Math.round(wind)} mph${wdir !== null ? ' from the ' + windDir(wdir) : ''}. Hazardous conditions for crossing the Cape Fear River in a kayak or small craft; wait for calmer weather.`
+    : `${wmoDesc(wcode)}${rain > 0 ? ' \u00B7 ' + rain.toFixed(2) + '" precipitation forecast' : ' \u00B7 Little or no rain forecast'}. Wind up to ${Math.round(wind)} mph${wdir !== null ? ' from the ' + windDir(wdir) : ''}. ${wind >= 15 ? 'Wind of 15 mph or higher can build steep chop against the river current; check conditions at the launch before committing.' : 'Forecast wind and rain look light, but always check live river conditions and ship traffic at the ramp before launching.'}`;
+
+  const arriveStr = fmtArriveBy(s.bestLow);
 
   document.getElementById('briefing-area').innerHTML = `
     <!-- VERDICT -->
     <div class="verdict ${vConf.cls}">
-      <div class="verdict-icon">${vConf.icon}</div>
+      <div class="verdict-icon" aria-hidden="true">${vConf.icon}</div>
       <div>
         <div class="verdict-label">${vConf.label}</div>
-        <div class="verdict-title">${dateObj.toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric'})}</div>
+        <div class="verdict-title">${fmtLongDate(dateStr)}</div>
         <div class="verdict-summary">${summaryText}</div>
       </div>
     </div>
@@ -675,10 +840,10 @@ function renderBriefing(dateStr, tides, curve, weather) {
     <!-- DATA CELLS -->
     <div class="data-grid">
       <div class="data-cell">
-        <span class="cell-label">Best low tide</span>
-        <div class="cell-value good">${s.lowTime}</div>
-        <div class="cell-note">${s.lowHeight} ft \u00B7 ${lowQuality[1]}</div>
-        <div class="cell-note">Orton Point time. About 20 min later at the island.</div>
+        <span class="cell-label">Selected low tide</span>
+        <div class="cell-value ${lowQuality[0]}">${s.lowTime}</div>
+        <div class="cell-note">${s.lowHeight} ft MLLW \u00B7 ${lowQuality[1]}</div>
+        <div class="cell-note">Orton Point time (~20 min later at island, local estimate).</div>
       </div>
       <div class="data-cell">
         <span class="cell-label">Tidal range</span>
@@ -687,13 +852,13 @@ function renderBriefing(dateStr, tides, curve, weather) {
       </div>
       <div class="data-cell">
         <span class="cell-label">Weather</span>
-        <div class="cell-value ${rainQuality[0]}">${wcode !== null ? wmoDesc(wcode) : '\u2014'}</div>
+        <div class="cell-value ${rainQuality[0]}">${weatherVal}</div>
         <div class="cell-note">${rainQuality[1]}</div>
       </div>
       <div class="data-cell">
         <span class="cell-label">Wind</span>
         <div class="cell-value ${windQuality[0]}">${windQuality[1]}</div>
-        <div class="cell-note">${wdir !== null ? 'From the ' + windDir(wdir) : '\u2014'}</div>
+        <div class="cell-note">${wdir !== null ? 'From the ' + windDir(wdir) : 'Direction unavailable'}</div>
       </div>
       <div class="data-cell">
         <span class="cell-label">Moon phase</span>
@@ -701,75 +866,66 @@ function renderBriefing(dateStr, tides, curve, weather) {
         <div class="cell-note">${moon.amp}</div>
       </div>
       <div class="data-cell">
-        <span class="cell-label">Arrive by</span>
-        <div class="cell-value good">${(() => {
-          const [hh,mm] = s.bestLow.t.split(' ')[1].split(':').map(Number);
-          const arrive = new Date(2000,0,1,hh,mm-60);
-          const ah = arrive.getHours() % 12 || 12;
-          const am = String(arrive.getMinutes()).padStart(2,'0');
-          const ap = arrive.getHours() >= 12 ? 'pm' : 'am';
-          return ah + ':' + am + ' ' + ap;
-        })()}</div>
-        <div class="cell-note">1 hour before low for best access</div>
+        <span class="cell-label">Target arrival</span>
+        <div class="cell-value ${lowQuality[0]}">${arriveStr}</div>
+        <div class="cell-note">About 1 hour before selected low</div>
       </div>
     </div>
 
     <!-- TIDE CURVE -->
     <div class="tide-section">
-      <h3>Tide curve \u00B7 ${dateObj.toLocaleDateString('en-US',{month:'short',day:'numeric'})}</h3>
+      <h3>Tide curve \u00B7 ${fmtShortDate(dateStr)}</h3>
       ${curveSVG || '<div style="color:#62686f;font-size:12px;padding:20px 0;text-align:center;">Curve data unavailable</div>'}
       <table class="tide-table">
-        <thead><tr><th>Type</th><th>Time</th><th>Height</th><th>Notes</th></tr></thead>
+        <thead><tr><th scope="col">Type</th><th scope="col">Time</th><th scope="col">Height</th><th scope="col">Notes</th></tr></thead>
         <tbody>${tideRows}</tbody>
       </table>
-      <p class="cell-note" style="margin-top:10px;">Times are for NOAA's Orton Point station, about 4 miles downriver. The tide reaches the island later, so low tide there comes roughly 20 minutes after these times (our estimate).</p>
+      <p class="cell-note" style="margin-top:10px;">Times are for NOAA's Orton Point station, about 4 miles downriver. Low tide reaches the island roughly 20 minutes after these times, by local estimate. Low tide does not always match slack current.</p>
     </div>
 
     <!-- FIELD BRIEFING -->
     <div class="briefing">
       <h3>Field briefing</h3>
       <div class="briefing-item">
-        <span class="b-icon">\u25CE</span>
-        <div class="b-text"><strong>Primary window:</strong> Arrive at ${(() => {
-          const [hh,mm] = s.bestLow.t.split(' ')[1].split(':').map(Number);
-          const arrive = new Date(2000,0,1,hh,mm-60);
-          const ah = arrive.getHours() % 12 || 12;
-          const am = String(arrive.getMinutes()).padStart(2,'0');
-          const ap = arrive.getHours() >= 12 ? 'pm' : 'am';
-          return ah + ':' + am + ' ' + ap;
-        })()} and plan to hunt through ${s.lowTime}. ${s.rangeF >= 3.5 ? 'Strong range today: you may have nearly 2 hours of productive surface.' : s.rangeF >= 2.5 ? 'Moderate range, expect about 60\u201390 minutes of prime access.' : 'Modest range, work quickly, the window is shorter than ideal.'}</div>
+        <span class="b-icon" aria-hidden="true">\u25CE</span>
+        <div class="b-text"><strong>Tide window:</strong> Selected low tide is ${s.lowTime} (${s.lowHeight} ft MLLW at Orton Point). Target arriving near ${arriveStr} to walk the falling shoreline through low water.${parkWindowNote}</div>
       </div>
       <div class="briefing-item">
-        <span class="b-icon">\u25C8</span>
-        <div class="b-text"><strong>Tidal range context:</strong> ${s.tidalRange} ft range. ${s.rangeF >= 4 ? 'Anything above 4 ft is exceptional for this station. More island surface exposed than average, so check the far sandbars and the edges of Keg Island too.' : s.rangeF >= 3 ? 'Solid range for the Cape Fear. The main island cluster should be well exposed.' : s.rangeF >= 2 ? 'Decent but not exceptional. Focus on the primary spoil deposit rather than the outer bars.' : 'Weak range. The outer areas may stay submerged. Concentrate effort on the main deposit.'}</div>
+        <span class="b-icon" aria-hidden="true">\u25C8</span>
+        <div class="b-text"><strong>Low-water &amp; range context:</strong> Predicted low is ${s.lowHeight} ft MLLW with a ${s.tidalRange} ft daily tidal range. Tidal range alone does not set how low the water drops; lower predicted MLLW values expose more shoreline, and wider ranges can bring stronger tidal currents in the Cape Fear River.</div>
       </div>
       <div class="briefing-item">
-        <span class="b-icon">\u25C7</span>
-        <div class="b-text"><strong>Weather:</strong> ${wcode !== null ? wmoDesc(wcode) : 'Forecast unavailable'}${rain > 0 ? ' \u00B7 ' + rain.toFixed(2) + '" precipitation expected' : ' \u00B7 Dry conditions'}. Wind ${wind !== null ? Math.round(wind) + ' mph from the ' + (wdir !== null ? windDir(wdir) : '\u2014') : 'data unavailable'}. ${wind > 15 ? 'Wind above 15 mph can make river crossings uncomfortable in a small boat, check conditions at the launch before committing.' : 'Good boating conditions.'}</div>
+        <span class="b-icon" aria-hidden="true">\u25C7</span>
+        <div class="b-text"><strong>Weather &amp; paddling check:</strong> ${weatherBriefingText}</div>
       </div>
       <div class="briefing-item">
-        <span class="b-icon">\u25CB</span>
-        <div class="b-text"><strong>Moon:</strong> ${moon.icon} ${moon.name}. ${moon.amp}. ${moon.name.includes('New') || moon.name.includes('Full') ? 'Spring tides around new and full moon produce the largest tidal ranges, and this week is a good window overall.' : 'Standard tidal range expected this week.'}</div>
+        <span class="b-icon" aria-hidden="true">\u25CB</span>
+        <div class="b-text"><strong>Moon:</strong> ${moon.icon} ${moon.name}. ${moon.amp}. ${moon.name.includes('New') || moon.name.includes('Full') ? 'Spring tides around new and full moon bring wider tidal ranges and can strengthen river currents.' : 'Standard tidal range expected around this lunar phase.'}</div>
       </div>
       <div class="briefing-item">
-        <span class="b-icon">\u2022</span>
-        <div class="b-text"><strong>Launch reminder:</strong> River Road Park is the standard access point for Shark Tooth Island. Water shoes recommended: jagged rock and shell line the southern beaches. Bring a mesh sifter, water, sunscreen, and a dry bag for your phone and finds. Check the launch for current conditions before casting off.</div>
+        <span class="b-icon" aria-hidden="true">\u2022</span>
+        <div class="b-text"><strong>Launch reminder:</strong> River Road Park (6500 River Rd, open 8 a.m. to sunset) is the main public launch. Wear closed-toe water shoes, a PFD, and bring water, sunscreen, and a dry bag. Inspect wind, current, and ship traffic from the ramp before launching.</div>
       </div>
     </div>
   `;
 }
 
-// ─── LOAD A DATE ──────────────────────────────────────────────
+// ─── LOAD A DATE (WITH STALE-RESPONSE GUARD) ──────────────────
+let activeRequestId = 0;
+
 async function loadDate(dateStr) {
   if (!dateStr) return;
+  const reqId = ++activeRequestId;
 
   document.querySelectorAll('.day-pill').forEach(p => {
-    p.classList.toggle('selected', p.dataset.date === dateStr);
+    const isSel = p.dataset.date === dateStr;
+    p.classList.toggle('selected', isSel);
+    p.setAttribute('aria-pressed', String(isSel));
   });
 
   document.getElementById('briefing-area').innerHTML = `
     <div class="verdict loading">
-      <div class="verdict-icon loading-pulse">\u25CC</div>
+      <div class="verdict-icon loading-pulse" aria-hidden="true">\u25CC</div>
       <div>
         <div class="verdict-label">Fetching conditions...</div>
         <div class="verdict-title loading-pulse">Pulling tides from NOAA \u00B7 Orton Point Station</div>
@@ -778,21 +934,23 @@ async function loadDate(dateStr) {
     </div>`;
 
   try {
-    const noaaDate = dateStr.replace(/-/g,'');
-    const [tides, weather] = await Promise.all([
+    const noaaDate = fmtNoaaFromISO(dateStr);
+    const [tides, dayWeather] = await Promise.all([
       fetchTides(noaaDate),
       fetchWeather(dateStr)
     ]);
+    if (reqId !== activeRequestId) return;
     const curve = generateTideCurve(tides, dateStr);
-    renderBriefing(dateStr, tides, curve, weather);
+    renderBriefing(dateStr, tides, curve, dayWeather);
   } catch(e) {
+    if (reqId !== activeRequestId) return;
     document.getElementById('briefing-area').innerHTML = `
       <div class="verdict maybe">
-        <div class="verdict-icon">!</div>
+        <div class="verdict-icon" aria-hidden="true">!</div>
         <div>
           <div class="verdict-label">Data fetch error</div>
-          <div class="verdict-title">Could not load conditions</div>
-          <div class="verdict-summary">${e.message}. NOAA predictions are available up to 10 years out. Weather forecasts are limited to ~16 days. Try a date within that range.</div>
+          <div class="verdict-title">Could not load tide predictions</div>
+          <div class="verdict-summary">${e.message}. NOAA predictions are available up to 10 years out. Weather forecasts are limited to ~16 days. Check NOAA and NWS Wilmington directly before launching.</div>
         </div>
       </div>`;
   }
@@ -801,58 +959,73 @@ async function loadDate(dateStr) {
 // ─── LOAD 7-DAY STRIP ─────────────────────────────────────────
 async function loadWeekStrip() {
   const strip = document.getElementById('week-strip');
-  const t = today();
+  const startISO = todayEasternISO();
+  const endISO   = addDaysISO(startISO, 6);
 
-  const startDate = fmtNoaa(t);
-  const endDate   = fmtNoaa(addDays(t, 6));
+  const startDate = fmtNoaaFromISO(startISO);
+  const endDate   = fmtNoaaFromISO(endISO);
   const url = `https://api.tidesandcurrents.noaa.gov/api/prod/datagetter?begin_date=${startDate}&end_date=${endDate}&station=${NOAA_STATION}&product=predictions&datum=MLLW&time_zone=lst_ldt&interval=hilo&units=english&application=SharkToothIsland&format=json`;
 
   let allTides = [];
   try {
     const res = await fetch(url);
-    const data = await res.json();
-    allTides = data.predictions || [];
+    if (res.ok) {
+      const data = await res.json();
+      if (!data.error && Array.isArray(data.predictions)) {
+        allTides = data.predictions;
+      }
+    }
   } catch(e) {}
 
-  const weatherUrl = `https://api.open-meteo.com/v1/forecast?latitude=${LAT}&longitude=${LON}&daily=precipitation_sum,windspeed_10m_max,weathercode&wind_speed_unit=mph&precipitation_unit=inch&timezone=America%2FNew_York&start_date=${fmtISO(t)}&end_date=${fmtISO(addDays(t,6))}`;
+  const weatherUrl = `https://api.open-meteo.com/v1/forecast?latitude=${LAT}&longitude=${LON}&daily=precipitation_sum,windspeed_10m_max,winddirection_10m_dominant,weathercode&wind_speed_unit=mph&precipitation_unit=inch&timezone=America%2FNew_York&start_date=${startISO}&end_date=${endISO}`;
   let weekWeather = null;
   try {
     const res = await fetch(weatherUrl);
-    weekWeather = await res.json();
+    if (res.ok) {
+      const data = await res.json();
+      if (data && !data.error && data.daily) weekWeather = data;
+    }
   } catch(e) {}
 
   strip.innerHTML = '';
 
   for (let i = 0; i < 7; i++) {
-    const d = addDays(t, i);
-    const iso = fmtISO(d);
-
+    const iso = addDaysISO(startISO, i);
     const dayTides = allTides.filter(p => p.t.startsWith(iso));
-    const dayWeather = weekWeather ? {
-      daily: {
-        precipitation_sum: [weekWeather.daily?.precipitation_sum?.[i]],
-        windspeed_10m_max: [weekWeather.daily?.windspeed_10m_max?.[i]],
-        weathercode:       [weekWeather.daily?.weathercode?.[i]]
-      }
-    } : null;
+    const dayWeather = extractDayWeather(weekWeather, iso);
 
-    const score = dayTides.length ? scoreDay(dayTides, dayWeather, d) : null;
-    const verdict = score?.verdict || 'unknown';
-    const dotClass = {go:'dot-green',maybe:'dot-yellow',pass:'dot-red',unknown:'dot-gray'}[verdict];
-    const pillClass = {go:'green',maybe:'yellow',pass:'red',unknown:''}[verdict];
+    const score = dayTides.length ? scoreDay(dayTides, dayWeather) : null;
+    const verdict = score?.verdict || 'notides';
+    const dotClass = {
+      go: 'dot-green',
+      maybe: 'dot-yellow',
+      unavailable: 'dot-yellow',
+      hazard: 'dot-red',
+      pass: 'dot-red',
+      notides: 'dot-gray'
+    }[verdict];
+    const pillClass = {
+      go: 'green',
+      maybe: 'yellow',
+      unavailable: 'yellow',
+      hazard: 'red',
+      pass: 'red',
+      notides: ''
+    }[verdict];
 
-    const lows = dayTides.filter(t=>t.type==='L');
-    const bestLow = lows.length ? lows.reduce((a,b)=>parseFloat(a.v)<parseFloat(b.v)?a:b) : null;
-    const lowStr = bestLow ? fmtTime(bestLow.t) : '\u2014';
+    const lowStr = score?.bestLow ? score.lowTime : '\u2014';
 
-    const pill = document.createElement('div');
+    const pill = document.createElement('button');
+    pill.type = 'button';
     pill.className = `day-pill ${pillClass}`;
     pill.dataset.date = iso;
+    pill.setAttribute('aria-pressed', 'false');
+    pill.setAttribute('aria-label', `${fmtLongDate(iso)}, low tide ${lowStr}`);
     pill.innerHTML = `
-      <div class="day-name">${dayName(d)}</div>
-      <div class="day-date">${d.getDate()}</div>
-      <div class="day-dot ${dotClass}"></div>
-      <div class="day-low">${lowStr}</div>`;
+      <span class="day-name block">${dayNameFromISO(iso)}</span>
+      <span class="day-date block">${dayNumFromISO(iso)}</span>
+      <span class="day-dot block ${dotClass}" aria-hidden="true"></span>
+      <span class="day-low block">${lowStr}</span>`;
     pill.onclick = () => {
       document.getElementById('date-picker').value = iso;
       loadDate(iso);
@@ -860,9 +1033,8 @@ async function loadWeekStrip() {
     strip.appendChild(pill);
   }
 
-  const todayISO = fmtISO(t);
-  document.getElementById('date-picker').value = todayISO;
-  loadDate(todayISO);
+  document.getElementById('date-picker').value = startISO;
+  loadDate(startISO);
 }
 
 // ─── INIT ─────────────────────────────────────────────────────

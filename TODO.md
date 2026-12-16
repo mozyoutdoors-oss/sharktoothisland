@@ -4,12 +4,12 @@ What is open now. Newest notes at the top of each section. When something is don
 Started 2026-12-14 from the project's existing notes.
 
 ## Waiting on Rob
-- GSC: re-submit `https://sharktoothisland.org/sitemap.xml` under Indexing -> Sitemaps (now 29 URLs including River Road Park Launch, Keg Island, and Shark Tooth Identification Hub) and inspect the 2 "Crawled - currently not indexed" pages.
+- GSC: inspect the 2 "Crawled - currently not indexed" URLs in Search Console (verify last crawl evidence first; sitemap already has 29 URLs and `Success` in Bing Webmaster Tools).
 - Bing Webmaster Tools: connected 2026-12-16 (`sitemap.xml` Success, 29 URLs discovered). Check back in ~48h for backlinks report.
-- Microsoft Clarity: confirmed not installed yet (`analytics.js` loads GA4 + Metricool only); optional lazy add next.
-- IndexNow: add key file + GitHub Action to auto-ping Bing/ChatGPT Search on push.
-- Orphan-page & internal-link graph audit across all 29 pages (plus check if `island-hero.html` should be excluded/noindex).
-- GitHub Pages: confirm "Enforce HTTPS" is on so `http://` and `www.` redirect cleanly to `https://sharktoothisland.org/`.
+- Microsoft Clarity: confirmed not installed yet (`analytics.js` loads GA4 + Metricool only); separate human privacy/consent & script-weight decision if Rob wants heatmaps.
+- IndexNow: optional discovery ping (no indexing guarantee); add only if Rob wants a GitHub Action ping.
+- `island-hero.html`: **KEEP** — embedded via `<iframe>` on `field-guide.html` line 477! Do not delete or exclude from deploy (decide separately if standalone `<meta name="robots" content="noindex">` is desired).
+- Archived NC Museum fossil-collecting guidance citation: manually verify link health since it supports a legal collecting note.
 - 3D prints: publish the Thingiverse box after the 24-hour wait (Terms box, then Publish); the box draft lives only in its open Chrome tab.
 - 3D prints: add 3 or more real print photos to both MakerWorld drafts, then Publish. Add photos to Printables too.
 - 3D prints: test-print the caliper (check the 1 mm marks, slider fit and zero).
@@ -30,7 +30,12 @@ Started 2026-12-14 from the project's existing notes.
 More history: `Sites\HANDOFF-ISLAND-STATIONS.md`, `Sites\marketing\sti\3d-print-listings-2026-12-13.md`, `Sites\marketing\sti\outreach-and-backlinks-2026-12-16.md`, `Sites\marketing\SEO-AEO-PLAYBOOK-AND-AUDIT-TOOL-SPEC.md`.
 
 ## Done
-- 2026-12-16 (Codex red-team review cleanup):
+- 2026-12-16 (Codex re-audit P0/P1/P2 fixes):
+  - **P0 Hunt Planner weather & safety overhaul (`hunt-planner.html`):** Fixed missing/failed Open-Meteo responses defaulting to `0` rain/wind (`null` stays unknown; suppresses affirmative recommendation and shows explicit "Weather forecast unavailable" warning); gave hazardous weather (thunderstorm codes `95/96/99`, heavy rain `>=0.5"`, high wind `>=20 mph`) hard override precedence over favorable tides across both 7-day strip and daily briefing; reframed "GO: Excellent conditions" to "FAVORABLE TIDE WINDOW" separating tide exposure from paddling safety; reconciled weekly vs. daily low-tide selection, switched dates to NC Eastern Time (`America/New_York`), added stale-response request guard, aligned tidal-range copy with Keg Island guidance, and converted `#week-strip` day cards to native `<button type="button" aria-pressed>` controls.
+  - **P1 Font-failure resilience & sitewide mobile nav a11y:** Fixed `index.html` line 184 font-failure horizontal overflow at 320px/375px using inline SVGs and wrapping; rolled out `type="button" aria-expanded="false" aria-controls="mobile-menu"` with inline SVG hamburger icons across all 29 HTML templates (`0` legacy mobile menus remaining); made `.meg-chart-scroll` on `megalodon-calculator-v5.html` keyboard-focusable with `<th scope="row">`.
+  - **P2 Orphan link, provenance & real favicon:** Linked orphan `shark-tooth-island-name.html` from `what-is-shark-tooth-island.html`, `how-shark-tooth-island-was-made.html`, and `faq.html`; aligned River Road Park parking wording ("Parking is limited; allow extra time on busy weekends.") and labeled ~20-minute upriver tide lag consistently as a local estimate; replaced empty `data:,` favicon with real square `/favicon.svg` + 96×96 `/favicon.png` across all HTML pages.
+  - **Deployment verified live by Codex on `7df59ba`:** 29/29 sitemap URLs HTTP 200 matching repo, single-hop `301` redirects on `http://` and `www.`, genuine `404`, `/TODO.md` returns 404.
+- 2026-12-16 (Codex red-team review cleanup, commit `7df59ba`):
   - **P0 Keg Island safety & NOAA provenance (`keg-island-nc.html`):** Clarified NOAA `CFR1613` was a 2016 current survey (May 9–June 19, 2016), not an operating meter; linked NOAA station metadata, Orton Point tide predictions, and NC Division of Coastal Management; clarified low tide does not equal slack current and wider tidal ranges can bring stronger currents.
   - **P1 Entity schema (`index.html`):** Removed GitHub repository and individual Printables model URLs from `Organization.sameAs` (kept only verified organization profile `https://www.thingiverse.com/sharktoothislandorg`).
   - **P1 Proven search-intent titles restored:** Restored key query/differentiator terms on `how-to-visit.html` ("How to Get There, Map & Tides"), `hunt-planner.html` ("7-Day Hunt Planner (NOAA Orton Point)"), `megalodon-calculator-v5.html` ("Shark Length & Bite Force"), `field-guide-download.html` ("Map & Logbook"), and `identify.html` ("Free Shark Tooth Identification (Send a Photo)").

@@ -2,7 +2,8 @@
 <html class="light" lang="en">
 <head>
 <meta charset="utf-8">
-<link rel="icon" href="data:,">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.png" type="image/png" sizes="96x96">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Megalodon Size Calculator: Shark Length &amp; Bite Force</title>
 <link rel="canonical" href="https://sharktoothisland.org/megalodon-calculator-v5.html">
@@ -121,8 +122,8 @@
     </div>
     <div class="flex items-center gap-3">
       <a href="hunt-planner.html" class="bg-primary text-on-primary px-3 md:px-5 py-2 rounded font-label text-xs font-bold uppercase tracking-widest hover:bg-primary-container transition-all"><span class="md:hidden">Tides</span><span class="hidden md:inline">Current Conditions</span></a>
-      <button onclick="document.getElementById('mobile-menu').classList.toggle('hidden')" class="md:hidden flex items-center justify-center w-10 h-10">
-        <span class="material-symbols-outlined text-on-surface">menu</span>
+      <button type="button" onclick="var m=document.getElementById('mobile-menu');var h=m.classList.toggle('hidden');this.setAttribute('aria-expanded',String(!h))" aria-expanded="false" aria-controls="mobile-menu" aria-label="Toggle navigation menu" class="md:hidden flex items-center justify-center w-10 h-10">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" class="text-on-surface" aria-hidden="true"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
       </button>
     </div>
   </nav>
@@ -332,25 +333,25 @@
     <span class="font-label text-xs uppercase tracking-[0.2em] text-primary block mb-2">Quick Reference</span>
     <h2 id="meg-chart-heading" class="font-headline font-bold text-2xl tracking-tight mb-2">Megalodon Tooth Size to Shark Length Chart</h2>
     <p class="text-on-surface-variant text-sm" style="max-width:42rem">Using the collector&rsquo;s rule of thumb (~8.5 ft of body length per inch of tooth slant height). Actual paleontological estimates vary by tooth position in the jaw.</p>
-    <div class="meg-chart-scroll">
+    <div class="meg-chart-scroll" tabindex="0" role="region" aria-label="Megalodon tooth size to shark length chart">
       <table class="meg-chart-table">
         <thead>
           <tr>
-            <th>Tooth Slant Height</th>
-            <th>Estimated Shark Length</th>
-            <th>Estimated Mass</th>
-            <th>Est. Jaw Width</th>
-            <th>Typical Tier</th>
+            <th scope="col">Tooth Slant Height</th>
+            <th scope="col">Estimated Shark Length</th>
+            <th scope="col">Estimated Mass</th>
+            <th scope="col">Est. Jaw Width</th>
+            <th scope="col">Typical Tier</th>
           </tr>
         </thead>
         <tbody>
-          <tr><td>1.0 in (25 mm)</td><td>~9 ft (3 m)</td><td>~1 ton</td><td>~1.8 ft</td><td>Juvenile / common find</td></tr>
-          <tr><td>2.0 in (51 mm)</td><td>~17 ft (5 m)</td><td>~1 ton</td><td>~3.4 ft</td><td>Good field find (sub-adult)</td></tr>
-          <tr><td>3.0 in (76 mm)</td><td>~26 ft (8 m)</td><td>~4 tons</td><td>~5.2 ft</td><td>Good field find (matches max Great White tooth)</td></tr>
-          <tr><td>4.0 in (102 mm)</td><td>~34 ft (10 m)</td><td>~9 tons</td><td>~6.8 ft</td><td>Significant adult specimen</td></tr>
-          <tr><td>5.0 in (127 mm)</td><td>~43 ft (13 m)</td><td>~18 tons</td><td>~8.6 ft</td><td>Exceptional large adult</td></tr>
-          <tr><td>6.0 in (152 mm)</td><td>~51 ft (16 m)</td><td>~31 tons</td><td>~10.2 ft</td><td>Giant adult (extremely rare)</td></tr>
-          <tr><td>7.0 in (178 mm)</td><td>~60 ft (18 m)</td><td>~50 tons</td><td>~12.0 ft</td><td>Approaching largest reported specimens</td></tr>
+          <tr><th scope="row" style="font-family:'Public Sans',sans-serif;font-size:0.88rem;letter-spacing:normal;text-transform:none;font-weight:700;color:#1a1c1c;background:#fff;border-bottom:1px solid #e5e7eb">1.0 in (25 mm)</th><td>~9 ft (3 m)</td><td>~1 ton</td><td>~1.8 ft</td><td>Juvenile / common find</td></tr>
+          <tr><th scope="row" style="font-family:'Public Sans',sans-serif;font-size:0.88rem;letter-spacing:normal;text-transform:none;font-weight:700;color:#1a1c1c;background:#fff;border-bottom:1px solid #e5e7eb">2.0 in (51 mm)</th><td>~17 ft (5 m)</td><td>~1 ton</td><td>~3.4 ft</td><td>Good field find (sub-adult)</td></tr>
+          <tr><th scope="row" style="font-family:'Public Sans',sans-serif;font-size:0.88rem;letter-spacing:normal;text-transform:none;font-weight:700;color:#1a1c1c;background:#fff;border-bottom:1px solid #e5e7eb">3.0 in (76 mm)</th><td>~26 ft (8 m)</td><td>~4 tons</td><td>~5.2 ft</td><td>Good field find (matches max Great White tooth)</td></tr>
+          <tr><th scope="row" style="font-family:'Public Sans',sans-serif;font-size:0.88rem;letter-spacing:normal;text-transform:none;font-weight:700;color:#1a1c1c;background:#fff;border-bottom:1px solid #e5e7eb">4.0 in (102 mm)</th><td>~34 ft (10 m)</td><td>~9 tons</td><td>~6.8 ft</td><td>Significant adult specimen</td></tr>
+          <tr><th scope="row" style="font-family:'Public Sans',sans-serif;font-size:0.88rem;letter-spacing:normal;text-transform:none;font-weight:700;color:#1a1c1c;background:#fff;border-bottom:1px solid #e5e7eb">5.0 in (127 mm)</th><td>~43 ft (13 m)</td><td>~18 tons</td><td>~8.6 ft</td><td>Exceptional large adult</td></tr>
+          <tr><th scope="row" style="font-family:'Public Sans',sans-serif;font-size:0.88rem;letter-spacing:normal;text-transform:none;font-weight:700;color:#1a1c1c;background:#fff;border-bottom:1px solid #e5e7eb">6.0 in (152 mm)</th><td>~51 ft (16 m)</td><td>~31 tons</td><td>~10.2 ft</td><td>Giant adult (extremely rare)</td></tr>
+          <tr><th scope="row" style="font-family:'Public Sans',sans-serif;font-size:0.88rem;letter-spacing:normal;text-transform:none;font-weight:700;color:#1a1c1c;background:#fff;border-bottom:1px solid #e5e7eb">7.0 in (178 mm)</th><td>~60 ft (18 m)</td><td>~50 tons</td><td>~12.0 ft</td><td>Approaching largest reported specimens</td></tr>
         </tbody>
       </table>
     </div>
