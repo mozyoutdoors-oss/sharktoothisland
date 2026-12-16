@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <link rel="icon" href="data:,">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Hunt Planner | SharkToothIsland.org</title>
+<title>Shark Tooth Island Tide Chart &amp; 7-Day Hunt Planner (NOAA Orton Point, NC)</title>
 <link rel="canonical" href="https://sharktoothisland.org/hunt-planner.html">
-<meta name="description" content="Live NOAA tide predictions and weather scoring for Shark Tooth Island. A seven-day planner to find the best window for a fossil-hunting trip on the Cape Fear River.">
-<meta property="og:title" content="Hunt Planner | SharkToothIsland.org">
-<meta property="og:description" content="Live tide and weather scoring for the next seven days at Shark Tooth Island.">
+<meta name="description" content="Live Shark Tooth Island tide chart and 7-day hunt planner using NOAA Orton Point predictions (Station 8658501), weather, and moon phase for the Cape Fear River near Wilmington, NC.">
+<meta property="og:title" content="Shark Tooth Island Tide Chart &amp; 7-Day Hunt Planner (NOAA Orton Point)">
+<meta property="og:description" content="Live NOAA tide predictions and 7-day weather scoring for fossil hunting at Shark Tooth Island, NC.">
 <meta property="og:image" content="https://sharktoothisland.org/images/break-approach.webp">
 <meta property="og:type" content="website">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -140,25 +140,67 @@
     font-family:'Public Sans', sans-serif; font-size:14px; padding:10px 14px; border-radius:0.25rem; outline:none; cursor:pointer;
   }
   input[type=date]:focus { border-color:var(--stp-primary); box-shadow:0 0 0 3px rgba(8,95,158,0.12); }
+
+  /* Static tide guide + inline signup (self-contained) */
+  .tide-guide { margin-top: 2.5rem; background: var(--stp-surface); border: 1px solid var(--stp-line); border-radius: 0.5rem; padding: 2rem; }
+  .tide-guide-eyebrow { font-family: 'Space Grotesk', sans-serif; font-size: 11px; font-weight: 700; letter-spacing: 0.25em; text-transform: uppercase; color: var(--stp-primary); margin-bottom: 0.5rem; display: block; }
+  .tide-guide h2 { font-family: 'Public Sans', sans-serif; font-size: 1.5rem; font-weight: 800; letter-spacing: -0.02em; color: var(--stp-ink); margin-bottom: 1.25rem; }
+  .tide-guide-grid { display: grid; grid-template-columns: 1fr; gap: 1.5rem; }
+  @media (min-width: 768px) { .tide-guide-grid { grid-template-columns: 1fr 1fr; } }
+  .tide-guide h3 { font-family: 'Space Grotesk', sans-serif; font-size: 12px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--stp-primary); margin-bottom: 0.4rem; }
+  .tide-guide p { font-family: 'Public Sans', sans-serif; font-size: 0.92rem; line-height: 1.65; color: var(--stp-ink-2); }
+  .sti-capture { margin-top: 2.5rem; background: #085f9e; color: #ffffff; padding: 2.25rem; border-radius: 0.5rem; display: flex; flex-direction: column; gap: 1.5rem; }
+  @media (min-width: 768px) { .sti-capture { padding: 2.75rem 3rem; flex-direction: row; align-items: center; justify-content: space-between; gap: 2.5rem; } }
+  .sti-capture-eyebrow { font-family: 'Space Grotesk', sans-serif; font-size: 11px; font-weight: 700; letter-spacing: 0.26em; text-transform: uppercase; color: rgba(255,255,255,0.78); margin-bottom: 0.5rem; display: block; }
+  .sti-capture-title { font-family: 'Public Sans', sans-serif; font-size: 1.65rem; font-weight: 800; line-height: 1.15; letter-spacing: -0.02em; margin-bottom: 0.6rem; color: #ffffff; }
+  .sti-capture-copy { font-family: 'Public Sans', sans-serif; font-size: 0.93rem; line-height: 1.6; color: rgba(255,255,255,0.9); max-width: 32rem; }
+  .sti-capture-form { display: flex; flex-direction: column; gap: 0.6rem; width: 100%; }
+  @media (min-width: 640px) { .sti-capture-form { flex-direction: row; } }
+  @media (min-width: 768px) { .sti-capture-wrap { width: 25rem; flex-shrink: 0; } }
+  input[type="email"].sti-capture-input { flex: 1; background-color: rgba(52,120,184,0.45) !important; border: 1px solid rgba(255,255,255,0.3) !important; color: #ffffff !important; padding: 0.9rem 1.1rem; font-family: 'Space Grotesk', sans-serif; font-size: 0.9rem; outline: none; min-width: 0; }
+  input[type="email"].sti-capture-input::placeholder { color: rgba(255,255,255,0.72) !important; }
+  input[type="email"].sti-capture-input:focus { border-color: #ffffff !important; background-color: rgba(52,120,184,0.65) !important; box-shadow: none !important; }
+  .sti-capture-btn { background: #ffffff; color: #085f9e; border: 0; padding: 0.9rem 1.35rem; font-family: 'Space Grotesk', sans-serif; font-size: 11px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; cursor: pointer; white-space: nowrap; }
+  .sti-capture-btn:hover { background: #eaf2fa; }
+  .sti-capture-status { margin-top: 0.6rem; font-family: 'Space Grotesk', sans-serif; font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; color: rgba(255,255,255,0.85); min-height: 1rem; }
+  .sti-capture-dl { display: inline-flex; align-items: center; gap: 0.5rem; margin-top: 0.4rem; background: #ffffff; color: #085f9e; padding: 0.8rem 1.25rem; font-family: 'Space Grotesk', sans-serif; font-size: 11px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; text-decoration: none; }
 </style>
 <script src="/analytics.js" defer></script>
 <link rel="stylesheet" href="/css/tw/hunt-planner.css?v=20261102b">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "BreadcrumbList",
-  "itemListElement": [
+  "@graph": [
     {
-      "@type": "ListItem",
-      "position": 1,
-      "name": "Home",
-      "item": "https://sharktoothisland.org/"
+      "@type": "WebApplication",
+      "name": "Shark Tooth Island Tide Chart & Hunt Planner",
+      "url": "https://sharktoothisland.org/hunt-planner.html",
+      "applicationCategory": "TravelApplication",
+      "operatingSystem": "All",
+      "isAccessibleForFree": true,
+      "description": "Live 7-day tide chart and fossil-hunting planner for Shark Tooth Island on the Cape Fear River near Wilmington, NC, using NOAA CO-OPS Orton Point (Station 8658501) tide predictions, Open-Meteo weather forecasts, and moon phases.",
+      "provider": {
+        "@type": "Organization",
+        "name": "SharkToothIsland.org",
+        "url": "https://sharktoothisland.org/"
+      }
     },
     {
-      "@type": "ListItem",
-      "position": 2,
-      "name": "Hunt Planner",
-      "item": "https://sharktoothisland.org/hunt-planner.html"
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://sharktoothisland.org/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Tide Chart & Hunt Planner",
+          "item": "https://sharktoothisland.org/hunt-planner.html"
+        }
+      ]
     }
   ]
 }
@@ -203,9 +245,9 @@
   <section class="max-w-7xl mx-auto px-6 md:px-8 pt-16 md:pt-20 pb-10">
     <div class="grid grid-cols-1 lg:grid-cols-12 gap-10">
       <div class="lg:col-span-8">
-        <span class="font-label text-primary text-xs font-bold uppercase tracking-[0.3em] mb-4 block">Tide · Weather · Moon · Decision</span>
+        <span class="font-label text-primary text-xs font-bold uppercase tracking-[0.3em] mb-4 block">Shark Tooth Island Tide Chart &middot; Weather &middot; Moon</span>
         <h1 class="font-headline text-5xl md:text-6xl lg:text-7xl font-extrabold tracking-tighter text-on-surface leading-[0.95] mb-6">
-          Hunt <span class="text-outline italic font-light">Planner.</span>
+          Shark Tooth Island <span class="text-outline italic font-light">Tide &amp; Hunt Planner.</span>
         </h1>
         <p class="font-body text-lg md:text-xl text-on-surface-variant max-w-2xl leading-relaxed">
           Real NOAA tide predictions from the Orton Point station on the Cape Fear River (the closest published station to Shark Tooth Island), cross-checked against live weather and moon phase, so you know if it's worth the trip before you load the truck.
@@ -271,6 +313,53 @@
     <div id="briefing-area">
       <div class="empty-state">Select a day above to load the full briefing.</div>
     </div>
+
+    <!-- STATIC CRAWLABLE TIDE GUIDE -->
+    <section class="tide-guide" aria-labelledby="tide-guide-heading">
+      <span class="tide-guide-eyebrow">Cape Fear River Tide Timing</span>
+      <h2 id="tide-guide-heading">How to Read the Shark Tooth Island Tide Chart</h2>
+      <div class="tide-guide-grid">
+        <div>
+          <h3>Use Orton Point, Not Beach Tides</h3>
+          <p>Wrightsville Beach and Carolina Beach ocean tide tables run well ahead of the lower Cape Fear River. This planner pulls directly from <strong>NOAA CO-OPS Station 8658501 (Orton Point)</strong>, about 4 miles downriver from Shark Tooth Island. Because the tide wave travels upriver, low tide reaches the island roughly <strong>20 minutes after</strong> the Orton Point time shown above.</p>
+        </div>
+        <div>
+          <h3>Arrive 1 Hour Before Low Tide</h3>
+          <p>Plan to launch from <a href="how-to-visit.html#getting-there" class="text-primary underline underline-offset-2">River Road Park</a> (open 8 a.m. to sunset) so you land on the island about an hour before low tide. Hunting on a falling tide exposes fresh shell hash and gravel bars as water recedes, giving you 60 to 120 minutes of peak shoreline before the water rises again.</p>
+        </div>
+        <div>
+          <h3>Watch Tidal Range &amp; Moon Phase</h3>
+          <p>Days around a <strong>New Moon or Full Moon</strong> bring spring tides with ranges of 4+ feet at Orton Point. Higher tidal range pulls the river lower off the spoil banks, uncovering outer bars and the edges of nearby Keg Island where heavier fossils settle.</p>
+        </div>
+        <div>
+          <h3>Wind Against Tide = Rough Crossing</h3>
+          <p>Even on a great low-tide day, wind above 15 mph opposing the river current stacks up steep chop in the shipping channel. Always inspect the water from the River Road Park ramp before launching, wear a PFD, and paddle with a buddy.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- INLINE FIELD GUIDE SIGNUP -->
+    <section class="sti-capture">
+      <div>
+        <span class="sti-capture-eyebrow">Free 14-Page PDF</span>
+        <h2 class="sti-capture-title">Take the Field Guide on the Water.</h2>
+        <p class="sti-capture-copy">Get our printable Shark Tooth Island Field Guide — launch info, tide timing rules, packing list, tooth ID, and field log — plus occasional field notes from the Cape Fear River. No spam.</p>
+      </div>
+      <div class="sti-capture-wrap">
+        <form id="planner-signup-form" class="sti-capture-form" onsubmit="return submitPlannerEmail(event)">
+          <input type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
+          <input type="email" id="planner-email" required autocomplete="email" placeholder="your@email.com" aria-label="Email address" class="sti-capture-input">
+          <button type="submit" id="planner-signup-btn" class="sti-capture-btn">Send the Guide</button>
+        </form>
+        <p id="planner-signup-status" class="sti-capture-status" aria-live="polite">&nbsp;</p>
+        <div id="planner-signup-dl" class="hidden">
+          <a href="Shark-Tooth-Island-Field-Guide.pdf" download class="sti-capture-dl">
+            <span class="material-symbols-outlined text-sm">download</span>
+            Download Field Guide PDF
+          </a>
+        </div>
+      </div>
+    </section>
 
     <!-- FOOTNOTE -->
     <div class="mt-12 pt-6 border-t border-outline-variant/40 font-label text-[10px] uppercase tracking-widest text-outline leading-loose text-center">
@@ -778,6 +867,45 @@ async function loadWeekStrip() {
 
 // ─── INIT ─────────────────────────────────────────────────────
 loadWeekStrip();
+
+async function submitPlannerEmail(e) {
+  e.preventDefault();
+  const btn = document.getElementById('planner-signup-btn');
+  const input = document.getElementById('planner-email');
+  const status = document.getElementById('planner-signup-status');
+  const dlWrap = document.getElementById('planner-signup-dl');
+  const email = input.value.trim();
+  if (!email) return false;
+  if (e.target.website && e.target.website.value) return false;
+  btn.disabled = true;
+  const orig = btn.textContent;
+  btn.textContent = 'Sending...';
+  status.textContent = '';
+  try {
+    const fd = new FormData();
+    fd.append('fields[email]', email);
+    fd.append('fields[signup_source]', 'sharktoothisland.org/hunt-planner');
+    fd.append('ml-submit', '1');
+    fd.append('anticsrf', 'true');
+    const res = await fetch('https://assets.mailerlite.com/jsonp/2702376/forms/201014095184397330/subscribe', { method: 'POST', body: fd });
+    const data = await res.json();
+    if (data.success) {
+      if (window.stiTrack) stiTrack('sign_up', { method: 'email', signup_source: 'hunt_planner' });
+      document.getElementById('planner-signup-form').style.display = 'none';
+      status.textContent = '\u2713 You\'re on the list. Your guide is ready:';
+      dlWrap.classList.remove('hidden');
+    } else {
+      btn.disabled = false;
+      btn.textContent = orig;
+      status.textContent = 'Something went wrong. Try again.';
+    }
+  } catch (err) {
+    btn.disabled = false;
+    btn.textContent = orig;
+    status.textContent = 'Network error. Try again.';
+  }
+  return false;
+}
 </script>
 </body>
 </html>

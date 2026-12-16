@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <link rel="icon" href="data:,">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Size Calculator | SharkToothIsland.org</title>
+<title>Megalodon Size Calculator: Estimate Shark Length &amp; Bite Force From a Tooth</title>
 <link rel="canonical" href="https://sharktoothisland.org/megalodon-calculator-v5.html">
-<meta name="description" content="Estimate megalodon body length, mass, and bite force from a tooth measurement. Uses a collector's rule of thumb, so treat the numbers as rough. Enter a measurement in inches or millimeters and see the shark that carried it.">
+<meta name="description" content="Free Megalodon size calculator: enter a fossil shark tooth slant height in inches or mm to estimate body length, weight, jaw width, and bite force — plus a 1 to 7 inch reference chart.">
 <meta property="og:title" content="Megalodon Size Calculator | SharkToothIsland.org">
-<meta property="og:description" content="Estimate body length and bite force from a fossil megalodon tooth measurement.">
+<meta property="og:description" content="Enter a fossil megalodon tooth measurement in inches or mm to estimate shark length, mass, jaw width, and bite force.">
 <meta property="og:image" content="https://sharktoothisland.org/images/tooth-megalodon.webp">
 <meta property="og:type" content="website">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -33,25 +33,73 @@
   #slide-hint { transition: opacity 0.3s; }
   #shark-wrap { transition: width 0.3s ease-out; }
   #scale-bar { transition: width 0.3s ease-out; }
+  .meg-hero-head { margin-bottom: 1.5rem; position: relative; z-index: 10; }
+  .meg-hero-h1 { font-family: 'Public Sans', sans-serif; font-size: 2rem; font-weight: 800; letter-spacing: -0.03em; line-height: 1.05; color: #1a1c1c; margin: 0.35rem 0 0.5rem; }
+  @media (min-width: 768px) { .meg-hero-h1 { font-size: 2.75rem; } }
+  .meg-hero-sub { font-family: 'Public Sans', sans-serif; font-size: 0.95rem; color: #414750; max-width: 44rem; line-height: 1.6; }
+  .meg-chart-wrap { margin-top: 3.5rem; border-top: 1px solid rgba(193,199,210,0.4); padding-top: 2.5rem; position: relative; z-index: 10; }
+  .meg-chart-table { width: 100%; border-collapse: collapse; background: #ffffff; margin-top: 1.25rem; font-family: 'Public Sans', sans-serif; font-size: 0.88rem; }
+  .meg-chart-table th { font-family: 'Space Grotesk', sans-serif; font-size: 10px; text-transform: uppercase; letter-spacing: 0.14em; color: #62686f; text-align: left; padding: 0.85rem 1rem; border-bottom: 2px solid #085f9e; background: #f3f3f3; }
+  .meg-chart-table td { padding: 0.8rem 1rem; border-bottom: 1px solid #e5e7eb; color: #414750; }
+  .meg-chart-table td:first-child { font-weight: 700; color: #1a1c1c; }
+  .meg-chart-scroll { overflow-x: auto; }
+  .meg-next-grid { margin-top: 3rem; display: grid; grid-template-columns: 1fr; gap: 1.25rem; position: relative; z-index: 10; }
+  @media (min-width: 768px) { .meg-next-grid { grid-template-columns: 1fr 1fr; } }
+  .meg-next-card { background: #ffffff; border-left: 3px solid #085f9e; padding: 1.75rem; display: flex; flex-direction: column; justify-content: space-between; gap: 1rem; }
+  .meg-next-link { display: inline-flex; align-items: center; gap: 0.4rem; font-family: 'Space Grotesk', sans-serif; font-size: 11px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: #085f9e; text-decoration: none; }
+  .meg-next-link:hover { text-decoration: underline; }
+  .sti-capture { margin-top: 3rem; background: #085f9e; color: #ffffff; padding: 2.25rem; position: relative; z-index: 10; display: flex; flex-direction: column; gap: 1.5rem; }
+  @media (min-width: 768px) { .sti-capture { padding: 2.75rem 3rem; flex-direction: row; align-items: center; justify-content: space-between; gap: 2.5rem; } }
+  .sti-capture-eyebrow { font-family: 'Space Grotesk', sans-serif; font-size: 11px; font-weight: 700; letter-spacing: 0.26em; text-transform: uppercase; color: rgba(255,255,255,0.78); margin-bottom: 0.5rem; display: block; }
+  .sti-capture-title { font-family: 'Public Sans', sans-serif; font-size: 1.65rem; font-weight: 800; line-height: 1.15; letter-spacing: -0.02em; margin-bottom: 0.6rem; color: #ffffff; }
+  .sti-capture-copy { font-family: 'Public Sans', sans-serif; font-size: 0.93rem; line-height: 1.6; color: rgba(255,255,255,0.9); max-width: 32rem; }
+  .sti-capture-form { display: flex; flex-direction: column; gap: 0.6rem; width: 100%; }
+  @media (min-width: 640px) { .sti-capture-form { flex-direction: row; } }
+  @media (min-width: 768px) { .sti-capture-wrap { width: 25rem; flex-shrink: 0; } }
+  input[type="email"].sti-capture-input { flex: 1; background-color: rgba(52,120,184,0.45) !important; border: 1px solid rgba(255,255,255,0.3) !important; color: #ffffff !important; padding: 0.9rem 1.1rem; font-family: 'Space Grotesk', sans-serif; font-size: 0.9rem; outline: none; min-width: 0; }
+  input[type="email"].sti-capture-input::placeholder { color: rgba(255,255,255,0.72) !important; }
+  input[type="email"].sti-capture-input:focus { border-color: #ffffff !important; background-color: rgba(52,120,184,0.65) !important; box-shadow: none !important; }
+  .sti-capture-btn { background: #ffffff; color: #085f9e; border: 0; padding: 0.9rem 1.35rem; font-family: 'Space Grotesk', sans-serif; font-size: 11px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; cursor: pointer; white-space: nowrap; }
+  .sti-capture-btn:hover { background: #eaf2fa; }
+  .sti-capture-status { margin-top: 0.6rem; font-family: 'Space Grotesk', sans-serif; font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; color: rgba(255,255,255,0.85); min-height: 1rem; }
+  .sti-capture-dl { display: inline-flex; align-items: center; gap: 0.5rem; margin-top: 0.4rem; background: #ffffff; color: #085f9e; padding: 0.8rem 1.25rem; font-family: 'Space Grotesk', sans-serif; font-size: 11px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; text-decoration: none; }
 </style>
 <script src="/analytics.js" defer></script>
 <link rel="stylesheet" href="/css/tw/megalodon-calculator-v5.css?v=20261102b">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "BreadcrumbList",
-  "itemListElement": [
+  "@graph": [
     {
-      "@type": "ListItem",
-      "position": 1,
-      "name": "Home",
-      "item": "https://sharktoothisland.org/"
+      "@type": "WebApplication",
+      "name": "Megalodon Size Calculator",
+      "url": "https://sharktoothisland.org/megalodon-calculator-v5.html",
+      "applicationCategory": "EducationalApplication",
+      "operatingSystem": "All",
+      "isAccessibleForFree": true,
+      "description": "Interactive calculator that estimates Otodus megalodon body length, weight, jaw width, and bite force from a fossil shark tooth slant height in inches or millimeters.",
+      "provider": {
+        "@type": "Organization",
+        "name": "SharkToothIsland.org",
+        "url": "https://sharktoothisland.org/"
+      }
     },
     {
-      "@type": "ListItem",
-      "position": 2,
-      "name": "Size Calculator",
-      "item": "https://sharktoothisland.org/megalodon-calculator-v5.html"
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://sharktoothisland.org/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Megalodon Size Calculator",
+          "item": "https://sharktoothisland.org/megalodon-calculator-v5.html"
+        }
+      ]
     }
   ]
 }
@@ -91,6 +139,13 @@
 
 <main class="pt-6 md:pt-10 pb-24 px-6 md:px-8 max-w-7xl mx-auto archival-grid min-h-screen relative">
   <div class="archival-grain fixed inset-0"></div>
+
+  <!-- PAGE HEADER -->
+  <div class="meg-hero-head">
+    <span class="font-label text-xs tracking-[0.3em] uppercase text-primary block">Fossil Tooth Estimator &middot; Inches or Millimeters</span>
+    <h1 class="meg-hero-h1">Megalodon Size Calculator</h1>
+    <p class="meg-hero-sub">Drag the slider to your tooth&rsquo;s slant height (longest diagonal edge from tip to root corner) to estimate the shark&rsquo;s body length, weight, jaw width, and bite force.</p>
+  </div>
 
   <!-- COMPARATIVE SCALE: HERO POSITION -->
   <section class="bg-surface-container-low p-6 md:p-8 overflow-visible relative z-10 mb-6">
@@ -271,6 +326,78 @@
       </div>
     </div>
   </section>
+
+  <!-- STATIC CRAWLABLE REFERENCE CHART -->
+  <section class="meg-chart-wrap" aria-labelledby="meg-chart-heading">
+    <span class="font-label text-xs uppercase tracking-[0.2em] text-primary block mb-2">Quick Reference</span>
+    <h2 id="meg-chart-heading" class="font-headline font-bold text-2xl tracking-tight mb-2">Megalodon Tooth Size to Shark Length Chart</h2>
+    <p class="text-on-surface-variant text-sm" style="max-width:42rem">Using the collector&rsquo;s rule of thumb (~8.5 ft of body length per inch of tooth slant height). Actual paleontological estimates vary by tooth position in the jaw.</p>
+    <div class="meg-chart-scroll">
+      <table class="meg-chart-table">
+        <thead>
+          <tr>
+            <th>Tooth Slant Height</th>
+            <th>Estimated Shark Length</th>
+            <th>Estimated Mass</th>
+            <th>Est. Jaw Width</th>
+            <th>Typical Tier</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>1.0 in (25 mm)</td><td>~9 ft (3 m)</td><td>~1 ton</td><td>~1.8 ft</td><td>Juvenile / common find</td></tr>
+          <tr><td>2.0 in (51 mm)</td><td>~17 ft (5 m)</td><td>~1 ton</td><td>~3.4 ft</td><td>Good field find (sub-adult)</td></tr>
+          <tr><td>3.0 in (76 mm)</td><td>~26 ft (8 m)</td><td>~4 tons</td><td>~5.2 ft</td><td>Good field find (matches max Great White tooth)</td></tr>
+          <tr><td>4.0 in (102 mm)</td><td>~34 ft (10 m)</td><td>~9 tons</td><td>~6.8 ft</td><td>Significant adult specimen</td></tr>
+          <tr><td>5.0 in (127 mm)</td><td>~43 ft (13 m)</td><td>~18 tons</td><td>~8.6 ft</td><td>Exceptional large adult</td></tr>
+          <tr><td>6.0 in (152 mm)</td><td>~51 ft (16 m)</td><td>~31 tons</td><td>~10.2 ft</td><td>Giant adult (extremely rare)</td></tr>
+          <tr><td>7.0 in (178 mm)</td><td>~60 ft (18 m)</td><td>~50 tons</td><td>~12.0 ft</td><td>Approaching largest reported specimens</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- TOOLKIT CROSS-LINKS -->
+  <section class="meg-next-grid">
+    <div class="meg-next-card">
+      <div>
+        <span class="font-label text-[10px] uppercase tracking-[0.2em] text-primary block mb-2">Free 3D Print Files</span>
+        <h3 class="font-headline font-bold text-xl mb-2">Display Your Megalodon Tooth</h3>
+        <p class="text-sm text-on-surface-variant leading-relaxed">Download our free, support-free 3D-printable Megalodon tooth stand (Small 2&ndash;3&Prime;, Medium 3&ndash;4&Prime;, Large 4&ndash;5&Prime;) and numbered collector box.</p>
+      </div>
+      <a href="shark-tooth-display.html" class="meg-next-link">Get Free 3D Print Files <span class="material-symbols-outlined text-sm">arrow_forward</span></a>
+    </div>
+    <div class="meg-next-card">
+      <div>
+        <span class="font-label text-[10px] uppercase tracking-[0.2em] text-primary block mb-2">Free Human Identification</span>
+        <h3 class="font-headline font-bold text-xl mb-2">Not Sure If It&rsquo;s a Megalodon?</h3>
+        <p class="text-sm text-on-surface-variant leading-relaxed">Upload two photos of your fossil tooth next to a quarter and we&rsquo;ll email you our best ID — species, key features, and estimated shark size.</p>
+      </div>
+      <a href="identify.html" class="meg-next-link">Submit a Tooth for Free ID <span class="material-symbols-outlined text-sm">arrow_forward</span></a>
+    </div>
+  </section>
+
+  <!-- INLINE EMAIL SIGNUP -->
+  <section class="sti-capture">
+    <div>
+      <span class="sti-capture-eyebrow">Free 14-Page PDF</span>
+      <h2 class="sti-capture-title">Get the Free Shark Tooth Field Guide.</h2>
+      <p class="sti-capture-copy">Tooth anatomy, search techniques, and our full Cape Fear River field guide &amp; find log — plus occasional field notes and notable finds. No spam.</p>
+    </div>
+    <div class="sti-capture-wrap">
+      <form id="calc-signup-form" class="sti-capture-form" onsubmit="return submitCalcEmail(event)">
+        <input type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
+        <input type="email" id="calc-email" required autocomplete="email" placeholder="your@email.com" aria-label="Email address" class="sti-capture-input">
+        <button type="submit" id="calc-signup-btn" class="sti-capture-btn">Send the Guide</button>
+      </form>
+      <p id="calc-signup-status" class="sti-capture-status" aria-live="polite">&nbsp;</p>
+      <div id="calc-signup-dl" class="hidden">
+        <a href="Shark-Tooth-Island-Field-Guide.pdf" download class="sti-capture-dl">
+          <span class="material-symbols-outlined text-sm">download</span>
+          Download Field Guide PDF
+        </a>
+      </div>
+    </div>
+  </section>
 </main>
 
 <!-- FOOTER -->
@@ -437,6 +564,45 @@ slider.addEventListener('input', function hide() {
 
 update(slider.value);
 window.addEventListener('resize', () => update(slider.value));
+
+async function submitCalcEmail(e) {
+  e.preventDefault();
+  const btn = document.getElementById('calc-signup-btn');
+  const input = document.getElementById('calc-email');
+  const status = document.getElementById('calc-signup-status');
+  const dlWrap = document.getElementById('calc-signup-dl');
+  const email = input.value.trim();
+  if (!email) return false;
+  if (e.target.website && e.target.website.value) return false;
+  btn.disabled = true;
+  const orig = btn.textContent;
+  btn.textContent = 'Sending...';
+  status.textContent = '';
+  try {
+    const fd = new FormData();
+    fd.append('fields[email]', email);
+    fd.append('fields[signup_source]', 'sharktoothisland.org/megalodon-calculator');
+    fd.append('ml-submit', '1');
+    fd.append('anticsrf', 'true');
+    const res = await fetch('https://assets.mailerlite.com/jsonp/2702376/forms/201014095184397330/subscribe', { method: 'POST', body: fd });
+    const data = await res.json();
+    if (data.success) {
+      if (window.stiTrack) stiTrack('sign_up', { method: 'email', signup_source: 'megalodon_calculator' });
+      document.getElementById('calc-signup-form').style.display = 'none';
+      status.textContent = '\u2713 You\'re on the list. Your guide is ready:';
+      dlWrap.classList.remove('hidden');
+    } else {
+      btn.disabled = false;
+      btn.textContent = orig;
+      status.textContent = 'Something went wrong. Try again.';
+    }
+  } catch (err) {
+    btn.disabled = false;
+    btn.textContent = orig;
+    status.textContent = 'Network error. Try again.';
+  }
+  return false;
+}
 </script>
 </body>
 </html>
