@@ -5,7 +5,10 @@ Started 2026-12-14 from the project's existing notes.
 
 ## Waiting on Rob
 - GSC: re-submit `https://sharktoothisland.org/sitemap.xml` under Indexing -> Sitemaps (now 29 URLs including River Road Park Launch, Keg Island, and Shark Tooth Identification Hub) and inspect the 2 "Crawled - currently not indexed" pages.
-- Bing Webmaster Tools + Microsoft Clarity: import site from GSC (1-click) for Bing / ChatGPT Search indexing and add optional free Clarity heatmaps.
+- Bing Webmaster Tools: connected 2026-12-16 (`sitemap.xml` Success, 29 URLs discovered). Check back in ~48h for backlinks report.
+- Microsoft Clarity: confirmed not installed yet (`analytics.js` loads GA4 + Metricool only); optional lazy add next.
+- IndexNow: add key file + GitHub Action to auto-ping Bing/ChatGPT Search on push.
+- Orphan-page & internal-link graph audit across all 29 pages (plus check if `island-hero.html` should be excluded/noindex).
 - GitHub Pages: confirm "Enforce HTTPS" is on so `http://` and `www.` redirect cleanly to `https://sharktoothisland.org/`.
 - 3D prints: publish the Thingiverse box after the 24-hour wait (Terms box, then Publish); the box draft lives only in its open Chrome tab.
 - 3D prints: add 3 or more real print photos to both MakerWorld drafts, then Publish. Add photos to Printables too.
@@ -22,7 +25,7 @@ Started 2026-12-14 from the project's existing notes.
 ## Check
 - An old Web3Forms key was in the removed project brief: rotate it if still active.
 
-More history: `Sites\HANDOFF-ISLAND-STATIONS.md`, `Sites\marketing\sti\3d-print-listings-2026-12-13.md`.
+More history: `Sites\HANDOFF-ISLAND-STATIONS.md`, `Sites\marketing\sti\3d-print-listings-2026-12-13.md`, `Sites\marketing\sti\outreach-and-backlinks-2026-12-16.md`, `Sites\marketing\SEO-AEO-PLAYBOOK-AND-AUDIT-TOOL-SPEC.md`.
 
 ## Done
 - 2026-12-16 (Rollback note): Pre-session baseline commit is `fa27e20`. Commits `cdc0194` (Round 1: inline MailerLite forms, titles/metas, static tide guide & Megalodon chart, static FAQ/WebApp schema), `539c95b` (Why Won't AI fixes: <60-char titles, <155-char metas, async icon font preload, em-dash cleanup), and `c17b1bf` (Round 2: `sameAs`, `llms.txt`, local info-gain, Answer-First boxes, 3 new cluster pages) can each be reverted independently (`git revert <sha>`) or per file (`git checkout fa27e20 -- <file>`) if GSC metrics dip after a 2-to-3-week settling window.
