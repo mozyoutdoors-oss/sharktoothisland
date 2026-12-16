@@ -69,6 +69,15 @@
   @media (min-width: 768px) {
     .part-row { grid-template-columns: 1fr 2fr; padding: 2rem 0; }
   }
+  .sti-qf { background: #ffffff; border: 1px solid #d5cfc5; border-left: 3px solid #a15516; padding: 1.5rem 1.75rem; margin-bottom: 2.25rem; }
+  .sti-qf-kicker { font-family: 'Space Grotesk', sans-serif; font-size: 11px; font-weight: 700; letter-spacing: 0.24em; text-transform: uppercase; color: #a15516; display: block; margin-bottom: 0.5rem; }
+  .sti-qf p { font-size: 0.95rem; line-height: 1.65; color: #1c1a17; margin-bottom: 1rem; }
+  .sti-qf-scroll { overflow-x: auto; }
+  .sti-qf-table { width: 100%; border-collapse: collapse; font-size: 0.86rem; }
+  .sti-qf-table th { font-family: 'Space Grotesk', sans-serif; font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase; color: #4a4640; text-align: left; padding: 0.65rem 0.75rem; border-bottom: 2px solid #0f2e3d; background: #f5f0e8; }
+  .sti-qf-table td { padding: 0.65rem 0.75rem; border-bottom: 1px solid #d5cfc5; color: #4a4640; vertical-align: top; }
+  .sti-qf-table td:first-child { font-weight: 700; color: #1c1a17; white-space: nowrap; }
+  }
   .part-row:last-child { border-bottom: none; }
   .part-label {
     display: flex; flex-direction: column; gap: 0.35rem;
@@ -160,6 +169,26 @@
 
   <!-- ARTICLE -->
   <article class="max-w-3xl mx-auto px-6 md:px-8 pt-10 md:pt-14 pb-12 md:pb-16">
+
+    <!-- ANSWER-FIRST SUMMARY -->
+    <section class="sti-qf" aria-label="Shark tooth anatomy summary">
+      <span class="sti-qf-kicker">Quick Answer</span>
+      <p><strong>A fossil shark tooth has five main parts used for identification:</strong> the enameled <strong>crown</strong> (blade), the <strong>serrations</strong> along the edge, the dark chevron <strong>bourlette</strong> (neck), the porous <strong>root</strong> (base), and optional side <strong>cusplets</strong>. Checking these five features separates megalodon, great white, mako, tiger, bull, and snaggletooth teeth in seconds. See the full <a href="shark-tooth-identification.html" style="color:#a15516;text-decoration:underline;text-underline-offset:2px">Shark Tooth Identification Guide</a>.</p>
+      <div class="sti-qf-scroll">
+        <table class="sti-qf-table">
+          <thead>
+            <tr><th>Part</th><th>What to Look For</th><th>Key Species Clue</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Crown</td><td>Smooth, glossy enameled blade</td><td>Broad triangle (meg/great white), hooked (tiger), narrow (sand tiger)</td></tr>
+            <tr><td>Bourlette</td><td>Dark V-shaped band under the crown</td><td>Present on megalodon; absent on great white</td></tr>
+            <tr><td>Serrations</td><td>Saw-like cutting edges</td><td>Fine &amp; regular (meg/great white), coarse lower half (snaggletooth), none (mako)</td></tr>
+            <tr><td>Root</td><td>Matte, porous U- or V-shaped base</td><td>Thick U-shape (megalodon); flat/thin (great white)</td></tr>
+            <tr><td>Cusplets</td><td>Small side points flanking the blade</td><td>Sharp needles (sand tiger); small or absent on adult meg</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
 
     <!-- INTRO -->
     <section class="article-body">

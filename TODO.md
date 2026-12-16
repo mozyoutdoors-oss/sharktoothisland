@@ -4,7 +4,8 @@ What is open now. Newest notes at the top of each section. When something is don
 Started 2026-12-14 from the project's existing notes.
 
 ## Waiting on Rob
-- GSC: re-submit `https://sharktoothisland.org/sitemap.xml` under Indexing -> Sitemaps (last read Apr 20, 2026; 25 URLs now in sitemap vs 19 discovered) and inspect the 2 "Crawled - currently not indexed" pages.
+- GSC: re-submit `https://sharktoothisland.org/sitemap.xml` under Indexing -> Sitemaps (now 29 URLs including River Road Park Launch, Keg Island, and Shark Tooth Identification Hub) and inspect the 2 "Crawled - currently not indexed" pages.
+- Bing Webmaster Tools + Microsoft Clarity: import site from GSC (1-click) for Bing / ChatGPT Search indexing and add optional free Clarity heatmaps.
 - GitHub Pages: confirm "Enforce HTTPS" is on so `http://` and `www.` redirect cleanly to `https://sharktoothisland.org/`.
 - 3D prints: publish the Thingiverse box after the 24-hour wait (Terms box, then Publish); the box draft lives only in its open Chrome tab.
 - 3D prints: add 3 or more real print photos to both MakerWorld drafts, then Publish. Add photos to Printables too.
@@ -15,7 +16,6 @@ Started 2026-12-14 from the project's existing notes.
 - Off-site backlinks & AI citability (Why Won't AI baseline 2026-12-16: 87/100 overall, 100/100 body copy, 100/100 tech health, 30/100 AI citability, Domain Rating 0.3/100 by Ahrefs): finish 3D print listings with real photos, share Hunt Planner in local NC/Wilmington paddle & fossil communities, and pitch local outfitters/tourism blogs to link the free NOAA Hunt Planner.
 - Optional future page (held off for now per Rob): "Guided Tours vs. DIY Kayak Launch" targeting `shark tooth island tours` and outfitter partnerships.
 - Caliper: once it prints right, add it to shark-tooth-display.html, PRINT-NOTES, the ZIPs and the listings, then push with Rob's OK.
-- Shark tooth ID hub page 1 (keyword research is in HANDOFF-ISLAND-STATIONS.md).
 - "Leave It Better" post (in the Content Ideas doc).
 - Hunt planner: could gain the tide-map clip and the Keg Island current.
 
@@ -25,7 +25,12 @@ Started 2026-12-14 from the project's existing notes.
 More history: `Sites\HANDOFF-ISLAND-STATIONS.md`, `Sites\marketing\sti\3d-print-listings-2026-12-13.md`.
 
 ## Done
-- 2026-12-16: SEO, AI visibility & email capture pass (commits `cdc0194` + follow-up):
+- 2026-12-16 (Round 2): Topical cluster, entity schema & Info-Gain build:
+  - Added `sameAs` links (GitHub, Thingiverse, Printables) to `Organization` JSON-LD on `index.html` and created curated `/llms.txt`.
+  - Added real local `r/Wilmington` / `r/sharkteeth` safety and fossil info-gain to `how-to-visit.html` and `faq.html` (cargo ship wake drawdown, no-wading warning, non-tooth fossils, synced static `FAQPage` JSON-LD).
+  - Upgraded striking-distance pages (`field-guide.html`, `shark-tooth-anatomy.html`, `how-to-find-shark-teeth.html`, `can-you-keep-what-you-find.html`) with Answer-First summary boxes and comparison tables.
+  - Built 3 new topical-cluster pages (using prebuilt `/css/tw/how-to-visit.css` + self-contained styles, inline MailerLite capture, JSON-LD): `river-road-park-launch.html`, `keg-island-nc.html`, and `shark-tooth-identification.html` (national 7-species chart + megalodon vs. great white key). Wired into `sitemap.xml` (29 URLs), `llms.txt`, `field-guide.html`, `how-to-visit.html`, and `index.html`.
+- 2026-12-16: SEO, AI visibility & email capture pass (commits `cdc0194` + `539c95b`):
   - Added inline MailerLite Field Guide signup bars (self-contained CSS, `stiTrack` sign_up events, direct PDF unlock on submit) to `how-to-visit.html`, `hunt-planner.html`, and `megalodon-calculator-v5.html`.
   - Upgraded titles (<60 chars) and meta descriptions (<155 chars) across `index.html`, `how-to-visit.html`, `hunt-planner.html`, `megalodon-calculator-v5.html`, `field-guide.html`, `faq.html`, `identify.html`, `field-guide-download.html`, `what-is-shark-tooth-island.html`, `can-you-keep-what-you-find.html`, and `fossil-vs-shell.html`.
   - Added static crawlable content (Orton Point tide guide on `hunt-planner.html`, 1" to 7" Megalodon size chart + `<h1>` + 3D print / Tooth ID cross-links on `megalodon-calculator-v5.html`, Island Quick Facts on `index.html`, expanded 6-card Continue Exploring on `how-to-visit.html`).

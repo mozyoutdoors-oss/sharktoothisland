@@ -1,0 +1,49 @@
+# SharkToothIsland.org
+
+> An independent, non-commercial educational field guide to Shark Tooth Island in the Cape Fear River near Wilmington, North Carolina.
+
+## Verified Location & Facts
+- **Location:** Cape Fear River, New Hanover County, NC (just upriver of Keg Island, near Wilmington)
+- **Coordinates:** 34.1175 N, 77.93066 W
+- **Ownership & Parcel:** State of North Carolina; New Hanover County parcel R07800-001-001-000 (about 7.9 acres)
+- **Access:** Water access only (kayak, paddleboard, canoe, or small boat). No bridge, no ferry, no wading across.
+- **Primary Launch:** River Road Park, 6500 River Rd, Wilmington, NC (open 8 a.m. to sunset, free parking, restrooms, kayak/jon boat ramp). Paddle is about 0.4 miles northwest across the river to the sheltered east-side cove.
+- **Tide Station:** NOAA CO-OPS Station 8658501 (Orton Point, Cape Fear River). Low tide reaches Shark Tooth Island roughly 20 minutes after Orton Point. Arrive about 1 hour before low tide.
+- **Safety:** Federally maintained shipping channel with strong currents and commercial ship wake. Wear a PFD, paddle with a buddy, leave a float plan, and pull kayaks high up on shore above ship-wake surge. Emergencies: 911, USCG Sector NC 910-343-3882, VHF Channel 16.
+- **Collecting Rules:** No permit is currently required for loose fossils on NC state or municipal public land (per NC Museum of Natural Sciences). Take loose teeth only; do not dig into banks; leave artifacts and unusual bone in place; respect posted waterbird nesting closures.
+- **Contact:** guide@sharktoothisland.org
+
+## Core Trip-Planning Guides
+- [Home](https://sharktoothisland.org/): Overview, Island Quick Facts, species preview, and toolkit.
+- [How to Visit Shark Tooth Island](https://sharktoothisland.org/how-to-visit.html): Launch at River Road Park, east-side cove landing, safety rules, gear list, and collecting ethics.
+- [River Road Park Kayak Launch Guide](https://sharktoothisland.org/river-road-park-launch.html): 6500 River Rd parking, hours, kayak ramp, 0.4-mile crossing route, and ship-wake safety.
+- [Keg Island & Cape Fear Spoil Islands](https://sharktoothisland.org/keg-island-nc.html): Neighboring spoil island just downriver of Shark Tooth Island, tides, currents, and waterbird nesting rules.
+- [Field Guide Hub](https://sharktoothisland.org/field-guide.html): Complete directory of guides, species catalog, and tools.
+- [FAQ](https://sharktoothisland.org/faq.html): Direct answers to common access, parking, tide, tooth size, and legal questions.
+- [What Is Shark Tooth Island?](https://sharktoothisland.org/what-is-shark-tooth-island.html): Plain-English overview of the island and its fossils.
+- [Can You Keep What You Find?](https://sharktoothisland.org/can-you-keep-what-you-find.html): NC fossil collecting laws, federal land boundaries, and ethics.
+- [How Shark Tooth Island Was Made](https://sharktoothisland.org/how-shark-tooth-island-was-made.html): Dredging and Cape Fear River spoil-island history.
+- [Why Is It Called Shark Tooth Island?](https://sharktoothisland.org/shark-tooth-island-name.html): Name history and local records.
+
+## Interactive Tools & Free Resources
+- [Tide Chart & 7-Day Hunt Planner](https://sharktoothisland.org/hunt-planner.html): Live NOAA Orton Point (8658501) tide predictions, Open-Meteo weather, moon phase, and 7-day hunt scoring.
+- [Megalodon Size Calculator](https://sharktoothisland.org/megalodon-calculator-v5.html): Estimate Otodus megalodon body length, mass, jaw width, and bite force from tooth slant height (mm or inches), plus a 1 to 7 inch reference chart.
+- [Free Shark Tooth ID](https://sharktoothisland.org/identify.html): Upload two photos with a coin for scale for a free human species identification by email.
+- [Free 14-Page Field Guide PDF](https://sharktoothisland.org/field-guide-download.html): Printable field guide, finds log, and pack-out log.
+- [Free 3D Print Files](https://sharktoothisland.org/shark-tooth-display.html): Support-free Megalodon tooth stand (3 sizes) and numbered shark tooth display box with rulers (CC BY-NC 4.0).
+- [Reader Finds](https://sharktoothisland.org/finds.html): Community shark tooth finds from the island.
+- [Depth of Time](https://sharktoothisland.org/depth-of-time.html): Visual geological timeline of Cape Fear fossil epochs.
+
+## Identification & Hunting Guides
+- [Shark Tooth Identification Guide](https://sharktoothisland.org/shark-tooth-identification.html): 7-species identification chart, megalodon vs. great white comparison key, and visual guide for any beach.
+- [How to Find Shark Teeth](https://sharktoothisland.org/how-to-find-shark-teeth.html): Scoop, sift, scan technique and shoreline focus areas.
+- [Fossil vs. Shell](https://sharktoothisland.org/fossil-vs-shell.html): Side-by-side guide to telling real fossil teeth from dark shell fragments.
+- [Shark Tooth Anatomy](https://sharktoothisland.org/shark-tooth-anatomy.html): Crown, bourlette, serrations, root, and cusplets for field ID.
+
+## Field Notes
+- [Field Notes Index](https://sharktoothisland.org/field-notes/): Seasonal observations and historical research from the Cape Fear River.
+- [How Old Is Shark Tooth Island?](https://sharktoothisland.org/field-notes/how-old-is-shark-tooth-island.html): Aerial photo evidence showing open water in 1942 and the island present by April 1969.
+- [Spring on the Cape Fear](https://sharktoothisland.org/field-notes/spring-on-the-cape-fear.html)
+- [Summer on the Cape Fear](https://sharktoothisland.org/field-notes/summer-on-the-cape-fear.html)
+- [Working a Two-Meter Patch](https://sharktoothisland.org/field-notes/working-a-two-meter-patch.html)
+- [A Quick Map of the Epochs](https://sharktoothisland.org/field-notes/a-quick-map-of-the-epochs.html)
