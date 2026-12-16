@@ -25,7 +25,8 @@ Started 2026-12-14 from the project's existing notes.
 More history: `Sites\HANDOFF-ISLAND-STATIONS.md`, `Sites\marketing\sti\3d-print-listings-2026-12-13.md`.
 
 ## Done
-- 2026-12-16 (Round 2): Topical cluster, entity schema & Info-Gain build:
+- 2026-12-16 (Rollback note): Pre-session baseline commit is `fa27e20`. Commits `cdc0194` (Round 1: inline MailerLite forms, titles/metas, static tide guide & Megalodon chart, static FAQ/WebApp schema), `539c95b` (Why Won't AI fixes: <60-char titles, <155-char metas, async icon font preload, em-dash cleanup), and `c17b1bf` (Round 2: `sameAs`, `llms.txt`, local info-gain, Answer-First boxes, 3 new cluster pages) can each be reverted independently (`git revert <sha>`) or per file (`git checkout fa27e20 -- <file>`) if GSC metrics dip after a 2-to-3-week settling window.
+- 2026-12-16 (Round 2, commit `c17b1bf`): Topical cluster, entity schema & Info-Gain build:
   - Added `sameAs` links (GitHub, Thingiverse, Printables) to `Organization` JSON-LD on `index.html` and created curated `/llms.txt`.
   - Added real local `r/Wilmington` / `r/sharkteeth` safety and fossil info-gain to `how-to-visit.html` and `faq.html` (cargo ship wake drawdown, no-wading warning, non-tooth fossils, synced static `FAQPage` JSON-LD).
   - Upgraded striking-distance pages (`field-guide.html`, `shark-tooth-anatomy.html`, `how-to-find-shark-teeth.html`, `can-you-keep-what-you-find.html`) with Answer-First summary boxes and comparison tables.
