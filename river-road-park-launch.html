@@ -16,9 +16,12 @@
       "@id": "https://sharktoothisland.org/river-road-park-launch.html#article",
       "headline": "River Road Park Kayak Launch Guide for Shark Tooth Island, NC",
       "description": "River Road Park (6500 River Rd, Wilmington, NC) launch guide for Shark Tooth Island: free parking, hours, kayak ramp, 0.4-mile route, and wake safety.",
-      "image": "https://sharktoothisland.org/images/break-approach.webp",
+      "image": [
+        "https://sharktoothisland.org/images/river-road-park-launch-parking.jpg",
+        "https://sharktoothisland.org/images/river-road-park-kayak-beach.jpg"
+      ],
       "datePublished": "2026-12-16",
-      "dateModified": "2026-12-16",
+      "dateModified": "2026-12-17",
       "author": { "@type": "Organization", "name": "SharkToothIsland.org", "url": "https://sharktoothisland.org/" },
       "publisher": { "@type": "Organization", "name": "SharkToothIsland.org", "url": "https://sharktoothisland.org/", "logo": { "@type": "ImageObject", "url": "https://sharktoothisland.org/images/hero-island.jpg" } },
       "mainEntityOfPage": "https://sharktoothisland.org/river-road-park-launch.html"
@@ -52,7 +55,7 @@
 <meta name="description" content="River Road Park (6500 River Rd, Wilmington, NC) launch guide for Shark Tooth Island: free parking, hours, kayak ramp, 0.4-mile route, and wake safety.">
 <meta property="og:title" content="River Road Park Kayak Launch to Shark Tooth Island, NC">
 <meta property="og:description" content="Parking, hours, ramp details, and the 0.4-mile crossing route from 6500 River Rd in Wilmington to Shark Tooth Island.">
-<meta property="og:image" content="https://sharktoothisland.org/images/break-approach.webp">
+<meta property="og:image" content="https://sharktoothisland.org/images/river-road-park-launch-parking.jpg">
 <meta property="og:type" content="article">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -75,6 +78,12 @@
   .sti-table th[scope="row"] { font-family: 'Public Sans', sans-serif; font-size: 0.9rem; letter-spacing: normal; text-transform: none; font-weight: 700; color: #1a1c1c; background: #ffffff; border-bottom: 1px solid #e5e7eb; width: 12rem; }
   .sti-list-tight li + li { margin-top: 0.35rem; }
   .sti-pt-8 { padding-top: 2rem; }
+  .sti-photo-grid { display: grid; grid-template-columns: 1fr; gap: 1.5rem; margin-bottom: 2.5rem; max-width: 64rem; }
+  @media (min-width: 768px) { .sti-photo-grid { grid-template-columns: 1fr 1fr; } }
+  .sti-photo-card { background: #ffffff; border: 1px solid #e2e2e2; margin: 0; overflow: hidden; }
+  .sti-photo-card img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; }
+  .sti-photo-cap { padding: 0.9rem 1.1rem; font-family: 'Public Sans', sans-serif; font-size: 0.85rem; line-height: 1.55; color: #414750; border-top: 1px solid #ececec; }
+  .sti-photo-tag { display: block; font-family: 'Space Grotesk', sans-serif; font-size: 10px; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; color: #085f9e; margin-bottom: 0.25rem; }
   .sti-capture { background: #085f9e; color: #ffffff; padding: 2.5rem; position: relative; overflow: hidden; display: flex; flex-direction: column; gap: 1.75rem; }
   @media (min-width: 768px) { .sti-capture { padding: 3.25rem; flex-direction: row; align-items: center; justify-content: space-between; gap: 2.5rem; } }
   .sti-capture-eyebrow { font-family: 'Space Grotesk', sans-serif; font-size: 11px; font-weight: 700; letter-spacing: 0.28em; text-transform: uppercase; color: rgba(255,255,255,0.78); margin-bottom: 0.65rem; display: block; }
@@ -147,6 +156,25 @@
   </section>
 
   <section class="max-w-7xl mx-auto px-6 md:px-8 pb-12">
+    <div class="sti-photo-grid">
+      <figure class="sti-photo-card">
+        <img src="images/river-road-park-launch-parking.jpg" width="1024" height="768" fetchpriority="high" decoding="async"
+          alt="Paved parking spaces at River Road Park beside a wooden boardwalk, the green New Hanover County Park Rules sign, a Life Jacket Loaner Program kiosk, and the paved road leading down to the boat launch.">
+        <figcaption class="sti-photo-cap">
+          <span class="sti-photo-tag">Parking &amp; Ramp Approach</span>
+          Paved lot, wooden boardwalk, New Hanover County Park Rules sign, and the Life Jacket Loaner Program kiosk right by the launch road.
+        </figcaption>
+      </figure>
+      <figure class="sti-photo-card">
+        <img src="images/river-road-park-kayak-beach.jpg" width="1024" height="768" loading="lazy" decoding="async"
+          alt="Several colorful kayaks pulled up onto a sandy shoreline cove bordered by marsh grass and pine trees at the River Road Park launch area on the Cape Fear River.">
+        <figcaption class="sti-photo-cap">
+          <span class="sti-photo-tag">Sandy Launch Shoreline</span>
+          Kayaks staged along the marsh-lined sandy shoreline at the River Road Park put-in on the Cape Fear River.
+        </figcaption>
+      </figure>
+    </div>
+
     <div class="sti-prose">
       <div class="sti-table-wrap" tabindex="0" role="region" aria-label="River Road Park launch details">
         <table class="sti-table">
@@ -156,7 +184,7 @@
           <tbody>
             <tr><th scope="row">Address</th><td>6500 River Rd, Wilmington, NC 28412 (<a href="https://www.nhcgov.com/2482/River-Road-Park" target="_blank" rel="noopener" class="text-primary underline underline-offset-2">New Hanover County Park page</a>)</td></tr>
             <tr><th scope="row">Hours</th><td>8 a.m. to sunset daily. No overnight parking.</td></tr>
-            <tr><th scope="row">Parking &amp; Amenities</th><td>Free public lot and restrooms on site. Parking is limited; allow extra time on busy weekends.</td></tr>
+            <tr><th scope="row">Parking &amp; Amenities</th><td>Free paved public lot, restrooms, boardwalk, and a Life Jacket Loaner Program kiosk by the ramp approach. Parking is limited; allow extra time on busy weekends.</td></tr>
             <tr><th scope="row">Ramp &amp; Craft</th><td>Public ramp suited for kayaks, canoes, paddleboards (SUPs), and small jon boats.</td></tr>
             <tr><th scope="row">Paddle Distance</th><td>About 0.4 miles northwest across the Cape Fear River (roughly 15 to 20 minutes in calm water).</td></tr>
             <tr><th scope="row">Best Landing Spot</th><td>Small sheltered cove on the east side of Shark Tooth Island, keeping the island between you and the shipping channel.</td></tr>
