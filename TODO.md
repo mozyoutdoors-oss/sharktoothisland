@@ -10,8 +10,7 @@ Started 2026-12-14 from the project's existing notes.
 - IndexNow: optional discovery ping (no indexing guarantee); add only if Rob wants a GitHub Action ping.
 - `island-hero.html`: **KEEP** — embedded via `<iframe>` on `field-guide.html` line 477! Do not delete or exclude from deploy (decide separately if standalone `<meta name="robots" content="noindex">` is desired).
 - Archived NC Museum fossil-collecting guidance citation: manually verify link health since it supports a legal collecting note.
-- 3D prints: publish the Thingiverse box after the 24-hour wait (Terms box, then Publish); the box draft lives only in its open Chrome tab.
-- 3D prints: add 3 or more real print photos to both MakerWorld drafts, then Publish. Add photos to Printables too.
+- 3D prints (2026-12-18): Printables stand (`1957031`) and box (`1957033`) are published with 3 real photos each. MakerWorld drafts (`11174301` stand, `11174373` box) and Thingiverse private drafts (`thing:7451638` stand, `thing:7451637` box) all have 3 real photos each saved and verified; just click Publish (and double-check `thing:7451637` box STLs/description match the Dec 14 wall-ruler update).
 - 3D prints: test-print the caliper (check the 1 mm marks, slider fit and zero).
 - 3D prints: sign in to Thangs; get past the Cults3D bot check.
 
